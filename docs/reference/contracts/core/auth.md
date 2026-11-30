@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа auth; исходных модулей: 8."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа auth; исходных модулей: 8."
 ---
 
 # @endge/core: auth
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/auth/adapters/OidcBrowserSession_Adapter.ts
 
-Исходный модуль: [src/features/core/modules/auth/adapters/OidcBrowserSession_Adapter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/adapters/OidcBrowserSession_Adapter.ts)
+Исходный модуль: `src/features/core/modules/auth/adapters/OidcBrowserSession_Adapter.ts`
 
 ```ts
 import type { AuthSessionSource, AuthSessionSourceResolveOptions, AuthTokenSet, OidcBrowserSessionOptions } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -30,7 +30,7 @@ export { OidcBrowserSession_Adapter as OidcBrowserSession_Service };
 
 ## src/features/core/modules/auth/domain/AuthInteractionRequiredError.ts
 
-Исходный модуль: [src/features/core/modules/auth/domain/AuthInteractionRequiredError.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/domain/AuthInteractionRequiredError.ts)
+Исходный модуль: `src/features/core/modules/auth/domain/AuthInteractionRequiredError.ts`
 
 ```ts
 export declare class AuthInteractionRequiredError extends Error {
@@ -42,7 +42,7 @@ export declare class AuthInteractionRequiredError extends Error {
 
 ## src/features/core/modules/auth/domain/types/auth-profile.types.ts
 
-Исходный модуль: [src/features/core/modules/auth/domain/types/auth-profile.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/domain/types/auth-profile.types.ts)
+Исходный модуль: `src/features/core/modules/auth/domain/types/auth-profile.types.ts`
 
 ```ts
 export type AuthProfileAdapterId = 'oidc' | 'oauth2-client-credentials' | 'oauth2-password' | 'basic' | 'bearer' | (string & {});
@@ -242,7 +242,7 @@ export interface OidcBrowserSessionOptions {
 
 ## src/features/core/modules/auth/domain/types/auth-runtime.types.ts
 
-Исходный модуль: [src/features/core/modules/auth/domain/types/auth-runtime.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/domain/types/auth-runtime.types.ts)
+Исходный модуль: `src/features/core/modules/auth/domain/types/auth-runtime.types.ts`
 
 ```ts
 import type { AuthProfileAdapterId, AuthTokenSet } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -261,7 +261,7 @@ export interface AuthSessionState {
 
 ## src/features/core/modules/auth/EndgeAuth_Module.ts
 
-Исходный модуль: [src/features/core/modules/auth/EndgeAuth_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/EndgeAuth_Module.ts)
+Исходный модуль: `src/features/core/modules/auth/EndgeAuth_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -292,7 +292,7 @@ export declare class EndgeAuth_Module extends EndgeModule<EndgeBootContext> {
 
 ## src/features/core/modules/auth/services/auth-context.ts
 
-Исходный модуль: [src/features/core/modules/auth/services/auth-context.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/services/auth-context.ts)
+Исходный модуль: `src/features/core/modules/auth/services/auth-context.ts`
 
 ```ts
 import type { EndgeAuthContext } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -310,7 +310,7 @@ export declare function createEndgeAuthContext(source: EndgeAuthContextSource): 
 
 ## src/features/core/modules/auth/services/auth-facet-claims.ts
 
-Исходный модуль: [src/features/core/modules/auth/services/auth-facet-claims.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/services/auth-facet-claims.ts)
+Исходный модуль: `src/features/core/modules/auth/services/auth-facet-claims.ts`
 
 ```ts
 import type { EndgeFacetClaimIssue, EndgeFacetClaimMapping, EndgeFacetClaimResolution } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -322,7 +322,7 @@ export declare function describeFacetClaimIssue(issue: EndgeFacetClaimIssue): st
 
 ## src/features/core/modules/auth/services/create-oidc-redirect-initializer.ts
 
-Исходный модуль: [src/features/core/modules/auth/services/create-oidc-redirect-initializer.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/auth/services/create-oidc-redirect-initializer.ts)
+Исходный модуль: `src/features/core/modules/auth/services/create-oidc-redirect-initializer.ts`
 
 ```ts
 import type { OidcBrowserSession_Adapter } from '../adapters/OidcBrowserSession_Adapter';

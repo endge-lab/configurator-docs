@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа actions; исходных модулей: 3."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа actions; исходных модулей: 3."
 ---
 
 # @endge/core: actions
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/actions/domain/action.types.ts
 
-Исходный модуль: [src/features/core/modules/actions/domain/action.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/actions/domain/action.types.ts)
+Исходный модуль: `src/features/core/modules/actions/domain/action.types.ts`
 
 ```ts
 import type { EntityOrigin, EntityRef } from '@/features/core/modules/domain/types/document/entity-management.type';
@@ -197,7 +197,7 @@ export type TableCellActionContext = TableRowActionContext;
 
 ## src/features/core/modules/actions/EndgeActions_Module.ts
 
-Исходный модуль: [src/features/core/modules/actions/EndgeActions_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/actions/EndgeActions_Module.ts)
+Исходный модуль: `src/features/core/modules/actions/EndgeActions_Module.ts`
 
 ```ts
 import type { ActionDefinitionInput, ActionExecuteOptions, ImplementationBindingScope, ResolvedActionDescriptor, RuntimeAction, RuntimeActionContext, RuntimeActionId, RuntimeActionRegistrySnapshot } from '@/features/core/modules/actions/domain/action.types';
@@ -250,7 +250,7 @@ export declare class EndgeActions_Module extends EndgeModule {
 
 ## src/features/core/modules/actions/services/table-actions.ts
 
-Исходный модуль: [src/features/core/modules/actions/services/table-actions.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/actions/services/table-actions.ts)
+Исходный модуль: `src/features/core/modules/actions/services/table-actions.ts`
 
 ```ts
 import type { RuntimeAction, TableColumnActionContext } from '@/features/core/modules/actions/domain/action.types';

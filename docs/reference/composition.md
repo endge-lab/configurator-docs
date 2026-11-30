@@ -82,6 +82,21 @@ query('items-query').activateOn(manual())
 
 `onMount().run(...)` нельзя направить на runtime с ручной активацией.
 
+### Запуск вложенных Composition
+
+Независимые вложенные Composition со startup-активацией в одном scope могут монтироваться параллельно. Если одна из них читает output другой, она ждёт готовности источника. Поддеревья, которые используют Store предка, явно переданный Store, подключаемый модуль, Controller или Stream, сохраняют последовательный запуск.
+
+Если обязательная вложенная Composition не смонтировалась, монтирование владельца отклоняется и запущенные дочерние runtime освобождаются. Для необязательной секции укажите `.isolateStartupErrors()` на месте вызова:
+
+```ts
+runtimes: {
+  orders: composition('orders'),
+  dashboard: composition('dashboard').isolateStartupErrors(),
+}
+```
+
+Если `dashboard` завершится ошибкой, Core очистит её runtime и завершит монтирование остальных секций. Текст ошибки доступен через `host.getRuntimeHandle('dashboard')?.lastError`. Чтобы повторить попытку, вызовите `activate()` у того же handle. Ошибка явного вызова `activate()` возвращается вызывающему коду.
+
 ### `activateWhen`: активация по данным
 
 `.activateWhen(выражение)` включает и выключает runtime или scope во время работы, когда меняется значение условия:
@@ -393,7 +408,7 @@ defaults, `clear` создаёт пустой state. После изменени
 
 ## Persistence runtime-состояния
 
-`.persist({ key })` включает локальное сохранение состояния конкретной runtime-ноды. Modifier не применяется ко всей Composition и не распространяется на соседние ноды:
+`.persist({ key })` включает сохранение состояния конкретной runtime-ноды через эффективное хранилище настроек пользователя. Соседние runtime-ноды объявляют собственные ключи.
 
 ```ts
 defineComposition({
@@ -411,6 +426,8 @@ defineComposition({
 ```
 
 В текущем контракте `.persist(...)` поддерживают только `filter(...)` и `component(...)`. У `filterView(...)` собственного persisted state нет: несколько FilterView читают и изменяют один Filter runtime, поэтому persistence задаётся на исходном `filter(...)`.
+
+Внутри `component(...)` поддерживающие сохранение вложенные `Table` и `TimelineChart` получают scope этой ноды и используют собственные записи. Для нескольких графиков задавайте стабильные `ref` или `key`. Сохранение меток и проверка фасетов описаны в [документации TimelineChart](/domain/components/timeline-overlays#personal-markers).
 
 ### Filter
 

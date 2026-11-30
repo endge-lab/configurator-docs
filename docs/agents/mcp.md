@@ -29,12 +29,26 @@ claude mcp add --transport http endge https://endge.example.com/endge/mcp \
 
 ## Порядок работы
 
-1. Прочитайте ресурс `llms-agent` (`<AGENT_DOCS_URL>/llms-agent.txt`) — ядро документации: правила, коды ошибок, авторинг Source и список всех операций. Инструкции сервера (`initialize`) начинаются с этого шага. Ядро длиннее одного ответа ресурса и приходит [частями](#чтение-по-частям): прочитайте все части по порядку.
+1. Прочитайте ресурс `llms-agent` (`<AGENT_DOCS_URL>/llms-agent.txt`). В начале ядра находятся [правила работы с документами Endge](/agents/authoring-rules), которые также доступны отдельно через `resources/read` по URI `<AGENT_DOCS_URL>/agents/authoring-rules.md`. Инструкции сервера (`initialize`) направляют к ядру. Оно приходит [частями](#чтение-по-частям): прочитайте все части по порядку.
 2. `endge_status` → `endge_list_workspaces` → чтение: `endge_get_workspace`, `endge_list_documents`, `endge_get_document`. Перед созданием документа прочитайте похожий документ той же коллекции, проверенное тело в ресурсе `agents/document-examples.md` и часть справочника `llms-full/reference/{type}.txt`.
    Для сложной задачи со связями (несколько Composition, Store и Update, компоненты с портами, различия тенантов) прочитайте ресурс `agents/vertical-slice.md`: порядок создания, выбор документа и коды ошибок каждой связи.
-   Для TimelineChart и TimelineGroup используйте [сценарий Timeline](/agents/timeline) (ресурс `agents/timeline.md`). Подключение версии через Source Composition и операции каталога через REST описаны в [маршруте модулей](/agents/modules) (ресурс `agents/modules.md`).
+   Для TimelineChart и TimelineGroup начните со [сценария Timeline](/agents/timeline) (ресурс `agents/timeline.md`). Для изменения внешнего вида прочитайте [рецепты балок](/domain/components/timeline-recipes) и [настройки и пресеты](/domain/components/timeline-settings). Подключение версии модуля и операции каталога через REST описаны в [маршруте модулей](/agents/modules).
 3. Изменение: `endge_create_document`, `endge_update_document`, откат `endge_restore_revision`. Каждый вызов с `revision` проверяет текущую ревизию; при `revision_conflict` перечитайте документ.
 4. `endge_commit_plan` — покажите пользователю документы плана, особенно чужие правки. `endge_commit` — только по его просьбе.
+
+## Проверка в браузере после записи
+
+Когда известен origin Configurator и пользователь разрешил браузерную проверку
+на этом окружении, после записи через MCP откройте тот же workspace в
+Configurator. Используйте доступный браузер, в том числе внешний, если это
+позволяют окружение и разрешения пользователя. Перед запуском Preview сверьте
+origin, identity workspace и нужную ветку Composition.
+
+Откройте «Проблемы», затем Runtime Preview с нужными данными и фасетами.
+Проверьте изменения в интерфейсе и те события, которые затронула правка.
+Используйте разрешённую браузерную сессию. Если нужен вход, продолжите после
+авторизации пользователя. Если браузер недоступен, укажите, какие проверки
+прошли через MCP или Core и что осталось проверить в Preview.
 
 ## Инструменты
 

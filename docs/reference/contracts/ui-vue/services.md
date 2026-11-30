@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 2.4.1-dev.24, группа services; исходных модулей: 11."
+description: "TypeScript-декларации @endge/ui-vue 2.6.0-dev.50, группа services; исходных модулей: 11."
 ---
 
 # @endge/ui-vue: services
 
-Версия source: 2.4.1-dev.24. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [3e2e86a56e6b69243302b632d6e35106293ab8b4](https://github.com/endge-lab/ui-vue/tree/3e2e86a56e6b69243302b632d6e35106293ab8b4).
+Версия source: 2.6.0-dev.50. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/services/debug/vue-console.ts
 
-Исходный модуль: [src/services/debug/vue-console.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/debug/vue-console.ts)
+Исходный модуль: `src/services/debug/vue-console.ts`
 
 ```ts
 import type { App } from 'vue';
@@ -17,7 +17,7 @@ export declare function installEndgeVueWarnHandler(app: App): void;
 
 ## src/services/modules/vue-delivery.ts
 
-Исходный модуль: [src/services/modules/vue-delivery.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/modules/vue-delivery.ts)
+Исходный модуль: `src/services/modules/vue-delivery.ts`
 
 ```ts
 import type { EndgeBootContext } from '@endge/core';
@@ -27,7 +27,7 @@ export declare function bootVueDelivery(input: unknown, facets: Readonly<Record<
 
 ## src/services/modules/vue-module-catalog-loader.ts
 
-Исходный модуль: [src/services/modules/vue-module-catalog-loader.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/modules/vue-module-catalog-loader.ts)
+Исходный модуль: `src/services/modules/vue-module-catalog-loader.ts`
 
 ```ts
 import type { ModuleArtifactLoader } from '@endge/core';
@@ -43,10 +43,11 @@ export {};
 
 ## src/services/modules/vue-module.ts
 
-Исходный модуль: [src/services/modules/vue-module.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/modules/vue-module.ts)
+Исходный модуль: `src/services/modules/vue-module.ts`
 
 ```ts
-import type { ModuleArtifact, ScopedModule, ScopedModuleContext } from '@endge/core';
+import type { ModuleArtifact, ModuleManifest, ScopedModule, ScopedModuleContext, TimelinePresetDefinition } from '@endge/core';
+import type { NovaAssets } from '@nova-lab/core';
 import type { SFCVueRenderAdapterKey, SFCVueRenderFunction } from '@/services/render/sfc/sfc-vue-render.type';
 import type { TimelinePresetDescriptor, TimelinePresetProvider } from '@/ui/timeline/timeline-presets';
 export declare const MODULE_VISUAL_ATTRIBUTE = "data-endge-module-visual";
@@ -59,18 +60,20 @@ export interface VueModuleHost {
     core: typeof import('@endge/core');
     vue: typeof import('vue');
     uiVue: typeof import('@/main');
-    timeline: typeof import('@nova-lab/timeline');
+    timeline: typeof import('@nova-lab/timeline') & {
+        TimelineAssets: typeof NovaAssets;
+    };
 }
 export interface VueModuleExports {
     default: (host: VueModuleHost) => ScopedModule;
 }
-export declare function createVueModuleArtifact(module: VueModuleExports, host: VueModuleHost, css?: string): ModuleArtifact;
+export declare function createVueModuleArtifact(module: VueModuleExports | undefined, host: VueModuleHost | undefined, css?: string, manifest?: ModuleManifest, definitions?: readonly TimelinePresetDefinition[]): ModuleArtifact;
 export declare function loadVueModuleTimeline(): Promise<VueModuleHost['timeline']>;
 ```
 
 ## src/services/render/register-vue-ui-renderer.ts
 
-Исходный модуль: [src/services/render/register-vue-ui-renderer.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/render/register-vue-ui-renderer.ts)
+Исходный модуль: `src/services/render/register-vue-ui-renderer.ts`
 
 ```ts
 import type { UIComponentRendererRegistration } from '@endge/core';
@@ -83,7 +86,7 @@ export declare function registerVueUIRenderer(input: VueUIComponentRendererRegis
 
 ## src/services/render/sfc/native-vue-sfc-adapter.ts
 
-Исходный модуль: [src/services/render/sfc/native-vue-sfc-adapter.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/render/sfc/native-vue-sfc-adapter.ts)
+Исходный модуль: `src/services/render/sfc/native-vue-sfc-adapter.ts`
 
 ```ts
 import type { SFCVueRenderAdapter } from '@/services/render/sfc/sfc-vue-render.type';
@@ -93,7 +96,7 @@ export declare const NativeVueSFCAdapter: SFCVueRenderAdapter;
 
 ## src/services/render/sfc/sfc-vue-render.type.ts
 
-Исходный модуль: [src/services/render/sfc/sfc-vue-render.type.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/render/sfc/sfc-vue-render.type.ts)
+Исходный модуль: `src/services/render/sfc/sfc-vue-render.type.ts`
 
 ```ts
 import type { ComponentSFCEventBoundary, ComponentSFCRenderPort, ComponentSFCRequiredPortBinding, EndgeRuntimeContextSnapshot, EndgeStyleMatchNode, EndgeStyleSheetArtifact, ProgramMetadata, RComponentSFC_IR, RComponentSFC_IR_ElementNode, RComponentSFC_IR_Node, RComponentSFC_IR_Tag, RComponentSFC_IR_Value, RuntimeBoundaryPatch, RuntimeHostInputSource, RuntimeHostLocalInputSource, RuntimeHostRaphInputBinding, RuntimeHostRaphInputSource, SFCRenderInspectionSessionLike, UIRenderAdapter } from '@endge/core';
@@ -134,6 +137,7 @@ export type SFCVueRenderBinding = {
 };
 export interface SFCVueRenderContext {
     props: Record<string, unknown>;
+    translate?: (key: string, fallback?: string) => string | undefined;
     context: Readonly<EndgeRuntimeContextSnapshot>;
     locals: Record<string, unknown>;
     iteration: SFCVueRenderIteration | null;
@@ -179,6 +183,7 @@ export interface SFCVueRenderAdapterProps {
     props?: Record<string, unknown>;
     renderVersion?: number;
     runtimeScopeId?: string;
+    translate?: SFCVueRenderContext['translate'];
     host?: ComponentSFCRenderPort | null;
     inspection?: SFCRenderInspectionSessionLike | null;
 }
@@ -240,7 +245,7 @@ export {};
 
 ## src/services/render/sfc/SFCVueExpressionPreview.ts
 
-Исходный модуль: [src/services/render/sfc/SFCVueExpressionPreview.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/render/sfc/SFCVueExpressionPreview.ts)
+Исходный модуль: `src/services/render/sfc/SFCVueExpressionPreview.ts`
 
 ```ts
 import type { SFCVueRenderContext } from '@/services/render/sfc/sfc-vue-render.type';
@@ -249,7 +254,7 @@ export declare function evaluateSFCExpression(source: string, context: SFCVueRen
 
 ## src/services/render/sfc/SFCVueRuntimeBridge.ts
 
-Исходный модуль: [src/services/render/sfc/SFCVueRuntimeBridge.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/render/sfc/SFCVueRuntimeBridge.ts)
+Исходный модуль: `src/services/render/sfc/SFCVueRuntimeBridge.ts`
 
 ```ts
 import type { ComponentSFCRenderPort } from '@endge/core';
@@ -271,7 +276,7 @@ export declare class SFCVueRuntimeBridge {
 
 ## src/services/style/endge-dom-style.ts
 
-Исходный модуль: [src/services/style/endge-dom-style.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/style/endge-dom-style.ts)
+Исходный модуль: `src/services/style/endge-dom-style.ts`
 
 ```ts
 import type { EndgeStyleDiagnostic, EndgeStylePlacement, EndgeStyleSheetArtifact, EndgeStyleTargetProfile } from '@endge/core';
@@ -292,7 +297,7 @@ export declare function materializeEndgeCSSForDOM(inputs: readonly EndgeDOMStyle
 
 ## src/services/style/EndgeDOMStyleRuntime.ts
 
-Исходный модуль: [src/services/style/EndgeDOMStyleRuntime.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/services/style/EndgeDOMStyleRuntime.ts)
+Исходный модуль: `src/services/style/EndgeDOMStyleRuntime.ts`
 
 ```ts
 import type { EndgeStylePlacement, EndgeStyleSheetArtifact, EndgeStyleTargetProfile } from '@endge/core';

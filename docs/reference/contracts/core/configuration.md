@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа configuration; исходных модулей: 6."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа configuration; исходных модулей: 6."
 ---
 
 # @endge/core: configuration
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/configuration/domain/configuration-value.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/configuration-value.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/domain/configuration-value.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/configuration-value.ts`
 
 ```ts
 import type { ProgramDiagnostic } from '@/features/core/modules/program/domain/types/program.types';
@@ -33,7 +33,7 @@ export {};
 
 ## src/features/core/modules/configuration/domain/endge-configuration.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/endge-configuration.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/domain/endge-configuration.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/endge-configuration.ts`
 
 ```ts
 import type { EndgeConfiguration, EndgeConfigurationContribution, EndgePublicConfigurationSnapshot } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -48,7 +48,7 @@ export declare function createEndgePublicConfigurationSnapshot(configuration: En
 
 ## src/features/core/modules/configuration/domain/tooltip.config.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/tooltip.config.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/domain/tooltip.config.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/tooltip.config.ts`
 
 ```ts
 import type { EndgeTooltipConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -57,7 +57,7 @@ export declare const DEFAULT_ENDGE_TOOLTIP_CONFIGURATION: Readonly<EndgeTooltipC
 
 ## src/features/core/modules/configuration/domain/types/configuration.type.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/types/configuration.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/domain/types/configuration.type.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/types/configuration.type.ts`
 
 ```ts
 import type { EndgeWorkspaceStateDriver } from '@/features/core/modules/context/domain/workspace-state.types';
@@ -65,7 +65,7 @@ import type { DiagnosticsSeverityNumber, DiagnosticsShortcutOperation, Diagnosti
 import type { ComponentSFCInteractionKeyboardCondition, ComponentSFCInteractionTrigger, ComponentSFCInteractionTriggerActivation } from '@/features/core/modules/domain/types/component/sfc/ir.types';
 import type { EndgeSFCRendererTag } from '@/features/core/modules/domain/types/component/sfc/renderer-tags';
 import type { EndgeExecutionContext } from '@/features/core/modules/runtime/domain/execution-context.types';
-import type { ModuleRendererReference } from '@/features/core/modules/runtime/module/module-reference';
+import type { ModuleRendererReference, ModuleTimelinePresetReference } from '@/features/core/modules/runtime/module/module-reference';
 import type { EndgeJSONValue } from '@/features/core/modules/source/domain/types/configuration-source.types';
 export type EndgeConfigurationValues = Record<string, Record<string, EndgeJSONValue>>;
 export type EndgeConfigurationValuePatch = Record<string, Record<string, EndgeValueOverride<EndgeJSONValue>>>;
@@ -114,6 +114,8 @@ export interface EndgeConfiguration {
     sfcAdapterIds: string[];
     defaultSfcAdapterId: string;
     defaultRenderers?: Partial<Record<EndgeSFCRendererTag, ModuleRendererReference>>;
+    timelinePresets?: ModuleTimelinePresetReference[];
+    defaultTimelinePreset?: string;
     sfcEditing: EndgeSFCEditingConfiguration;
     tooltips: EndgeTooltipConfiguration;
     diagnostics: EndgeDiagnosticsConfiguration;
@@ -235,7 +237,7 @@ export interface EndgeBuildContext {
 
 ## src/features/core/modules/configuration/EndgeConfiguration_Module.ts
 
-Исходный модуль: [src/features/core/modules/configuration/EndgeConfiguration_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/EndgeConfiguration_Module.ts)
+Исходный модуль: `src/features/core/modules/configuration/EndgeConfiguration_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -267,7 +269,7 @@ export declare class EndgeConfiguration_Module extends EndgeModule<EndgeBootCont
 
 ## src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts
 
-Исходный модуль: [src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts)
+Исходный модуль: `src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
