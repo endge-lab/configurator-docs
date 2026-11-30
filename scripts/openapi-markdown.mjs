@@ -188,8 +188,21 @@ function operationMarkdown({ path, method, operation, shared }, spec) {
   if (operation.operationId) {
     facts.push(`- operationId: \`${operation.operationId}\``)
   }
-  const security = operation.security ?? spec.security
-  facts.push(`- Аутентификация: ${security?.length ? 'требуется (Bearer access token или cookie-сессия)' : 'не требуется'}`)
+  const security = operation.security ?? spec.security ?? []
+  const requirements = security.map(requirement => Object.keys(requirement))
+  const credentials = requirements.map(schemes => schemes.map((name) => {
+    if (name === 'BearerAuth') {
+      return 'Bearer access token или cookie-сессия'
+    }
+    const scheme = resolve(spec.components?.securitySchemes?.[name] ?? {}, spec)
+    return scheme.type === 'apiKey' && scheme.in === 'query'
+      ? `токен в query \`${scheme.name}\``
+      : `\`${name}\``
+  }).join(' + '))
+  const authentication = !credentials.length || requirements.some(schemes => !schemes.length)
+    ? 'не требуется'
+    : `требуется (${credentials.join(' или ')})`
+  facts.push(`- Аутентификация: ${authentication}`)
   if (operation.deprecated) {
     facts.push('- Устарела')
   }
