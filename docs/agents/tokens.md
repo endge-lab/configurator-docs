@@ -40,6 +40,8 @@ X-Endge-Workspace: variant-a
 - запрос токеном на один workspace к другому workspace — `403 access_token_workspace_forbidden`;
 - создание, изменение, удаление и восстановление профилей авторизации (`/api/v1/auth-profiles`, MCP `collection: "auth-profiles"`) — `403 access_token_admin_forbidden` при любых флагах и любой роли владельца. Чтение профилей доступно.
 
+Для CI администратор workspace может выпустить [отдельную ссылку на Bundle](/configurator/workspace-delivery#ссылка-на-скачивание-bundle-для-ci). Её токен передаётся в query как `?token=…` и даёт доступ к одному скомпилированному артефакту. Для API и MCP агент по-прежнему использует собственную авторизацию.
+
 Если агенту нужен профиль авторизации, он не создаёт его сам: в Query и Stream указывает `auth: { mode: 'inherit' }` (авторизация приложения) или просит пользователя создать профиль в Configurator и затем ссылается на него `auth: { mode: 'profile', profile: '<identity>' }`. Подробнее — [MCP: профили авторизации](/agents/mcp#профили-авторизации).
 
 `GET /api/v1/domain`, `GET /api/v1/domain/export` и `GET /api/session/me` доступны. С токеном `session/me` показывает workspace в пределах области токена с эффективными ролями.
