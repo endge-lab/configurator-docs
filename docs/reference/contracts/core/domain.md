@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа domain; исходных модулей: 81."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа domain; исходных модулей: 86."
 ---
 
 # @endge/core: domain
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/domain/component/component-sfc-edit-trigger.ts
 
-Исходный модуль: [src/features/core/modules/domain/component/component-sfc-edit-trigger.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/component/component-sfc-edit-trigger.ts)
+Исходный модуль: `src/features/core/modules/domain/component/component-sfc-edit-trigger.ts`
 
 ```ts
 import type { ComponentSFCInteractionKeyboardCondition, ComponentSFCInteractionTrigger, ComponentSFCInteractionTriggerActivation, ComponentSFCInteractionTriggerEvent, ComponentSFCInteractionTriggerHeldKeys, ComponentSFCInteractionTriggerModifiers, ComponentSFCInteractionTriggerPlatform } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -44,7 +44,7 @@ export declare const resolveComponentSFCEditTriggerPlatform: typeof resolveCompo
 
 ## src/features/core/modules/domain/component/sfc-editing.config.ts
 
-Исходный модуль: [src/features/core/modules/domain/component/sfc-editing.config.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/component/sfc-editing.config.ts)
+Исходный модуль: `src/features/core/modules/domain/component/sfc-editing.config.ts`
 
 ```ts
 import type { EndgeSFCEditingConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -53,7 +53,7 @@ export declare const DEFAULT_ENDGE_SFC_EDITING_CONFIGURATION: Readonly<EndgeSFCE
 
 ## src/features/core/modules/domain/component/sfc/component-sfc-source-parts.ts
 
-Исходный модуль: [src/features/core/modules/domain/component/sfc/component-sfc-source-parts.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/component/sfc/component-sfc-source-parts.ts)
+Исходный модуль: `src/features/core/modules/domain/component/sfc/component-sfc-source-parts.ts`
 
 ```ts
 import type { RComponentSFCSource_Parts } from '@/features/core/modules/domain/types/component/sfc/source.types';
@@ -65,7 +65,7 @@ export declare function parseSFCSourceParts(source: string): RComponentSFCSource
 
 ## src/features/core/modules/domain/component/table.ts
 
-Исходный модуль: [src/features/core/modules/domain/component/table.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/component/table.ts)
+Исходный модуль: `src/features/core/modules/domain/component/table.ts`
 
 ```ts
 import type { ColumnSortConfig } from '@/features/core/modules/runtime/domain/table.types';
@@ -74,9 +74,379 @@ export declare function normalizeSortBy(v: unknown): string;
 export declare function normalizeSortConfig(raw: unknown): ColumnSortConfig | null;
 ```
 
+## src/features/core/modules/domain/component/timeline-appearance.ts
+
+Исходный модуль: `src/features/core/modules/domain/component/timeline-appearance.ts`
+
+```ts
+import type { TimelineRecipeIconShape } from './timeline-task-recipe';
+export type TimelineAppearanceValue<T> = T | {
+    expression: string;
+};
+export type TimelineGroupCellAlign = 'left' | 'center' | 'right';
+export type TimelineGroupCellFormat = 'text' | 'number' | 'percent' | 'date';
+export interface TimelineGroupCellBlock {
+    id: string;
+    type: 'row' | 'column' | 'text' | 'icon' | 'dot' | 'meter';
+    children?: TimelineGroupCellBlock[];
+    when?: string;
+    value?: TimelineAppearanceValue<string | number>;
+    color?: TimelineAppearanceValue<string>;
+    size?: TimelineAppearanceValue<number>;
+    weight?: TimelineAppearanceValue<number>;
+    align?: TimelineGroupCellAlign;
+    format?: TimelineGroupCellFormat;
+    icon?: {
+        name: string;
+        shapes: TimelineRecipeIconShape[];
+    };
+}
+export interface TimelineGroupCellAppearance {
+    mode?: 'text' | 'indicator' | 'layout';
+    color?: TimelineAppearanceValue<string>;
+    background?: TimelineAppearanceValue<string>;
+    fontFamily?: TimelineAppearanceValue<string>;
+    fontSize?: TimelineAppearanceValue<number>;
+    fontWeight?: TimelineAppearanceValue<number>;
+    padding?: TimelineAppearanceValue<number>;
+    align?: TimelineGroupCellAlign;
+    overflow?: 'clip' | 'ellipsis';
+    format?: TimelineGroupCellFormat;
+    indicator?: TimelineGroupCellBlock;
+    indicatorPlacement?: 'before' | 'after';
+    layout?: TimelineGroupCellBlock;
+}
+export interface TimelineGroupColumnAppearance {
+    base?: TimelineGroupCellAppearance;
+    rules?: {
+        id: string;
+        when: string;
+        appearance: TimelineGroupCellAppearance;
+    }[];
+}
+export type TimelineGroupAppearance = Record<string, TimelineGroupColumnAppearance | false>;
+export interface TimelineAppearanceOutline {
+    color?: string;
+    width?: number;
+    radius?: number;
+    dash?: [
+        number,
+        number
+    ];
+}
+export interface TimelineAppearanceSelection {
+    color?: string;
+    width?: number;
+    offset?: number;
+    radius?: number | 'auto';
+    minVisibleWidth?: number;
+}
+export interface TimelineInteractionAppearance {
+    groupHover?: false | {
+        source?: 'labels' | 'tasks' | 'row';
+        target?: 'labels' | 'chart' | 'row';
+        fill?: string;
+        color?: string;
+        opacity?: number;
+        outline?: TimelineAppearanceOutline;
+    };
+    selection?: false | TimelineAppearanceSelection;
+    taskHover?: false | TimelineAppearanceOutline;
+    dragPreview?: 'shadow' | 'task';
+    dragShadow?: false | {
+        fill?: string;
+        opacity?: number;
+        radius?: number;
+        outline?: false | TimelineAppearanceOutline;
+    };
+    dragOrigin?: false | TimelineAppearanceOutline;
+}
+export declare function readTimelineGroupAppearance(value: unknown): TimelineGroupAppearance;
+export declare function timelineGroupAppearanceExpressions(appearance: TimelineGroupAppearance): string[];
+export declare function readTimelineAppearanceSelection(value: unknown): false | TimelineAppearanceSelection;
+export declare function readTimelineInteractionAppearance(value: unknown): TimelineInteractionAppearance;
+```
+
+## src/features/core/modules/domain/component/timeline-grouping.ts
+
+Исходный модуль: `src/features/core/modules/domain/component/timeline-grouping.ts`
+
+```ts
+export type TimelineGroupingLevel = {
+    field: string;
+} | {
+    expression: string;
+};
+export type TimelineGroupingValue = string | number | boolean | null;
+export interface TimelineGroupingSettings {
+    mode: 'data' | 'levels';
+    levels?: TimelineGroupingLevel[];
+    defaultExpanded?: boolean;
+    disclosureColumnId?: string | null;
+}
+export declare const TIMELINE_GROUPING_ID_PREFIX = "endge:group:";
+export declare function timelineGroupingGroupId(path: readonly TimelineGroupingValue[]): string;
+export declare function readTimelineGroupingSettings(value: unknown): TimelineGroupingSettings;
+export declare function timelineGroupingExpressions(settings: TimelineGroupingSettings): string[];
+```
+
+## src/features/core/modules/domain/component/timeline-recipe-style.ts
+
+Исходный модуль: `src/features/core/modules/domain/component/timeline-recipe-style.ts`
+
+```ts
+import type { TimelineRecipeAlign, TimelineRecipeBorder, TimelineRecipeFill, TimelineRecipeRect, TimelineRecipeTextStyle } from './timeline-task-recipe';
+export interface TimelineRecipeStyleValues extends Omit<TimelineRecipeTextStyle, 'color' | 'family' | 'size'> {
+    fill: string;
+    opacity: number;
+    radius: number;
+    borderVisible: boolean;
+    borderColor: string;
+    borderWidth: number;
+    borderStyle: TimelineRecipeBorder['style'];
+    textColor: string;
+    fontSize: number;
+    fontFamily: string;
+    align: TimelineRecipeAlign;
+    visible: boolean;
+    assetId: string;
+    iconName: string;
+    iconColor: string;
+    layerTop: number;
+    layerHeight: number;
+    layerWidth: number;
+}
+export type TimelineRecipeStyleField = keyof TimelineRecipeStyleValues;
+export interface TimelineRecipeColorCase {
+    when: string;
+    color: string;
+}
+export type TimelineRecipeTexture = Exclude<TimelineRecipeFill, string>;
+export interface TimelineRecipeTextureCase {
+    when: string;
+    fill: TimelineRecipeTexture;
+}
+export interface TimelineRecipeStyleRule {
+    when: string;
+    values: Partial<TimelineRecipeStyleValues>;
+}
+export interface TimelineRecipeStyle {
+    expressions?: Partial<Record<TimelineRecipeStyleField, string>>;
+    colors?: Partial<Record<'fill' | 'borderColor' | 'textColor' | 'iconColor', TimelineRecipeColorCase[]>>;
+    textures?: TimelineRecipeTextureCase[];
+    rules?: TimelineRecipeStyleRule[];
+}
+export type TimelineRecipeExpressionEvaluator = (expression: string) => unknown;
+export declare function evaluateTimelineRecipeExpression(source: string, evaluate?: TimelineRecipeExpressionEvaluator): unknown;
+export declare function isTimelineRecipeColor(value: unknown): value is string;
+export declare function validateTimelineRecipeStyle(value: unknown, base: unknown, validateFill: (value: unknown) => void): void;
+export declare function timelineRecipeStyleExpressions(style: TimelineRecipeStyle): string[];
+export type ResolvedTimelineRecipeStyle = Partial<TimelineRecipeStyleValues> & {
+    texture?: TimelineRecipeTexture;
+};
+export declare function resolveTimelineRecipeStyle(style: TimelineRecipeStyle, evaluate: TimelineRecipeExpressionEvaluator): ResolvedTimelineRecipeStyle;
+export declare function applyTimelineRecipeStyle<T extends TimelineRecipeRect>(rect: T, values: ResolvedTimelineRecipeStyle): T;
+```
+
+## src/features/core/modules/domain/component/timeline-task-recipe.ts
+
+Исходный модуль: `src/features/core/modules/domain/component/timeline-task-recipe.ts`
+
+```ts
+import type { TimelineRecipeStyle, TimelineRecipeStyleValues } from './timeline-recipe-style';
+export type TimelineRecipeAlign = 'left' | 'center' | 'right';
+export type TimelineRecipeFill = string | {
+    type: 'stripe';
+    background: string;
+    color: string;
+    width: number;
+    angle: number;
+} | {
+    type: 'linear-gradient';
+    from: string;
+    to: string;
+    angle: number;
+};
+export interface TimelineRecipeBorder {
+    color: string;
+    width: number;
+    style: 'solid' | 'dashed';
+}
+declare const iconShapeAttributes: {
+    readonly path: readonly [
+        "d"
+    ];
+    readonly circle: readonly [
+        "cx",
+        "cy",
+        "r"
+    ];
+    readonly ellipse: readonly [
+        "cx",
+        "cy",
+        "rx",
+        "ry"
+    ];
+    readonly line: readonly [
+        "x1",
+        "y1",
+        "x2",
+        "y2"
+    ];
+    readonly polyline: readonly [
+        "points"
+    ];
+    readonly polygon: readonly [
+        "points"
+    ];
+    readonly rect: readonly [
+        "x",
+        "y",
+        "width",
+        "height",
+        "rx",
+        "ry"
+    ];
+};
+export interface TimelineRecipeIconShape {
+    tag: keyof typeof iconShapeAttributes;
+    attrs: Record<string, string>;
+}
+export interface TimelineRecipeContent {
+    type: 'text' | 'icon';
+    align: TimelineRecipeAlign;
+    value: string;
+    when?: string;
+    field?: string;
+    expression?: string;
+    textStyle?: TimelineRecipeTextStyle;
+    iconSource?: 'asset' | 'lucide';
+    iconShapes?: TimelineRecipeIconShape[];
+    iconVariants?: {
+        name: string;
+        shapes: TimelineRecipeIconShape[];
+    }[];
+    iconColor?: string;
+}
+export interface TimelineRecipeTextStyle {
+    family?: string;
+    size?: number;
+    color?: string;
+    bold?: boolean;
+    italic?: boolean;
+    vertical?: 'top' | 'middle' | 'bottom';
+    ellipsis?: boolean;
+    clip?: boolean;
+    lineHeight?: number;
+    paddingX?: number;
+    minWidth?: number;
+    minHeight?: number;
+}
+export type TimelineRecipeBoundary = ({
+    mode: 'ratio';
+} | {
+    mode: 'px';
+    edge: 'start' | 'end';
+} | {
+    mode: 'time';
+    field: string;
+    anchorExpression?: string;
+    offsetField?: string;
+    subtract?: boolean;
+}) & {
+    offset: number;
+    offsetExpression?: string;
+};
+export interface TimelineRecipeRect {
+    id: string;
+    type: 'rect';
+    fill: TimelineRecipeFill;
+    border?: TimelineRecipeBorder;
+    opacity?: number;
+    radius?: number;
+    content?: TimelineRecipeContent;
+    appearance?: TimelineRecipeStyle;
+}
+export interface TimelineRecipeSplit {
+    id: string;
+    type: 'split';
+    axis: 'x' | 'y';
+    at: TimelineRecipeBoundary;
+    first: TimelineRecipeNode;
+    second: TimelineRecipeNode;
+}
+export type TimelineRecipeNode = TimelineRecipeRect | TimelineRecipeSplit;
+export interface TimelineRecipeOverlay extends TimelineRecipeRect {
+    top: number;
+    height: number;
+    from?: TimelineRecipeBoundary;
+    to?: TimelineRecipeBoundary;
+}
+export type TimelineRecipeShape = 'rect' | 'circle' | 'diamond' | 'triangle';
+export interface TimelineRecipeElement extends TimelineRecipeRect {
+    shape: TimelineRecipeShape;
+    position: {
+        blockId?: string;
+        x: TimelineRecipeBoundary;
+        y: Exclude<TimelineRecipeBoundary, {
+            mode: 'time';
+        }>;
+        width: number;
+        height: number;
+    };
+}
+export interface TimelineRecipeLayout {
+    layout: TimelineRecipeNode;
+    overlays?: TimelineRecipeOverlay[];
+    elements?: TimelineRecipeElement[];
+}
+export interface TimelineRecipeBounds {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+export interface TimelineRecipeGeometry {
+    rectangles: Record<string, TimelineRecipeBounds>;
+    dividers: Record<string, {
+        bounds: TimelineRecipeBounds;
+        position: number;
+        axis: 'x' | 'y';
+        invalid: boolean;
+    }>;
+    elementClips?: Record<string, TimelineRecipeBounds>;
+}
+interface TimelineRecipeGeometryInput {
+    bounds: TimelineRecipeBounds;
+    task: object;
+    timeToPx: (time: number) => number;
+    evaluate?: (expression: string) => unknown;
+    styles?: Readonly<Record<string, Partial<TimelineRecipeStyleValues>>>;
+}
+export declare function createTimelineRecipeLayout(): TimelineRecipeLayout;
+export declare function timelineRecipeIconSvg(shapes: readonly TimelineRecipeIconShape[], color?: string): string;
+export declare function timelineRecipeField(source: unknown, path: string): unknown;
+export declare function timelineRecipeTaskPath(path: string): string;
+export declare function readTimelineRecipeText(content: TimelineRecipeContent, task: object, evaluate?: (expression: string) => unknown): string;
+export declare function isTimelineRecipeContentVisible(content: TimelineRecipeContent, evaluate?: (expression: string) => unknown): boolean;
+export declare const TIMELINE_RECIPE_EXPRESSION_PREFIX = "recipeExpression:";
+export declare function timelineRecipeExpressions(recipe: TimelineRecipeLayout): string[];
+export declare function timelineRecipeInstant(value: unknown): number;
+export declare function measureTimelineRecipe(recipe: TimelineRecipeLayout, input: TimelineRecipeGeometryInput): TimelineRecipeGeometry;
+export declare function timelineRecipeRects(recipe: TimelineRecipeLayout): TimelineRecipeRect[];
+export declare function validateTimelineRecipeLayout(value: unknown): asserts value is TimelineRecipeLayout;
+export type TimelineRecipeTarget = 'task' | 'summary' | 'background';
+export declare function isTimelineRecipeTarget(value: unknown): value is TimelineRecipeTarget;
+export declare function timelineIntervalRecipeTarget(interval: {
+    type?: string;
+    showWhenGroup?: string;
+}): TimelineRecipeTarget | undefined;
+export {};
+```
+
 ## src/features/core/modules/domain/documents/domain-document-descriptors.ts
 
-Исходный модуль: [src/features/core/modules/domain/documents/domain-document-descriptors.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/documents/domain-document-descriptors.ts)
+Исходный модуль: `src/features/core/modules/domain/documents/domain-document-descriptors.ts`
 
 ```ts
 import type { DocumentSerializationContext } from '@/features/core/modules/domain/documents/service-document-serializer';
@@ -179,7 +549,7 @@ export {};
 
 ## src/features/core/modules/domain/documents/service-document-serializer.ts
 
-Исходный модуль: [src/features/core/modules/domain/documents/service-document-serializer.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/documents/service-document-serializer.ts)
+Исходный модуль: `src/features/core/modules/domain/documents/service-document-serializer.ts`
 
 ```ts
 import type { DomainDocumentType } from '@/features/core/modules/domain/types/document/document.types';
@@ -192,7 +562,7 @@ export declare function serializeServiceFolder(source: unknown, context: Pick<Do
 
 ## src/features/core/modules/domain/EndgeDomain_Module.ts
 
-Исходный модуль: [src/features/core/modules/domain/EndgeDomain_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/EndgeDomain_Module.ts)
+Исходный модуль: `src/features/core/modules/domain/EndgeDomain_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -567,7 +937,7 @@ export declare class EndgeDomain_Module extends EndgeModule<EndgeBootContext> {
 
 ## src/features/core/modules/domain/entities/RAction.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RAction.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RAction.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RAction.ts`
 
 ```ts
 import type { ActionImplementation, ActionTargetSelector } from '@/features/core/modules/actions/domain/action.types';
@@ -594,7 +964,7 @@ export declare class RAction extends REntity {
 
 ## src/features/core/modules/domain/entities/RAuthProfile.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RAuthProfile.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RAuthProfile.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RAuthProfile.ts`
 
 ```ts
 import type { AuthProfileAdapterId, AuthProfileConfig, AuthProfileCredentials, AuthSessionPolicy } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -616,7 +986,7 @@ export declare class RAuthProfile extends REntity {
 
 ## src/features/core/modules/domain/entities/RComponent.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponent.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponent.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponent.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -629,7 +999,7 @@ export declare function ReflectComponentToPayloadData(component: RComponent, com
 
 ## src/features/core/modules/domain/entities/RComponentBase.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentBase.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentBase.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentBase.ts`
 
 ```ts
 import type { ComponentType } from '@/features/core/modules/domain/types/document/document.types';
@@ -646,7 +1016,7 @@ export declare class RComponentBase extends REntity {
 
 ## src/features/core/modules/domain/entities/RComponentCore.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentCore.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentCore.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentCore.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -666,7 +1036,7 @@ export declare abstract class RComponentCore extends REntity {
 
 ## src/features/core/modules/domain/entities/RComponentDSL.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentDSL.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentDSL.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentDSL.ts`
 
 ```ts
 import { RComponentBase } from '@/features/core/modules/domain/entities/RComponentBase';
@@ -677,7 +1047,7 @@ export declare class RComponentDSL extends RComponentBase {
 
 ## src/features/core/modules/domain/entities/RComponentSFC.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentSFC.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentSFC.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentSFC.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -701,7 +1071,7 @@ export declare class RComponentSFC extends RComponentCore {
 
 ## src/features/core/modules/domain/entities/RComponentTable.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentTable.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentTable.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentTable.ts`
 
 ```ts
 import type { RComponentTableColumn } from '@/features/core/modules/domain/entities/RComponentTableColumn';
@@ -717,7 +1087,7 @@ export declare class RComponentTable extends RComponentBase {
 
 ## src/features/core/modules/domain/entities/RComponentTableColumn.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComponentTableColumn.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComponentTableColumn.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComponentTableColumn.ts`
 
 ```ts
 import type { Constructor } from '@endge/utils';
@@ -764,7 +1134,7 @@ export declare function RComponentTableColumn_isHtml(column: RComponentTableColu
 
 ## src/features/core/modules/domain/entities/RComposition.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComposition.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComposition.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComposition.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -791,7 +1161,7 @@ export declare class RComposition extends REntity {
 
 ## src/features/core/modules/domain/entities/RComputation.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RComputation.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RComputation.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RComputation.ts`
 
 ```ts
 import type { DiagnosticsProblemInput } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -812,7 +1182,7 @@ export declare class RComputation extends REntity {
 
 ## src/features/core/modules/domain/entities/RConfiguration.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RConfiguration.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RConfiguration.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RConfiguration.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -830,7 +1200,7 @@ export declare class RConfiguration extends REntity {
 
 ## src/features/core/modules/domain/entities/RConverter.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RConverter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RConverter.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RConverter.ts`
 
 ```ts
 import type { EntityManagement } from '@/features/core/modules/domain/types/document/entity-management.type';
@@ -852,7 +1222,7 @@ export declare class RConverter extends REntity {
 
 ## src/features/core/modules/domain/entities/RDataView.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RDataView.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RDataView.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RDataView.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -866,7 +1236,7 @@ export declare class RDataView extends REntity {
 
 ## src/features/core/modules/domain/entities/REntity.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/REntity.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/REntity.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/REntity.ts`
 
 ```ts
 import type { DiagnosticsProblemInput } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -905,7 +1275,7 @@ export declare class REntity<TId extends string | number = number> {
 
 ## src/features/core/modules/domain/entities/RFacet.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RFacet.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RFacet.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RFacet.ts`
 
 ```ts
 import type { EndgeDocumentServerState } from '@/features/core/modules/domain/types/document/domain-snapshot.type';
@@ -923,7 +1293,7 @@ export declare class RFacet extends REntity<string | number> {
 
 ## src/features/core/modules/domain/entities/RFacetDocument.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RFacetDocument.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RFacetDocument.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RFacetDocument.ts`
 
 ```ts
 import type { EndgeConfigurationContribution } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -940,7 +1310,7 @@ export declare class RFacetDocument extends REntity<string | number> {
 
 ## src/features/core/modules/domain/entities/RField.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RField.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RField.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RField.ts`
 
 ```ts
 export declare class RField {
@@ -956,7 +1326,7 @@ export declare class RField {
 
 ## src/features/core/modules/domain/entities/RFilter.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RFilter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RFilter.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RFilter.ts`
 
 ```ts
 import type { DomainDocumentType } from '@/features/core/modules/domain/types/document/document.types';
@@ -974,7 +1344,7 @@ export declare class RFilter extends REntity {
 
 ## src/features/core/modules/domain/entities/RFolder.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RFolder.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RFolder.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RFolder.ts`
 
 ```ts
 import { REntity } from '@/features/core/modules/domain/entities/REntity';
@@ -992,7 +1362,7 @@ export declare class RFolder extends REntity {
 
 ## src/features/core/modules/domain/entities/RI18nBundle.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RI18nBundle.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RI18nBundle.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RI18nBundle.ts`
 
 ```ts
 import type { DiagnosticsProblemInput } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -1012,7 +1382,7 @@ export declare class RI18nBundle extends REntity {
 
 ## src/features/core/modules/domain/entities/RIntegration.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RIntegration.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RIntegration.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RIntegration.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1034,7 +1404,7 @@ export declare class RIntegration extends REntity {
 
 ## src/features/core/modules/domain/entities/RMock.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RMock.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RMock.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RMock.ts`
 
 ```ts
 import type { DiagnosticsProblemInput } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -1057,7 +1427,7 @@ export declare class RMock extends REntity {
 
 ## src/features/core/modules/domain/entities/RNavigation.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RNavigation.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RNavigation.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RNavigation.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1086,7 +1456,7 @@ export declare class RNavigation extends REntity {
 
 ## src/features/core/modules/domain/entities/RPage.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RPage.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RPage.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RPage.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1133,7 +1503,7 @@ export declare class RPage extends REntity {
 
 ## src/features/core/modules/domain/entities/RPageTemplate.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RPageTemplate.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RPageTemplate.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RPageTemplate.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1170,7 +1540,7 @@ export declare class RPageTemplate extends REntity {
 
 ## src/features/core/modules/domain/entities/RPolicy.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RPolicy.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RPolicy.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RPolicy.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1184,7 +1554,7 @@ export declare class RPolicy extends REntity {
 
 ## src/features/core/modules/domain/entities/RQuery.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RQuery.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RQuery.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RQuery.ts`
 
 ```ts
 import { REntity } from '@/features/core/modules/domain/entities/REntity';
@@ -1198,7 +1568,7 @@ export declare class RQuery extends REntity {
 
 ## src/features/core/modules/domain/entities/RSimulation.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RSimulation.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RSimulation.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RSimulation.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1213,7 +1583,7 @@ export declare class RSimulation extends REntity {
 
 ## src/features/core/modules/domain/entities/RStore.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RStore.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RStore.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RStore.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1228,7 +1598,7 @@ export declare class RStore extends REntity {
 
 ## src/features/core/modules/domain/entities/RStream.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RStream.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RStream.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RStream.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1243,7 +1613,7 @@ export declare class RStream extends REntity {
 
 ## src/features/core/modules/domain/entities/RStyle.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RStyle.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RStyle.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RStyle.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1262,7 +1632,7 @@ export declare class RStyle extends REntity {
 
 ## src/features/core/modules/domain/entities/RType.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RType.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RType.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RType.ts`
 
 ```ts
 import { REntity } from '@/features/core/modules/domain/entities/REntity';
@@ -1278,7 +1648,7 @@ export declare class RType extends REntity<string> {
 
 ## src/features/core/modules/domain/entities/RUpdate.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RUpdate.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RUpdate.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RUpdate.ts`
 
 ```ts
 import type { DuplicateOptions } from '@/features/core/modules/domain/entities/REntity';
@@ -1294,7 +1664,7 @@ export declare class RUpdate extends REntity {
 
 ## src/features/core/modules/domain/entities/RVersion.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RVersion.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RVersion.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RVersion.ts`
 
 ```ts
 export declare class RVersion {
@@ -1323,7 +1693,7 @@ export declare class RVersion {
 
 ## src/features/core/modules/domain/entities/RVocabs.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RVocabs.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RVocabs.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RVocabs.ts`
 
 ```ts
 import type { DiagnosticsProblemInput } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -1356,7 +1726,7 @@ export declare function createLegacyVocabSource(input: {
 
 ## src/features/core/modules/domain/entities/RWorkspace.ts
 
-Исходный модуль: [src/features/core/modules/domain/entities/RWorkspace.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/entities/RWorkspace.ts)
+Исходный модуль: `src/features/core/modules/domain/entities/RWorkspace.ts`
 
 ```ts
 import type { EndgeConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -1377,7 +1747,7 @@ export declare function normalizeEndgeWorkspaceDefinition(input: unknown): Endge
 
 ## src/features/core/modules/domain/resolved/resolved-entity-index.ts
 
-Исходный модуль: [src/features/core/modules/domain/resolved/resolved-entity-index.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/resolved/resolved-entity-index.ts)
+Исходный модуль: `src/features/core/modules/domain/resolved/resolved-entity-index.ts`
 
 ```ts
 import type { REntity } from '@/features/core/modules/domain/entities/REntity';
@@ -1393,7 +1763,7 @@ export declare class ResolvedEntityIndex {
 
 ## src/features/core/modules/domain/types/component/component-core.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/component-core.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/component-core.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/component-core.types.ts`
 
 ```ts
 export type RComponentRenderTarget = 'dom' | 'canvas';
@@ -1454,7 +1824,7 @@ export declare function createEmptyComponentDependencies(): RComponentDependenci
 
 ## src/features/core/modules/domain/types/component/component.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/component.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/component.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/component.types.ts`
 
 ```ts
 import type { RComponentDSL } from '@/features/core/modules/domain/entities/RComponentDSL';
@@ -1472,7 +1842,7 @@ export type ColumnComponentType = ComponentType.Html | ComponentType.Component;
 
 ## src/features/core/modules/domain/types/component/sfc/ast.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/ast.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/ast.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/ast.types.ts`
 
 ```ts
 import type { File } from '@babel/types';
@@ -1565,7 +1935,7 @@ export interface RComponentSFC_AST_Style {
 
 ## src/features/core/modules/domain/types/component/sfc/dependencies.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/dependencies.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/dependencies.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/dependencies.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_DataMetaReference, RComponentSFC_IR_Read } from './ir.types';
@@ -1583,7 +1953,7 @@ export interface RComponentSFC_RuntimeContextDependency {
     raw: string;
     read: RComponentSFC_IR_Read;
 }
-export type RComponentSFC_RuntimeBoundaryKind = 'table';
+export type RComponentSFC_RuntimeBoundaryKind = 'table' | 'timeline';
 export interface RComponentSFC_RuntimeTableColumnDependency {
     id: string;
     key: string;
@@ -1613,6 +1983,7 @@ export interface RComponentSFC_RuntimeMetaDependency {
 }
 export interface RComponentSFC_RuntimeDependencies {
     props: RComponentSFC_RuntimeDependency[];
+    rootProps?: RComponentSFC_RuntimeDependency[];
     context: RComponentSFC_RuntimeContextDependency[];
     boundaries: RComponentSFC_RuntimeBoundaryDependency[];
     vocabs?: RComponentSFC_RuntimeVocabDependency[];
@@ -1623,7 +1994,7 @@ export declare function createEmptyComponentSFCRuntimeDependencies(): RComponent
 
 ## src/features/core/modules/domain/types/component/sfc/expression-ir.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/expression-ir.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/expression-ir.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/expression-ir.types.ts`
 
 ```ts
 export type ComponentSFCExpressionIR = {
@@ -1681,7 +2052,7 @@ export type ComponentSFCExpressionIR = {
 
 ## src/features/core/modules/domain/types/component/sfc/intrinsic-events.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/intrinsic-events.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/intrinsic-events.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/intrinsic-events.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_Tag } from './ir.types';
@@ -1739,14 +2110,13 @@ export interface TimelineRangeChangedEvent {
 }
 export declare const TIMELINE_CHART_EVENT: ComponentSFCIntrinsicEventDefinition;
 export declare const TIMELINE_GROUP_EVENT: ComponentSFCIntrinsicEventDefinition;
-export declare const TIMELINE_FOCUS_TASK_ACTION = "timeline.focusTask";
 export declare function listComponentSFCEventCapableTags(): readonly RComponentSFC_IR_Tag[];
 export declare function getComponentSFCIntrinsicEventDefinitions(tag: RComponentSFC_IR_Tag): readonly ComponentSFCIntrinsicEventDefinition[];
 ```
 
 ## src/features/core/modules/domain/types/component/sfc/ir.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/ir.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/ir.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/ir.types.ts`
 
 ```ts
 import type { RComponentDiagnostic } from '../component-core.types';
@@ -1868,7 +2238,7 @@ export interface ComponentSFCEditedEventPayload<T = unknown> {
     previousValue: T;
 }
 export type RComponentSFC_IR_Node = RComponentSFC_IR_ElementNode | RComponentSFC_IR_TextNode | RComponentSFC_IR_ExpressionNode;
-export type RComponentSFC_IR_Tag = 'Text' | 'DateTime' | 'Number' | 'Icon' | 'Badge' | 'Dot' | 'Box' | 'Flex' | 'Grid' | 'Divider' | 'Input' | 'Textarea' | 'Checkbox' | 'Select' | 'Tooltip' | 'TooltipTrigger' | 'TooltipContent' | 'Component' | 'Table' | 'TimelineChart' | 'TimelineGroup' | 'Column' | 'Cell' | 'ColumnMenu' | 'CellMenu' | 'RowMenu' | 'MenuItem' | 'MenuSeparator' | 'Editable' | 'Variant';
+export type RComponentSFC_IR_Tag = 'Text' | 'DateTime' | 'Number' | 'Icon' | 'Badge' | 'Dot' | 'Box' | 'Flex' | 'Grid' | 'Divider' | 'Input' | 'Textarea' | 'Checkbox' | 'Select' | 'Tooltip' | 'TooltipTrigger' | 'TooltipContent' | 'Component' | 'Table' | 'TimelineChart' | 'TimelineTaskRecipe' | 'TimelineGroup' | 'Column' | 'Cell' | 'ColumnMenu' | 'CellMenu' | 'RowMenu' | 'MenuItem' | 'MenuSeparator' | 'Editable' | 'Variant';
 export interface RComponentSFC_IR_ElementNode {
     id: string;
     kind: 'element';
@@ -2022,7 +2392,7 @@ export type RComponentSFC_IR_Style = EndgeStyleSheetArtifact;
 
 ## src/features/core/modules/domain/types/component/sfc/location.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/location.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/location.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/location.types.ts`
 
 ```ts
 export interface RComponentSFC_SourceRange {
@@ -2037,7 +2407,7 @@ export interface RComponentSFC_SourceRange {
 
 ## src/features/core/modules/domain/types/component/sfc/metadata-visual.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/metadata-visual.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/metadata-visual.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/metadata-visual.types.ts`
 
 ```ts
 import type { RComponentSFC_SourceRange } from './location.types';
@@ -2063,7 +2433,7 @@ export interface ComponentSFCMetadataSourcePatchResult {
 
 ## src/features/core/modules/domain/types/component/sfc/ports-source.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/ports-source.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/ports-source.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/ports-source.types.ts`
 
 ```ts
 import type { RComponentSFC_SourceRange } from './location.types';
@@ -2110,7 +2480,7 @@ export interface ComponentSFCPortsSourcePatchResult {
 
 ## src/features/core/modules/domain/types/component/sfc/ports.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/ports.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/ports.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/ports.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_Value } from './ir.types';
@@ -2370,7 +2740,7 @@ export declare function createEmptyComponentSFCPortManifest(): ComponentSFCPortM
 
 ## src/features/core/modules/domain/types/component/sfc/props-visual.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/props-visual.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/props-visual.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/props-visual.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_Prop } from './ir.types';
@@ -2395,7 +2765,7 @@ export interface ComponentSFCPropsSourcePatchResult {
 
 ## src/features/core/modules/domain/types/component/sfc/renderer-tags.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/renderer-tags.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/renderer-tags.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/renderer-tags.ts`
 
 ```ts
 export declare const ENDGE_SFC_RENDER_ADAPTER_REQUIRED_KEYS: readonly [
@@ -2441,7 +2811,7 @@ export declare function isEndgeSFCRendererTag(value: unknown): value is EndgeSFC
 
 ## src/features/core/modules/domain/types/component/sfc/source.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/source.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/source.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/source.types.ts`
 
 ```ts
 export interface RComponentSFCSource_Script {
@@ -2463,7 +2833,7 @@ export interface RComponentSFCSource_Parts {
 
 ## src/features/core/modules/domain/types/component/sfc/table-events.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/table-events.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/table-events.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/table-events.types.ts`
 
 ```ts
 export type TableSelectionMode = 'none' | 'single' | 'multiple';
@@ -2576,7 +2946,7 @@ export declare const TABLE_EVENT_DEFINITIONS: readonly TableEventDefinition[];
 
 ## src/features/core/modules/domain/types/component/sfc/table-visibility.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/table-visibility.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/table-visibility.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/table-visibility.types.ts`
 
 ```ts
 import type { RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -2588,7 +2958,7 @@ export interface ComponentSFCTableColumnVisibilityDescriptor {
 
 ## src/features/core/modules/domain/types/component/sfc/tag-attribute-contract.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/tag-attribute-contract.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/tag-attribute-contract.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/tag-attribute-contract.types.ts`
 
 ```ts
 export type ComponentSFCTagAttributeLiteral = string | number | boolean;
@@ -2710,7 +3080,7 @@ export declare const ENDGE_SFC_TAG_ATTRIBUTE_CONTRACTS: {
                 false
             ];
             readonly defaultValue: false;
-            readonly description: "Оставить заголовок и компактное представление диаграммы.";
+            readonly description: "Свернуть диаграмму. Пресет может оставить компактное представление.";
         }
     ];
     readonly TimelineGroup: readonly [
@@ -2965,7 +3335,7 @@ export declare function getComponentSFCTagAttributeContract(tag: string, attribu
 
 ## src/features/core/modules/domain/types/component/sfc/tag-input-contract.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/tag-input-contract.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/tag-input-contract.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/tag-input-contract.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_Tag } from './ir.types';
@@ -3250,14 +3620,402 @@ export declare const ENDGE_SFC_TAG_INPUT_CONTRACTS: {
 export declare function getComponentSFCTagInputContract(tag: RComponentSFC_IR_Tag): readonly ComponentSFCTagInputContract[];
 ```
 
+## src/features/core/modules/domain/types/component/sfc/timeline-runtime.types.ts
+
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/timeline-runtime.types.ts`
+
+```ts
+import type { ComponentSFCIntrinsicEventDefinition } from './intrinsic-events.types';
+export declare const TIMELINE_NATIVE_EVENT_NAMES: {
+    readonly Click: "timelineClick";
+    readonly DoubleClick: "timelineDoubleClick";
+    readonly ContextMenu: "timelineContextMenu";
+    readonly MouseUp: "timelineMouseUp";
+    readonly MouseDown: "timelineMouseDown";
+    readonly MouseMove: "timelineMouseMove";
+    readonly MouseOver: "timelineMouseOver";
+    readonly MouseOut: "timelineMouseOut";
+    readonly GroupColumnResizeStart: "groupColumnResizeStart";
+    readonly GroupColumnResizeMove: "groupColumnResizeMove";
+    readonly GroupColumnResizeEnd: "groupColumnResizeEnd";
+    readonly UngroupedPanelResizeStart: "ungroupedPanelResizeStart";
+    readonly UngroupedPanelResizeMove: "ungroupedPanelResizeMove";
+    readonly UngroupedPanelResizeEnd: "ungroupedPanelResizeEnd";
+    readonly BeforeTaskDragStart: "beforeTaskDragStart";
+    readonly TaskDragStart: "taskDragStart";
+    readonly BeforeTaskDragMove: "beforeTaskDragMove";
+    readonly TaskDragMove: "taskDragMove";
+    readonly BeforeTaskDragEnd: "beforeTaskDragEnd";
+    readonly TaskDragEnd: "taskDragEnd";
+    readonly TaskDragCancelled: "taskDragCancelled";
+    readonly PointClick: "pointClick";
+    readonly PointDoubleClick: "pointDoubleClick";
+    readonly PointContextMenu: "pointContextMenu";
+    readonly PointMouseEnter: "pointMouseEnter";
+    readonly PointMouseLeave: "pointMouseLeave";
+    readonly BeforePointDragStart: "beforePointDragStart";
+    readonly PointDragStart: "pointDragStart";
+    readonly PointDragMove: "pointDragMove";
+    readonly BeforePointDragEnd: "beforePointDragEnd";
+    readonly PointDragEnd: "pointDragEnd";
+    readonly PointDragCancel: "pointDragCancel";
+    readonly LinkClick: "linkClick";
+    readonly LinkDoubleClick: "linkDoubleClick";
+    readonly LinkContextMenu: "linkContextMenu";
+    readonly LinkMouseEnter: "linkMouseEnter";
+    readonly LinkMouseLeave: "linkMouseLeave";
+    readonly BeforeLinkReconnectStart: "beforeLinkReconnectStart";
+    readonly LinkReconnectStart: "linkReconnectStart";
+    readonly LinkReconnectMove: "linkReconnectMove";
+    readonly BeforeLinkReconnectEnd: "beforeLinkReconnectEnd";
+    readonly LinkReconnectEnd: "linkReconnectEnd";
+    readonly LinkReconnectCancel: "linkReconnectCancel";
+    readonly BeforeLinkRouteEditStart: "beforeLinkRouteEditStart";
+    readonly LinkRouteEditStart: "linkRouteEditStart";
+    readonly LinkRoutePointAdd: "linkRoutePointAdd";
+    readonly LinkRoutePointMove: "linkRoutePointMove";
+    readonly LinkRoutePointRemove: "linkRoutePointRemove";
+    readonly BeforeLinkRouteEditEnd: "beforeLinkRouteEditEnd";
+    readonly LinkRouteEditEnd: "linkRouteEditEnd";
+    readonly LinkRouteEditCancel: "linkRouteEditCancel";
+    readonly LinkRouteReset: "linkRouteReset";
+    readonly SelectionChanged: "selectionChanged";
+    readonly PointSelectionChanged: "pointSelectionChanged";
+    readonly LinkSelectionChanged: "linkSelectionChanged";
+    readonly AnnotationSelectionChanged: "annotationSelectionChanged";
+    readonly PortValidationFailed: "portValidationFailed";
+    readonly LinkValidationFailed: "linkValidationFailed";
+    readonly AnnotationEditRejected: "annotationEditRejected";
+    readonly RangeChanged: "rangeChanged";
+    readonly ViewportChanged: "viewportChanged";
+    readonly ScrollMainPanel: "scrollMainPanel";
+    readonly ScrollUngroupedPanel: "scrollUngroupedPanel";
+    readonly DataChanged: "dataChanged";
+    readonly OptionsChanged: "optionsChanged";
+    readonly HistoryChanged: "historyChanged";
+    readonly HistoryCommit: "historyCommit";
+    readonly HistoryUndo: "historyUndo";
+    readonly HistoryRedo: "historyRedo";
+    readonly HistoryClear: "historyClear";
+};
+export declare const TIMELINE_NATIVE_EVENT_DEFINITIONS: readonly ComponentSFCIntrinsicEventDefinition[];
+export interface TimelineChartEventPayload {
+    [key: string]: unknown;
+}
+export declare const TIMELINE_RUNTIME_ACTIONS: {
+    readonly focusTask: readonly [
+        "Показать задачу",
+        "{ id: string, options?: object }",
+        "Boolean"
+    ];
+    readonly focusGroup: readonly [
+        "Показать группу",
+        "{ id: string, align?: \"start\" | \"center\" | \"end\" }",
+        "Boolean"
+    ];
+    readonly getOptions: readonly [
+        "Прочитать настройки",
+        "void",
+        "Object"
+    ];
+    readonly setOptions: readonly [
+        "Обновить настройки",
+        "{ options: object }",
+        "void"
+    ];
+    readonly resetOptions: readonly [
+        "Сбросить настройки, заданные Actions",
+        "void",
+        "void"
+    ];
+    readonly getViewport: readonly [
+        "Прочитать видимую область",
+        "void",
+        "Object"
+    ];
+    readonly setViewport: readonly [
+        "Изменить видимую область",
+        "{ viewport: object }",
+        "void"
+    ];
+    readonly setRange: readonly [
+        "Установить видимый диапазон времени",
+        "{ start: number, end: number }",
+        "void"
+    ];
+    readonly getData: readonly [
+        "Прочитать данные диаграммы",
+        "void",
+        "Object"
+    ];
+    readonly setData: readonly [
+        "Заменить данные диаграммы",
+        "{ data: object, history?: object }",
+        "void"
+    ];
+    readonly addData: readonly [
+        "Добавить данные",
+        "{ data: object, history?: object }",
+        "void"
+    ];
+    readonly updateData: readonly [
+        "Обновить данные по ID",
+        "{ data: object, history?: object }",
+        "void"
+    ];
+    readonly removeData: readonly [
+        "Удалить данные по ID",
+        "{ data: object, history?: object }",
+        "void"
+    ];
+    readonly scheduleUpdate: readonly [
+        "Отложить обновление данных",
+        "{ data: object }",
+        "void"
+    ];
+    readonly scheduleRemove: readonly [
+        "Отложить удаление данных",
+        "{ data: object }",
+        "void"
+    ];
+    readonly getSelectedTaskIds: readonly [
+        "Прочитать ID выбранных задач",
+        "void",
+        "string[]"
+    ];
+    readonly getSelectedPoints: readonly [
+        "Прочитать выбранные точки",
+        "void",
+        "object[]"
+    ];
+    readonly getSelectedLinks: readonly [
+        "Прочитать выбранные связи",
+        "void",
+        "object[]"
+    ];
+    readonly selectTasks: readonly [
+        "Выбрать задачи",
+        "{ ids: string[], clearPrevious?: boolean }",
+        "void"
+    ];
+    readonly selectPoints: readonly [
+        "Выбрать точки",
+        "{ ids: string[], clearPrevious?: boolean }",
+        "void"
+    ];
+    readonly selectLinks: readonly [
+        "Выбрать связи",
+        "{ ids: string[], clearPrevious?: boolean }",
+        "void"
+    ];
+    readonly unselectPoints: readonly [
+        "Снять выделение точек",
+        "{ ids: string[] }",
+        "void"
+    ];
+    readonly unselectLinks: readonly [
+        "Снять выделение связей",
+        "{ ids: string[] }",
+        "void"
+    ];
+    readonly selectAnnotations: readonly [
+        "Выбрать точки и связи",
+        "{ points?: string[], links?: string[], clearPrevious?: boolean }",
+        "void"
+    ];
+    readonly clearSelection: readonly [
+        "Снять выделение",
+        "void",
+        "void"
+    ];
+    readonly expandGroup: readonly [
+        "Раскрыть группу ресурсов",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly collapseGroup: readonly [
+        "Свернуть группу ресурсов",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly toggleGroup: readonly [
+        "Переключить группу ресурсов",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly setGroupExpanded: readonly [
+        "Установить состояние группы",
+        "{ id: string, expanded: boolean }",
+        "Boolean"
+    ];
+    readonly expandGroupBranch: readonly [
+        "Раскрыть ветку групп",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly collapseGroupBranch: readonly [
+        "Свернуть ветку групп",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly expandTaskGroup: readonly [
+        "Раскрыть группу задач",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly collapseTaskGroup: readonly [
+        "Свернуть группу задач",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly collapseAllTaskGroups: readonly [
+        "Свернуть все группы задач",
+        "void",
+        "void"
+    ];
+    readonly toggleCollapse: readonly [
+        "Переключить схлопывание задач в строке",
+        "{ id: string }",
+        "Boolean"
+    ];
+    readonly toggleCollapseAll: readonly [
+        "Переключить схлопывание задач во всех строках",
+        "void",
+        "void"
+    ];
+    readonly getExpandedTaskGroupId: readonly [
+        "Прочитать ID раскрытой группы задач",
+        "void",
+        "string | null"
+    ];
+    readonly getHistory: readonly [
+        "Прочитать состояние истории",
+        "void",
+        "Object"
+    ];
+    readonly undo: readonly [
+        "Отменить изменение",
+        "void",
+        "Boolean"
+    ];
+    readonly redo: readonly [
+        "Повторить изменение",
+        "void",
+        "Boolean"
+    ];
+    readonly clearHistory: readonly [
+        "Очистить историю",
+        "void",
+        "void"
+    ];
+    readonly pauseHistory: readonly [
+        "Приостановить запись истории",
+        "void",
+        "void"
+    ];
+    readonly resumeHistory: readonly [
+        "Возобновить запись истории",
+        "void",
+        "void"
+    ];
+    readonly refresh: readonly [
+        "Обновить отрисовку",
+        "void",
+        "void"
+    ];
+    readonly getRenderingState: readonly [
+        "Прочитать состояние отрисовки",
+        "void",
+        "Object"
+    ];
+    readonly setTheme: readonly [
+        "Применить тему диаграммы",
+        "{ id: string }",
+        "void"
+    ];
+    readonly resize: readonly [
+        "Изменить размер диаграммы",
+        "{ options?: object }",
+        "void"
+    ];
+    readonly getPorts: readonly [
+        "Прочитать порты аннотаций",
+        "{ direction?: \"incoming\" | \"outgoing\" }",
+        "object[]"
+    ];
+    readonly hitTestBatch: readonly [
+        "Найти задачи по координатам",
+        "{ points: object[] }",
+        "Array<object | null>"
+    ];
+    readonly hitTestCluster: readonly [
+        "Найти кластер по координатам",
+        "{ point: object }",
+        "object | null"
+    ];
+    readonly getTaskOverlayAnchor: readonly [
+        "Прочитать координаты задачи для оверлея",
+        "{ id: string }",
+        "object | null"
+    ];
+    readonly openOverlay: readonly [
+        "Открыть оверлей",
+        "{ overlay: string | object, payload?: object }",
+        "string | null"
+    ];
+    readonly updateOverlay: readonly [
+        "Обновить оверлей",
+        "{ id: string, patch: object }",
+        "void"
+    ];
+    readonly closeOverlay: readonly [
+        "Закрыть оверлей",
+        "{ id?: string }",
+        "void"
+    ];
+    readonly closeOverlays: readonly [
+        "Закрыть все оверлеи",
+        "void",
+        "void"
+    ];
+    readonly getOpenOverlayIds: readonly [
+        "Прочитать ID открытых оверлеев",
+        "void",
+        "string[]"
+    ];
+    readonly addCustomTime: readonly [
+        "Добавить метку времени",
+        "{ marker: object, groupId?: string }",
+        "void"
+    ];
+    readonly clearCustom: readonly [
+        "Очистить область custom time",
+        "{ id?: string }",
+        "void"
+    ];
+    readonly clearAllCustom: readonly [
+        "Очистить все области custom time",
+        "void",
+        "void"
+    ];
+};
+export type TimelineRuntimeActionName = keyof typeof TIMELINE_RUNTIME_ACTIONS;
+export type TimelineRuntimeActionTarget = {
+    [Name in TimelineRuntimeActionName]: (input: unknown) => unknown;
+};
+export declare const TIMELINE_FOCUS_TASK_ACTION = "timeline.focusTask";
+```
+
 ## src/features/core/modules/domain/types/component/sfc/visual-projection.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/component/sfc/visual-projection.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/component/sfc/visual-projection.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/component/sfc/visual-projection.types.ts`
 
 ```ts
 import type { RComponentSFC_IR_Tag } from './ir.types';
 import type { RComponentSFC_SourceRange } from './location.types';
 import type { EndgeSFCEditingConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
+import type { TimelineAppearanceSelection } from '@/features/core/modules/domain/component/timeline-appearance';
+import type { TimelineRecipeTarget } from '@/features/core/modules/domain/component/timeline-task-recipe';
 import type { RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
 import type { TypeSourceDefinition } from '@/features/core/modules/source/domain/types/type-source.types';
 export type ComponentSFCVisualSourceValue = {
@@ -3556,11 +4314,24 @@ export interface ComponentSFCTableVisualProjection {
     columns: ComponentSFCTableColumnProjection[];
     sourceRange: RComponentSFC_SourceRange;
 }
+export interface ComponentSFCTimelineRecipeVisualNode {
+    target?: TimelineRecipeTarget;
+    selectionHighlight?: false | TimelineAppearanceSelection;
+    paused?: boolean;
+    id: string;
+    name: string;
+    kind: string;
+    when: string;
+    json: string;
+    sourceRange: RComponentSFC_SourceRange;
+}
 export interface ComponentSFCTimelineVisualNode {
     tag: 'TimelineChart' | 'TimelineGroup';
     attributes: ComponentSFCVisualAttribute[];
     sourceRange: RComponentSFC_SourceRange;
     charts: ComponentSFCTimelineVisualNode[];
+    recipes: ComponentSFCTimelineRecipeVisualNode[];
+    columns: Pick<ComponentSFCTimelineVisualNode, 'attributes' | 'sourceRange'>[];
 }
 export interface ComponentSFCVisualInspection {
     support: {
@@ -3579,7 +4350,7 @@ export interface ComponentSFCVisualInspection {
 
 ## src/features/core/modules/domain/types/computation/computation-program.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/computation/computation-program.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/computation/computation-program.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/computation/computation-program.types.ts`
 
 ```ts
 import type { ComputationSourceDocument } from './computation-source.types';
@@ -3621,7 +4392,7 @@ export interface ComputationProgramPayload {
 
 ## src/features/core/modules/domain/types/computation/computation-runtime.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/computation/computation-runtime.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/computation/computation-runtime.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/computation/computation-runtime.types.ts`
 
 ```ts
 import type { SourceExpressionIR } from '@/features/core/modules/source/domain/types/source-expression.types';
@@ -3674,7 +4445,7 @@ export interface ComputationOverride {
 
 ## src/features/core/modules/domain/types/computation/computation-source.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/computation/computation-source.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/computation/computation-source.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/computation/computation-source.types.ts`
 
 ```ts
 import type { ComputationContractField } from './computation-program.types';
@@ -3711,7 +4482,7 @@ export interface ComputationSourceDocument {
 
 ## src/features/core/modules/domain/types/computation/computation.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/computation/computation.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/computation/computation.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/computation/computation.types.ts`
 
 ```ts
 export * from './computation-program.types';
@@ -3721,7 +4492,7 @@ export * from './computation-source.types';
 
 ## src/features/core/modules/domain/types/document/document-create.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document-create.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document-create.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document-create.type.ts`
 
 ```ts
 import type { DomainDocumentType } from './document.types';
@@ -3744,7 +4515,7 @@ export interface DocumentCreateResult {
 
 ## src/features/core/modules/domain/types/document/document-draft.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document-draft.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document-draft.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document-draft.type.ts`
 
 ```ts
 export interface DocumentDraftOptions {
@@ -3756,7 +4527,7 @@ export interface DocumentDraftOptions {
 
 ## src/features/core/modules/domain/types/document/document-identity.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document-identity.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document-identity.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document-identity.types.ts`
 
 ```ts
 export type EndgeFacetId = string;
@@ -3791,7 +4562,7 @@ export type EndgeI18nBundleId = string;
 
 ## src/features/core/modules/domain/types/document/document-metadata.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document-metadata.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document-metadata.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document-metadata.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -3834,7 +4605,7 @@ export interface DocumentMetadataPatchResult {
 
 ## src/features/core/modules/domain/types/document/document-move.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document-move.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document-move.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document-move.type.ts`
 
 ```ts
 import type { DomainDocumentType } from './document.types';
@@ -3846,7 +4617,7 @@ export interface EndgeDomainDocumentMove {
 
 ## src/features/core/modules/domain/types/document/document.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/document.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/document.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/document.types.ts`
 
 ```ts
 import type { RAction } from '@/features/core/modules/domain/entities/RAction';
@@ -3960,7 +4731,7 @@ export type RDocument = RComponent | RComponentSFC | RQuery | RDataView | RCompo
 
 ## src/features/core/modules/domain/types/document/domain-export.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/domain-export.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/domain-export.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/domain-export.type.ts`
 
 ```ts
 import type { EndgeWorkspaceDefinition } from '@/features/core/modules/workspace/domain/workspace.types';
@@ -4040,7 +4811,7 @@ export interface EndgeDomainBundle {
 
 ## src/features/core/modules/domain/types/document/domain-provider.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/domain-provider.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/domain-provider.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/domain-provider.type.ts`
 
 ```ts
 import type { EndgeLiveDomainDocument, EndgeLiveDomainSnapshot, EndgeWorkspaceServerState } from '@/features/core/modules/domain/types/document/domain-snapshot.type';
@@ -4187,7 +4958,7 @@ export interface EndgeDomainRepositoryCapabilities {
 
 ## src/features/core/modules/domain/types/document/domain-snapshot.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/domain-snapshot.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/domain-snapshot.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/domain-snapshot.type.ts`
 
 ```ts
 import type { EndgeDomainBundle, EndgePortableDocuments } from '@/features/core/modules/domain/types/document/domain-export.type';
@@ -4228,7 +4999,7 @@ export type EndgeLiveDomainSnapshot = Omit<EndgeDomainBundle, 'documents' | 'wor
 
 ## src/features/core/modules/domain/types/document/entity-management.type.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/entity-management.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/entity-management.type.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/entity-management.type.ts`
 
 ```ts
 export type ManagedBy = 'system' | 'integration' | 'user';
@@ -4263,7 +5034,7 @@ export declare function isExternallyManaged(value: EntityManagementLike): boolea
 
 ## src/features/core/modules/domain/types/document/filter.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/filter.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/filter.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/filter.types.ts`
 
 ```ts
 export interface FilterStaticOptionSchema {
@@ -4302,7 +5073,7 @@ export interface RFilterSchema {
 
 ## src/features/core/modules/domain/types/document/navigation.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/navigation.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/navigation.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/navigation.types.ts`
 
 ```ts
 import type { EntityManagement } from './entity-management.type';
@@ -4343,7 +5114,7 @@ export {};
 
 ## src/features/core/modules/domain/types/document/query.types.ts
 
-Исходный модуль: [src/features/core/modules/domain/types/document/query.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/domain/types/document/query.types.ts)
+Исходный модуль: `src/features/core/modules/domain/types/document/query.types.ts`
 
 ```ts
 export type RQueryAuthMode = 'none' | 'inherit' | 'profile';

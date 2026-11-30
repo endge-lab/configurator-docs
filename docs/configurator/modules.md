@@ -55,7 +55,18 @@ Backend хранит карточку и ревизию её метаданны�
 
 Configurator собирает список из manifest опубликованных версий. При запуске SFC хост инициализирует версии, выбранные в workspace. Чтобы изменить выбор внутри композиции, используйте `.withRenderers({ Table: 'visual:slot' })`, где `visual` — ключ подключения модуля. Выбор композиции имеет приоритет перед атрибутом `renderer` в SFC и настройкой workspace. Значение `adapter:default` возвращает рендерер корневого адаптера.
 
+### Пресеты TimelineChart рабочего пространства
+
+В настройках рабочего пространства откройте **UI → TimelineChart → TimelineChart Presets** и отметьте нужные пресеты. При выборе Configurator закрепляет имя пресета за точной версией модуля. Если другой модуль или версия объявляет то же имя, её выбор переключает поставщика для этого имени.
+
+Укажите имя в компоненте, например `<TimelineChart preset="custom-load" :data="props.timeline" />`. Monaco и Visual предлагают выбранные пресеты. Пресеты, зарегистрированные модулем активной ветки Runtime Preview, также доступны для этой ветки. При совпадении имён пресет ветки имеет приоритет.
+
+Выбранные версии автоматически становятся зависимостями контекстной сборки. Параметр **«Включить модули в артефакт»** определяет, будут ли их JS и CSS вложены в Execution Bundle. Он включён по умолчанию.
+
 ### Формат сборки
+
+Ниже описан программный модуль формата 1. Для совместимых версий Backend и
+Configurator также доступен [декларативный Timeline-пресет формата 2](/domain/components/timeline-settings#подключение-и-авторинг-пресета).
 
 Поместите файлы в корень ZIP. Лимит архива — 15 МиБ, суммарный размер распакованных файлов — до 32 МиБ, manifest — до 16 КиБ.
 
@@ -70,13 +81,20 @@ Configurator собирает список из manifest опубликован�
   "identity": "custom-ui",
   "version": "1.0.0",
   "formatVersion": 1,
-  "hostApi": 1
+  "hostApi": 1,
+  "contributes": {
+    "timelinePresets": [
+      { "name": "custom-load", "label": "Загрузка" }
+    ]
+  }
 }
 ```
 
 Фабрика получает `core`, `vue`, `uiVue` и `timeline` из хоста. При сборке используйте переданные экземпляры этих зависимостей вместе с собственным кодом и стилями. Configurator загружает ZIP-версию через адреса JS и CSS на том же origin в пользовательской сессии.
 
 Для выбора рендерера в настройках объявите его в `contributes.renderers`, например `[{ "primitive": "Table", "id": "slot", "label": "Slot" }]`. В `setup` зарегистрируйте ту же пару тега и ID через `uiVue.registerNamedScopedVueRenderer(context, 'Table', 'slot', renderTable)`.
+
+Перечислите пресеты этой версии в `contributes.timelinePresets` и зарегистрируйте каждое имя в `setup` через `uiVue.registerScopedTimelinePreset`. Сведения о версии и настройки рабочего пространства берут имена и подписи из манифеста. Параметры и реализацию пресета предоставляет JS-модуль после активации.
 
 ```js
 export default function create({ core, uiVue }) {
@@ -103,7 +121,7 @@ export default function create({ core, uiVue }) {
 }
 ```
 
-После подключения `custom-ui@1.0.0` используйте в SFC `<TimelineChart preset="custom-load" :settings="{ taskHeight: 24 }" />`. Для оформления обёртки таблицы добавьте, например, `:scope.custom-table { outline: 1px solid #478acf; }` в `module.css`.
+После выбора пресета из `custom-ui@1.0.0` в настройках рабочего пространства или подключения модуля в Composition используйте в SFC `<TimelineChart preset="custom-load" :settings="{ taskHeight: 24 }" />`. Для оформления обёртки таблицы добавьте, например, `:scope.custom-table { outline: 1px solid #478acf; }` в `module.css`.
 
 ### Жизненный цикл
 

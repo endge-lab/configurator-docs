@@ -226,6 +226,10 @@ const referenceSidebar: Array<SidebarItem> = [
           { text: 'Component', link: '/domain/components/component' },
           { text: 'Table', link: '/domain/components/table' },
           { text: 'TimelineChart', link: '/domain/components/timeline-chart' },
+          { text: 'Рецепты балок TimelineChart', link: '/domain/components/timeline-recipes' },
+          { text: 'Настройки и пресеты TimelineChart', link: '/domain/components/timeline-settings' },
+          { text: 'Тултипы и метки TimelineChart', link: '/domain/components/timeline-overlays' },
+          { text: 'Пример TimelineChart', link: '/domain/components/timeline-example' },
           { text: 'TimelineGroup', link: '/domain/components/timeline-group' },
           { text: 'Column', link: '/domain/components/column' },
           { text: 'Cell', link: '/domain/components/cell' },
@@ -319,6 +323,7 @@ const agentsSidebar: Array<SidebarItem> = [
     text: 'Первые шаги',
     items: [
       { text: 'Выберите задачу', link: '/agents/start' },
+      { text: 'Правила работы с документами', link: '/agents/authoring-rules' },
       { text: 'Controllers и window', link: '/agents/controllers' },
       { text: 'Endge для ИИ-агентов', link: '/agents/' },
       { text: 'Персональные токены', link: '/agents/tokens' },

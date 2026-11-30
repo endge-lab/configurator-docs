@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа diagnostics; исходных модулей: 17."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа diagnostics; исходных модулей: 17."
 ---
 
 # @endge/core: diagnostics
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/diagnostics/adapters/BrowserDiagnosticsSnapshot_Adapter.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/adapters/BrowserDiagnosticsSnapshot_Adapter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/adapters/BrowserDiagnosticsSnapshot_Adapter.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/adapters/BrowserDiagnosticsSnapshot_Adapter.ts`
 
 ```ts
 import type { DiagnosticsSnapshotRuntimeAdapter, DiagnosticsSnapshotShortcutEvent } from '@/features/core/modules/diagnostics/domain/types/diagnostics-snapshot-runtime-adapter.type';
@@ -21,7 +21,7 @@ export declare class BrowserDiagnosticsSnapshot_Adapter implements DiagnosticsSn
 
 ## src/features/core/modules/diagnostics/adapters/ConsoleDiagnosticsAdapter.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/adapters/ConsoleDiagnosticsAdapter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/adapters/ConsoleDiagnosticsAdapter.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/adapters/ConsoleDiagnosticsAdapter.ts`
 
 ```ts
 import type { DiagnosticsAdapter, DiagnosticsAdapterFactory, DiagnosticsAdapterRecordContext, DiagnosticsAdapterSnapshotContext } from '@/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type';
@@ -38,7 +38,7 @@ export declare const CONSOLE_DIAGNOSTICS_ADAPTER_FACTORY: DiagnosticsAdapterFact
 
 ## src/features/core/modules/diagnostics/adapters/DiagnosticsAdapterRegistry.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/adapters/DiagnosticsAdapterRegistry.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/adapters/DiagnosticsAdapterRegistry.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/adapters/DiagnosticsAdapterRegistry.ts`
 
 ```ts
 import type { DiagnosticsAdapter, DiagnosticsAdapterCreateContext, DiagnosticsAdapterFactory } from '@/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type';
@@ -54,7 +54,7 @@ export declare class DiagnosticsAdapterRegistry {
 
 ## src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.ts`
 
 ```ts
 import type { DiagnosticsAdapter, DiagnosticsAdapterCreateContext, DiagnosticsAdapterFactory, DiagnosticsAdapterRecordContext, DiagnosticsAdapterSnapshotContext } from '@/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type';
@@ -73,7 +73,7 @@ export declare const SENTRY_DIAGNOSTICS_ADAPTER_FACTORY: DiagnosticsAdapterFacto
 
 ## src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.types.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.types.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/adapters/SentryDiagnosticsAdapter.types.ts`
 
 ```ts
 import type { DiagnosticsAttributeScalar } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -91,7 +91,7 @@ export interface SentryDiagnosticsAdapterOptions {
 
 ## src/features/core/modules/diagnostics/config/diagnostics.config.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/config/diagnostics.config.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/config/diagnostics.config.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/config/diagnostics.config.ts`
 
 ```ts
 import type { DiagnosticsSeverityNumber, EndgeDiagnosticsConfiguration, EndgeDiagnosticsSnapshotContentConfiguration } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -102,7 +102,7 @@ export declare const DIAGNOSTICS_SEVERITY_TEXT: Record<DiagnosticsSeverityNumber
 
 ## src/features/core/modules/diagnostics/domain/diagnostics-shortcuts.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/diagnostics-shortcuts.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/diagnostics-shortcuts.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/diagnostics-shortcuts.ts`
 
 ```ts
 import type { DiagnosticsShortcutOperation, EndgeDiagnosticsShortcutSnapshotConfiguration } from './types/diagnostics.types';
@@ -116,7 +116,7 @@ export declare function legacyDiagnosticsShortcutOperation(shortcut: EndgeDiagno
 
 ## src/features/core/modules/diagnostics/domain/diagnostics-snapshot.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/diagnostics-snapshot.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/diagnostics-snapshot.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/diagnostics-snapshot.ts`
 
 ```ts
 import type { DiagnosticsJsonValue } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -129,7 +129,7 @@ export declare function serializeDiagnosticsJson(input: unknown): DiagnosticsJso
 
 ## src/features/core/modules/diagnostics/domain/entities/DiagnosticsRecordStore.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/entities/DiagnosticsRecordStore.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/entities/DiagnosticsRecordStore.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/entities/DiagnosticsRecordStore.ts`
 
 ```ts
 import type { DiagnosticsRecord, DiagnosticsSignal } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -150,7 +150,7 @@ export declare class DiagnosticsRecordStore {
 
 ## src/features/core/modules/diagnostics/domain/entities/DiagnosticsSpan.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/entities/DiagnosticsSpan.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/entities/DiagnosticsSpan.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/entities/DiagnosticsSpan.ts`
 
 ```ts
 import type { DiagnosticsAttributes, DiagnosticsExceptionOptions, DiagnosticsInstrumentationScope, DiagnosticsLogInput, DiagnosticsLogRecord, DiagnosticsSpanEndOptions, DiagnosticsSpanHandle, DiagnosticsSpanOptions, DiagnosticsSpanOwner, DiagnosticsSpanRecord } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -170,7 +170,7 @@ export declare class DiagnosticsSpan implements DiagnosticsSpanHandle {
 
 ## src/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/types/diagnostics-adapter.type.ts`
 
 ```ts
 import type { DiagnosticsRecord, DiagnosticsResource, DiagnosticsSnapshot, EndgeDiagnosticsOutputConfiguration } from './diagnostics.types';
@@ -216,7 +216,7 @@ export interface DiagnosticsFlushResult {
 
 ## src/features/core/modules/diagnostics/domain/types/diagnostics-snapshot-runtime-adapter.type.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/types/diagnostics-snapshot-runtime-adapter.type.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/types/diagnostics-snapshot-runtime-adapter.type.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/types/diagnostics-snapshot-runtime-adapter.type.ts`
 
 ```ts
 import type { DiagnosticsSnapshot } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -236,7 +236,7 @@ export interface DiagnosticsSnapshotRuntimeAdapter {
 
 ## src/features/core/modules/diagnostics/domain/types/diagnostics.types.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/domain/types/diagnostics.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/domain/types/diagnostics.types.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/domain/types/diagnostics.types.ts`
 
 ```ts
 import type { ComponentSFCInteractionTriggerActivation } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -566,7 +566,7 @@ export interface DiagnosticsSpanOwner {
 
 ## src/features/core/modules/diagnostics/EndgeDiagnostics_Module.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/EndgeDiagnostics_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/EndgeDiagnostics_Module.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/EndgeDiagnostics_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -626,7 +626,7 @@ export declare class EndgeDiagnostics_Module extends EndgeModule<EndgeBootContex
 
 ## src/features/core/modules/diagnostics/EndgeDiagnosticsSnapshots_Module.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/EndgeDiagnosticsSnapshots_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/EndgeDiagnosticsSnapshots_Module.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/EndgeDiagnosticsSnapshots_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -653,7 +653,7 @@ export declare class EndgeDiagnosticsSnapshots_Module extends EndgeModule<EndgeB
 
 ## src/features/core/modules/diagnostics/EndgeProblems_Module.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/EndgeProblems_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/EndgeProblems_Module.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/EndgeProblems_Module.ts`
 
 ```ts
 import type { DiagnosticsEntityRef, DiagnosticsProblem, DiagnosticsProblemFilter, DiagnosticsProblemInput, DiagnosticsProblemOwner, DiagnosticsProblemsSnapshot } from '@/features/core/modules/diagnostics/domain/types/diagnostics.types';
@@ -673,7 +673,7 @@ export declare class EndgeProblems_Module extends EndgeModule {
 
 ## src/features/core/modules/diagnostics/EndgeTelemetry_Module.ts
 
-Исходный модуль: [src/features/core/modules/diagnostics/EndgeTelemetry_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/diagnostics/EndgeTelemetry_Module.ts)
+Исходный модуль: `src/features/core/modules/diagnostics/EndgeTelemetry_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';

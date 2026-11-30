@@ -12,9 +12,9 @@ description: "Каталог публичных TypeScript-контрактов 
 
 В manifest `publication.gitHead` хранит исторический SHA, записанный в npm при публикации. Для публичных GitHub-исходников `publication.sourceRevision` и `publication.sourceUrl` указывают проверенный source snapshot: после очистки Git-метаданных его SHA может отличаться от npm `gitHead`, даже если файлы не менялись. Публикация npm подтверждается отдельно через exact version и integrity.
 
-- [@endge/core 1.8.0-dev.25](/reference/contracts/core/) — 1635 exports, 29 групп контрактов.
-- [@endge/ui-vue 2.4.1-dev.24](/reference/contracts/ui-vue/) — 166 exports, 7 групп контрактов.
-- [@endge/utils 1.0.0-dev.6](/reference/contracts/utils/) — 125 exports, 9 групп контрактов.
+- [@endge/core 1.11.0-dev.47](/reference/contracts/core/) — 1755 exports, 29 групп контрактов.
+- [@endge/ui-vue 2.6.0-dev.50](/reference/contracts/ui-vue/) — 174 exports, 7 групп контрактов.
+- [@endge/utils 1.0.0-dev.9](/reference/contracts/utils/) — 125 exports, 10 групп контрактов.
 - [@endge/computation-sandbox 1.0.1-dev.9](/reference/contracts/computation-sandbox/) — 4 exports, 3 групп контрактов.
-- [@typedworks/federation 1.0.0-dev.1](/reference/contracts/federation/) — 36 exports, 6 групп контрактов.
+- [@typedworks/federation 1.0.0-dev.1](/reference/contracts/federation/) — 36 exports, 7 групп контрактов.
 - [@raphy-js/raph 1.0.1-dev.55](/raph/contracts/) — 508 exports, 8 групп контрактов.

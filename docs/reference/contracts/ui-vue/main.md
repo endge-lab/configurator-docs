@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 2.4.1-dev.24, группа main; исходных модулей: 1."
+description: "TypeScript-декларации @endge/ui-vue 2.6.0-dev.50, группа main; исходных модулей: 1."
 ---
 
 # @endge/ui-vue: main
 
-Версия source: 2.4.1-dev.24. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [3e2e86a56e6b69243302b632d6e35106293ab8b4](https://github.com/endge-lab/ui-vue/tree/3e2e86a56e6b69243302b632d6e35106293ab8b4).
+Версия source: 2.6.0-dev.50. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/main.ts
 
-Исходный модуль: [src/main.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/main.ts)
+Исходный модуль: `src/main.ts`
 
 ```ts
 import '@/assets/styles.scss';
@@ -67,6 +67,10 @@ export * from '@/ui/render/sfc/SFCRender_Tooltip';
 export * from '@/ui/table/tanstack-table.types';
 export { default as TanStackSfcDataTable } from '@/ui/table/TanStackSfcDataTable.vue';
 export { default as TanStackTableRuntimeRenderer } from '@/ui/table/TanStackTableRuntimeRenderer.vue';
-export { listTimelinePresets, registerTimelinePreset } from '@/ui/timeline/timeline-presets';
-export type { TimelinePresetContext, TimelinePresetDescriptor, TimelinePresetField, TimelinePresetProvider } from '@/ui/timeline/timeline-presets';
+export { timelinePreviewGroupsHiddenKey, timelinePreviewInteractionKey } from '@/ui/timeline/timeline-group-context';
+export { listTimelinePresets, registerTimelinePreset, resolveTimelinePresetContribution } from '@/ui/timeline/timeline-presets';
+export type { TimelinePresetContext, TimelinePresetDescriptor, TimelinePresetEditableRecipe, TimelinePresetField, TimelinePresetProvider } from '@/ui/timeline/timeline-presets';
+export { timelineRecipeElementAsset } from '@/ui/timeline/timeline-recipe-element';
+export { createTimelineTaskRenderRecipe, timelineRecipePreviewKey } from '@/ui/timeline/timeline-task-recipes';
+export type { TimelineRecipeChartPreview } from '@/ui/timeline/timeline-task-recipes';
 ```

@@ -4,7 +4,7 @@ description: "Публичные TypeScript-контракты @endge/utils 1.0.
 
 # @endge/utils: публичные контракты
 
-Source version: **1.0.0-dev.9**. [Repository — навигация](https://github.com/endge-lab/utils); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main. [Общий каталог](/reference/contracts/).
+Source version: **1.0.0-dev.9**. [Repository — навигация](https://github.com/endge-lab/utils); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main. [Общий каталог](/reference/contracts/).
 
 Точные сигнатуры, overloads, generic-параметры, события и shapes собраны из исходников TypeScript. Вызовы из примеров документации сверяйте с этим snapshot. Извлечение declarations не заменяет typecheck или runtime verification.
 
@@ -138,8 +138,8 @@ Source version: **1.0.0-dev.9**. [Repository — навигация](https://git
 | `@endge/utils` | `SSEManagerOptions` | `src/updates/SSEManager.ts` |
 | `@endge/utils` | `StructuredLogEntry` | `src/tools/logs.ts` |
 | `@endge/utils` | `StructuredLogger` | `src/tools/logs.ts` |
-| `@endge/utils` | `Subscribable` | `node_modules/.pnpm/@typedworks+federation@1.0.0-dev.1/node_modules/@typedworks/federation/dist/Subscribable.d.ts` |
-| `@endge/utils` | `SubscribableLike` | `node_modules/.pnpm/@typedworks+federation@1.0.0-dev.1/node_modules/@typedworks/federation/dist/Subscribable.d.ts` |
+| `@endge/utils` | `Subscribable` | Реэкспорт: декларация принадлежит dependency package; см. исходный entrypoint |
+| `@endge/utils` | `SubscribableLike` | Реэкспорт: декларация принадлежит dependency package; см. исходный entrypoint |
 | `@endge/utils` | `subscribeKeyboardState` | `src/tools/keyboard.ts` |
 | `@endge/utils` | `SystemClock` | `src/tools/system-clock.ts` |
 | `@endge/utils` | `timeToTimeInput` | `src/shared/utils/time.ts` |

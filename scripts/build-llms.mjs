@@ -66,6 +66,7 @@ const SECTIONS = [
 const OPTIONAL_PAGES = [/^reference\/contracts\//, /^services\/ai-workbench\//]
 /** Состав ядра агента; порядок — порядок чтения. Коды ошибок и операции API добавляются компактно. */
 const AGENT_CORE_PAGES = [
+  'agents/authoring-rules.md',
   'agents/index.md',
   'agents/controllers.md',
   'agents/tokens.md',
@@ -80,7 +81,7 @@ const AGENT_CORE_PAGES = [
 ]
 const ERRORS_PAGE = 'agents/errors.md'
 /** Страницы вне ядра, на которые ядро ссылается первыми: проверенные тела и сложные связанные задачи. */
-const AGENT_NEXT_PAGES = ['agents/controllers.md', 'guides/collection-window.md', 'guides/collection-window-cache.md', 'reference/controllers.md', 'reference/controller-errors.md', 'agents/document-examples.md', 'agents/vertical-slice.md', 'agents/timeline.md']
+const AGENT_NEXT_PAGES = ['agents/controllers.md', 'guides/collection-window.md', 'guides/collection-window-cache.md', 'reference/controllers.md', 'reference/controller-errors.md', 'agents/document-examples.md', 'agents/vertical-slice.md', 'agents/timeline.md', 'domain/components/timeline-chart.md', 'domain/components/timeline-recipes.md', 'domain/components/timeline-settings.md', 'domain/components/timeline-overlays.md', 'domain/components/timeline-group.md']
 
 const SOURCE_REPOSITORIES = [
   ['Service Backend', 'https://github.com/endge-lab/service-backend', 'Go, REST API и MCP-сервер, OpenAPI и каталог кодов ошибок'],

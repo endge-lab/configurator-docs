@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.8.0-dev.25, группа implementations; исходных модулей: 2."
+description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа implementations; исходных модулей: 2."
 ---
 
 # @endge/core: implementations
 
-Версия source: 1.8.0-dev.25. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [ef69ac170d1982c3df93d1bfc4be5a03893c5226](https://github.com/endge-lab/core/tree/ef69ac170d1982c3df93d1bfc4be5a03893c5226).
+Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/implementations/domain/implementation.types.ts
 
-Исходный модуль: [src/features/core/modules/implementations/domain/implementation.types.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/implementations/domain/implementation.types.ts)
+Исходный модуль: `src/features/core/modules/implementations/domain/implementation.types.ts`
 
 ```ts
 import type { ActionExecutionTarget, ActionTargetSelector, ImplementationBindingScope } from '@/features/core/modules/actions/domain/action.types';
@@ -74,7 +74,7 @@ export declare class ImplementationError extends Error {
 
 ## src/features/core/modules/implementations/EndgeImplementations_Module.ts
 
-Исходный модуль: [src/features/core/modules/implementations/EndgeImplementations_Module.ts](https://github.com/endge-lab/core/blob/ef69ac170d1982c3df93d1bfc4be5a03893c5226/src/features/core/modules/implementations/EndgeImplementations_Module.ts)
+Исходный модуль: `src/features/core/modules/implementations/EndgeImplementations_Module.ts`
 
 ```ts
 import type { ImplementationBinding, ImplementationInvocation, ImplementationProvider, ImplementationResolutionRequest, ImplementationSnapshot, ResolvedImplementation } from '@/features/core/modules/implementations/domain/implementation.types';

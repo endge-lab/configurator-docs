@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 2.4.1-dev.24, группа modules; исходных модулей: 1."
+description: "TypeScript-декларации @endge/ui-vue 2.6.0-dev.50, группа modules; исходных модулей: 1."
 ---
 
 # @endge/ui-vue: modules
 
-Версия source: 2.4.1-dev.24. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [3e2e86a56e6b69243302b632d6e35106293ab8b4](https://github.com/endge-lab/ui-vue/tree/3e2e86a56e6b69243302b632d6e35106293ab8b4).
+Версия source: 2.6.0-dev.50. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/modules/EndgeVue_Module.ts
 
-Исходный модуль: [src/modules/EndgeVue_Module.ts](https://github.com/endge-lab/ui-vue/blob/3e2e86a56e6b69243302b632d6e35106293ab8b4/src/modules/EndgeVue_Module.ts)
+Исходный модуль: `src/modules/EndgeVue_Module.ts`
 
 ```ts
 import type { EndgeContextStateTransform, EndgeFederationContext, EndgePlugin, EndgeSFCRendererTag } from '@endge/core';
