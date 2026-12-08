@@ -90,9 +90,11 @@ query('items-query').activateOn(manual())
 runtimes: {
   flightInspector: composition('slot-flight-inspector')
     .activateOn(manual())
-    .withProps({ seasonCode: prop('seasonCode') }),
+    .withProps({ rowId: prop('selectedRowId'), seasonCode: prop('seasonCode') }),
 },
 ```
+
+В родителе объявите `selectedRowId` и `seasonCode` как строковые props. Компилятор проверяет, что обязательные входы дочерней композиции связаны через `.withProps(...)`. Если значение поставляет только маршрут, объявите вход с `.optional()` и проверьте его в маршруте перед активацией.
 
 В дочерней композиции объявите входы и используйте их в запросе:
 
