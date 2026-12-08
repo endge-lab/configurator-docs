@@ -82,6 +82,51 @@ query('items-query').activateOn(manual())
 
 `onMount().run(...)` нельзя направить на runtime с ручной активацией.
 
+### Параметры ручной активации
+
+Зарегистрируйте дочернюю композицию в родителе и укажите, что она открывается по требованию:
+
+```ts
+runtimes: {
+  flightInspector: composition('slot-flight-inspector')
+    .activateOn(manual())
+    .withProps({ seasonCode: prop('seasonCode') }),
+},
+```
+
+В дочерней композиции объявите входы и используйте их в запросе:
+
+```ts
+defineComposition({
+  props: defineProps({
+    rowId: field('String'),
+    seasonCode: field('String'),
+  }),
+  runtimes: {
+    flight: query('slot-flight-by-id').withProps({
+      rowId: prop('rowId'),
+      seasonCode: prop('seasonCode'),
+    }),
+  },
+  hooks: [onMount().run('flight')],
+})
+```
+
+Код маршрута получает handle у уже открытой родительской композиции:
+
+```ts
+const inspector = startup.host.getRuntimeHandle('flightInspector')
+if (!inspector) {
+  throw new Error('Startup Composition does not declare flightInspector')
+}
+
+await inspector.activate({ props: { rowId, seasonCode } })
+```
+
+Переданные поля перекрывают значения из `.withProps(...)` и значения по умолчанию до первого `onMount()`. Остальные поля сохраняют свои привязки, включая реактивные. Дочерняя композиция остаётся в том же дереве runtime, наследует режим данных и получает Store, подключённые через `.withData(...)`.
+
+Если маршрут меняет параметры, дождитесь `deactivate()` и затем вызовите `activate({ props })` с новыми значениями. Повторный вызов без параметров или с теми же значениями возвращает открытый runtime. Передача других параметров в уже активный или открывающийся runtime отклоняется. Передавайте только поля, объявленные через `defineProps`. Этот вариант `activate` применяется к дочерним композициям.
+
 ### Запуск вложенных Composition
 
 Независимые вложенные Composition со startup-активацией в одном scope могут монтироваться параллельно. Если одна из них читает output другой, она ждёт готовности источника. Поддеревья, которые используют Store предка, явно переданный Store, подключаемый модуль, Controller или Stream, сохраняют последовательный запуск.
