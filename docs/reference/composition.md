@@ -748,6 +748,7 @@ hooks: [
   onChange('filters.request').run('request'),
   onChange('filters.request').debounce(300).run('request'),
   onChange(prop('filter.active')).debounce(200).run('activeOrders'),
+  onChange(fromData('settings.selection.seasonId')).run('seasonOrders'),
   onSuccess('request').run('requestDetails'),
 ]
 ```
@@ -755,8 +756,9 @@ hooks: [
 | Hook | Когда срабатывает | Что можно запускать |
 | --- | --- | --- |
 | `onMount().run(query)` | Один раз после монтирования runtime-графа | Query текущей Composition |
-| `onChange('runtime.output').run(query)` | После структурного изменения named output runtime-ноды | Query текущей Composition |
-| `onChange(prop('path')).run(query)` | После структурного изменения public prop или его вложенного пути | Query текущей Composition |
+| `onChange('runtime.output').run(query)` | При обновлении named output runtime-ноды | Query текущей Composition |
+| `onChange(prop('path')).run(query)` | При обновлении public prop или его вложенного пути | Query текущей Composition |
+| `onChange(fromData('alias.path')).run(query)` | После изменения значения поля Store из `data` этой Composition | Query текущей Composition |
 | `onSuccess(query).run(query)` | После успешного завершения исходной Query | Query текущей Composition |
 | `onEvent(alias, event).applyUpdate(...)` | Публичное событие Component SFC | Store и Update |
 | `onEvent(alias, event).executeAction(...)` | Публичное событие Component SFC | Action |
@@ -765,16 +767,18 @@ hooks: [
 
 Цель `.run(...)` всегда должна быть Query текущей Composition. Нельзя направить этот terminal на Controller, Filter, Stream, Component, FilterView, scope или вложенную Composition. Для Controller используется отдельный event terminal `.command(...)`, не `.run(...)`.
 
-`onChange('runtime.output')` может наблюдать output Filter, Query, вложенной Composition или Controller, если этот output существует в compiled contract. `onChange(prop('path'))` наблюдает public prop текущей Composition, объявленный через `defineProps`. Произвольное выражение в качестве источника hook не поддерживается:
+`onChange('runtime.output')` может наблюдать output Filter, Query, вложенной Composition или Controller, если этот output существует в compiled contract. `onChange(prop('path'))` наблюдает public prop текущей Composition, объявленный через `defineProps`. `onChange(fromData('alias.path'))` принимает один статический путь к полю Store. Произвольные выражения и `fromStore(...)` в hook не поддерживаются:
 
 ```ts
 // Поддерживается.
 onChange('filters.request').run('request')
 onChange(prop('filter.active')).run('activeOrders')
+onChange(fromData('settings.selection.seasonId')).run('seasonOrders')
 
 // Не поддерживается.
 onChange(fromOutput('filters', 'request')).run('request')
-onChange(fromData('application.rows')).run('request')
+onChange(fromData('settings')).run('seasonOrders')
+onChange(fromStore('settings.selection.seasonId')).run('seasonOrders')
 ```
 
 ### Debounce и повторные изменения
@@ -789,9 +793,43 @@ onChange('filters.request')
 
 Если `.debounce(...)` не указан, runtime неявно использует `200` мс. Пользователь может изменить задержку или указать `0`, чтобы запускать Query без задержки.
 
-Runtime также неявно сравнивает значение источника структурно. Если результат Filter output или выбранный `prop(path)` не изменился по структуре, повторного запуска не будет. Этот `structural distinct` включён всегда и пока не имеет отдельной настройки в source.
+Для источника `fromData(...)` runtime сравнивает значение поля структурно до применения debounce. Замена родительского объекта эквивалентным значением выбранного поля и изменения соседних полей сами по себе не запускают Query. Начальное значение становится исходным для сравнения. Добавьте `onMount()`, если нужен первый запрос при открытии Composition.
 
 Если новый запуск той же Query начинается до завершения предыдущего, `QueryRuntimeHost` применяет latest-wins: отменяет предыдущий transport через `AbortController` и сохраняет результат только актуального запуска. Это встроенное поведение Query runtime, а не отдельный hook modifier; управлять этой политикой через `hooks` сейчас нельзя.
+
+### Запрос по полю Store
+
+Начиная с Core `2.7.0-dev.85`, источником `onChange` может быть поле Store.
+`settings` ниже — alias Store из `data`. Store должен объявить корневое поле
+`selection`, а Query `orders-by-season` — вход `seasonId` и выход `items`.
+
+```ts
+defineComposition({
+  data: { settings: store('order-settings') },
+  runtimes: {
+    seasonOrders: query('orders-by-season')
+      .withProps({ seasonId: fromData('settings.selection.seasonId') })
+      .storeTo(data('settings'), { orders: output('items') }),
+  },
+  hooks: [
+    onMount().run('seasonOrders'),
+    onChange(fromData('settings.selection.seasonId')).run('seasonOrders'),
+  ],
+})
+```
+
+`.withProps(...)` и hook указывают на одно поле, чтобы очередной запрос получил
+актуальный параметр. Поле можно менять любым штатным способом, включая Store
+Update. Composition снимает подписку и отменяет ожидающий debounce при
+деактивации Query или размонтировании. Выделите для результата отдельное
+writable-поле `orders`. Compiler отклоняет видимые в этой Composition циклы,
+когда `.storeTo(...)` приводит к повторному запуску Query через тот же Store path.
+Если нужен refresh после конкретной операции даже при прежнем значении поля,
+используйте `onSuccess` или последовательность в [Action](/reference/action).
+
+Диагностика compiler указывает на форму пути (`composition-hook-data-path`),
+alias Store (`composition-hook-data-store`), необъявленное корневое поле
+(`composition-hook-data-field-missing`) или цикл (`composition-binding-cycle`).
 
 ### Public props вложенной Composition
 
@@ -920,9 +958,9 @@ hooks: [
 | --- | --- | --- |
 | Передача нового значения через `fromOutput`, `fromData`, `fromStore`, `fromFilter` или `prop` | Нет | Выбирает binding и путь в `.withProps(...)` |
 | Первый запуск Query | Да, `onMount` | Да: можно не объявлять hook или выбрать нужные root Query |
-| Повторный запуск после изменения output/prop | Да, `onChange` | Да: выбирает источник, target и debounce |
+| Повторный запуск после изменения output, prop или поля Store | Да, `onChange` | Да: выбирает источник, target и debounce |
 | Запуск зависимой Query после успеха | Да, `onSuccess` | Да: явно строит success-chain |
-| Structural distinct для `onChange` | Нет, применяется автоматически | Нет, сейчас всегда включён |
+| Структурное сравнение поля Store | Нет, применяется автоматически для `onChange(fromData(...))` | Нет |
 | Debounce `200` мс без `.debounce(...)` | Нет, применяется автоматически | Да: `.debounce(0..60000)` |
 | Latest-wins и отмена предыдущего запроса | Нет, поведение Query runtime | Нет через hooks |
 | Реактивная публикация output через `.storeTo(...)` | Нет | Да: пользователь явно задаёт mapping публикации |
