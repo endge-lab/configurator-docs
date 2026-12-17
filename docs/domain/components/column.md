@@ -22,6 +22,7 @@
 | Атрибут | Тип | Назначение |
 | --- | --- | --- |
 | `key` | string | Identity колонки и default row path |
+| `if` | выражение | Включает колонку в таблицу, когда условие истинно |
 | `title` / `name` | string | Заголовок |
 | `width` / `size` | number / string | Начальная ширина |
 | `sortable` | boolean | Разрешает runtime sorting |
