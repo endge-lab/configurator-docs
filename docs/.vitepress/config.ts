@@ -88,6 +88,7 @@ const configuratorSidebar: Array<SidebarItem> = [
     collapsed: true,
     items: [
       { text: 'DSL Playground (legacy)', link: '/tools/dsl-playground' },
+      { text: 'Endge DevTools', link: '/tools/devtools' },
     ],
   },
 ]
@@ -297,6 +298,7 @@ const guidesSidebar: Array<SidebarItem> = [
     text: 'Данные',
     items: [
       { text: 'Работа с данными', link: '/guides/data' },
+      { text: 'Справочники по REST с ETag', link: '/guides/rest-dictionaries' },
       { text: 'Скользящее окно коллекции', link: '/guides/collection-window' },
       { text: 'Retention и кэш страниц', link: '/guides/collection-window-cache' },
       { text: 'GraphQL', link: '/guides/graphql' },
