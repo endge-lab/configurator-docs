@@ -94,6 +94,9 @@ Configurator также доступен [декларативный Timeline-п
 
 Для выбора рендерера в настройках объявите его в `contributes.renderers`, например `[{ "primitive": "Table", "id": "slot", "label": "Slot" }]`. В `setup` зарегистрируйте ту же пару тега и ID через `uiVue.registerNamedScopedVueRenderer(context, 'Table', 'slot', renderTable)`.
 
+Для собственной реализации рендерера сохраните атрибуты и контекст
+инспекции. [Кастомные рендереры и Endge DevTools](/tools/devtools#custom-renderers)
+
 Перечислите пресеты этой версии в `contributes.timelinePresets` и зарегистрируйте каждое имя в `setup` через `uiVue.registerScopedTimelinePreset`. Сведения о версии и настройки рабочего пространства берут имена и подписи из манифеста. Параметры и реализацию пресета предоставляет JS-модуль после активации.
 
 ```js

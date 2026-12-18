@@ -1,5 +1,5 @@
 ---
-description: "Endge DevTools в локальных приложениях: подключение к Vite, диагностика Composition, просмотр строк и ячеек Table."
+description: "Endge DevTools: подключение к Vite, диагностика Composition и сохранение props, строк и ячеек при написании собственных SFC-рендереров."
 ---
 
 # Endge DevTools
@@ -30,6 +30,12 @@ export default defineConfig(({ command }) => ({
 обновления расширения перезагрузите страницу локального приложения.
 [Релизы Endge DevTools](https://github.com/endge-lab/devtools/releases)
 
+Расширение из этого релиза подключается к `localhost`, `127.0.0.1` и
+`*.localhost`. Для диагностики развёрнутого приложения нужно включить
+браузерный клиент в сборку стенда и разрешить расширению доступ к его странице. Команда
+`vite build --mode development` остаётся сборкой и сама по себе
+клиент Endge DevTools не добавляет.
+
 ## Найти строку или ячейку
 
 Откройте панель Endge в Chrome DevTools. Раскройте компонент с таблицей и
@@ -43,3 +49,81 @@ export default defineConfig(({ command }) => ({
 Для проверки кэша откройте Query и Store в дереве Composition, чтобы
 сопоставить outputs и значения Store. HTTP-статус и заголовки проверяйте
 на вкладке Network браузера. [Сценарий проверки ETag](/guides/rest-dictionaries#как-проверить)
+
+## Как сохранить инспекцию в кастомном рендерере {#custom-renderers}
+
+`SFC_Renderer` передаёт активную сессию инспекции в `input.context`.
+`SFCRender_Base` регистрирует узел с вычисленными props, готовит атрибуты
+для выбора элемента на странице и связывает дочерние узлы с родителем.
+Кастомный рендерер сохраняет эту связь, когда передаёт `input.attrs`
+в корневой DOM-элемент и использует подготовленные дочерние узлы из
+`input.children`.
+
+Для простых тегов вроде `Badge` базовый проход уже выполняет адаптер.
+
+```ts
+import type { SFCVueRenderFunction } from '@endge/ui-vue'
+
+export const renderBadge: SFCVueRenderFunction = input =>
+  input.h('span', input.attrs, input.children)
+```
+
+Атрибуты включают `data-endge-inspect-id` и обработчик размонтирования,
+когда инспекция активна. Если корневой элемент создаёт Vue-компонент,
+убедитесь, что он передаёт эти атрибуты на свой DOM-элемент. Если рендерер
+делегирует работу штатному `Table`, передайте ему исходный `input` целиком.
+Базовый проход выполнит штатный рендерер.
+[Регистрация рендереров в модуле](/configurator/modules#рендереры-рабочего-пространства)
+· [Контракты UI Vue](/reference/contracts/ui-vue/ui)
+
+### Свой рендерер Table {#custom-table-renderer}
+
+Свой `Table`, который сам обрабатывает узел и отрисовывает строки,
+оберните в `SFCRender_Base` один раз. Он получает `rows` и `row-key`
+из уже вычисленных `input.props`. Для содержимого ячейки расширьте
+контекст по пути `…/table:<nodeId>/row:<rowId>/column:<columnKey>`.
+Используйте идентификатор строки из самой таблицы и ключ колонки из
+`Column`. По этому пути DevTools связывает содержимое ячейки с нужной
+строкой и колонкой. Строки, которые загружены, но сейчас отсутствуют в DOM,
+панель берёт из `rows`.
+
+Функция ниже вызывается из рендера ячейки внутри такого `Table`.
+`input` поступает из `SFCRender_Base`, а `nodes` содержит узлы
+скомпилированного шаблона ячейки.
+
+```ts
+import type { RComponentSFC_IR_Node } from '@endge/core'
+import type { SFCVueRenderElementInput } from '@endge/ui-vue'
+import { extendSFCVueRenderContext, renderSFCNodes } from '@endge/ui-vue'
+
+export function renderCellContent(
+  input: SFCVueRenderElementInput,
+  nodes: RComponentSFC_IR_Node[],
+  row: { id: string, index: number, data: Record<string, unknown> },
+  column: { key: string, index: number, title: string },
+) {
+  const { context, h, node } = input
+  const value = row.data[column.key]
+  const scope = `${context.consumerScope}/table:${node.id}/row:${row.id}/column:${column.key}`
+  const cellContext = extendSFCVueRenderContext(context, {
+    $row: row,
+    $column: column,
+    $cell: { value },
+    row: row.data,
+    value,
+  }, context.iteration, scope)
+
+  return renderSFCNodes(h, nodes, cellContext)
+}
+```
+
+`extendSFCVueRenderContext` сохраняет сессию и `inspectionParentId`.
+Узел шаблона, отрисованный через `renderSFCNodes`, сможет зарегистрироваться
+с родителем и своим контекстом строки. Если ячейка выводит только строковое
+значение средствами Vue, оно доступно через данные таблицы. Для выбора
+внутреннего элемента нужны зарегистрированный SFC-узел и его DOM-атрибуты.
+
+Для проверки раскройте **Table → строка → ячейка**. Выберите отрисованный
+элемент на странице и сверьте строку, колонку и props в панели. Затем
+прокрутите таблицу или смените страницу и повторите выбор. Выключите
+инспекцию компонентов и убедитесь, что рендер продолжает работать.
