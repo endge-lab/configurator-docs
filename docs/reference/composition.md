@@ -387,7 +387,7 @@ defineComposition({
 | Конструктор | Назначение | Modifiers этого kind |
 | --- | --- | --- |
 | `filter(identity)` | Filter runtime | `persist` |
-| `query(identity)` | Query runtime | `withProps`, `storeTo` |
+| `query(identity)` | Query runtime | `withProps`, `storeTo`, `cache` |
 | `stream(identity)` | Stream runtime | `withProps`, `dispatchTo`, `batch` |
 | `component(identity)` | Component SFC runtime | `persist`, `withProps`, `dispatchTo` |
 | `composition(identity)` | Вложенная Composition | `withProps`, `withData`, `storeTo` |
@@ -735,6 +735,48 @@ query('items-query').storeTo(data('application'), {
 ```
 
 Ключ объекта — путь назначения в Store, `output(name)` — output исходной runtime-ноды. Query сам не выбирает место хранения результата: этот контракт принадлежит Composition.
+
+## Кэш ответа Query
+
+Core `2.9.0-dev.88`. Модификатор `.cache(...)` включает для конкретной Query-ноды кэш HTTP-ответа REST GET с условной проверкой по `ETag`. Политику выбирает место запуска, а тот же Query в другой Composition без `.cache(...)` выполняется как раньше.
+
+```ts
+defineComposition({
+  data: {
+    directory: store('slot-directory').isolated(),
+  },
+  runtimes: {
+    vocabs: query('slot-vocabs')
+      .cache({
+        storage: 'indexeddb',
+        strategy: 'network-first',
+      })
+      .storeTo(data('directory'), {
+        stations: output('stations'),
+        jurisdictionRules: output('jurisdictionRules'),
+      }),
+  },
+  hooks: [onMount().run('vocabs')],
+})
+```
+
+| Поле | Значения | Назначение |
+| --- | --- | --- |
+| `storage` | `'indexeddb'`, `'memory'` | Обязательно. IndexedDB переживает перезагрузку; при ошибке IndexedDB или квоты снимок хранится в памяти Runtime |
+| `strategy` | `'network-first'` | По умолчанию. Каждый запуск делает GET; при наличии снимка — с `If-None-Match` |
+
+Что происходит при запуске:
+
+- **200** — outputs строятся из ответа; JSON-тело и серверный `ETag` сохраняются одной записью. Ответ без `ETag`, с `Cache-Control: no-store` или с телом, непригодным для JSON-хранения, не сохраняется, и следующий запуск делает обычный GET.
+- **304** — тело ответа пустое, поэтому outputs заново получают сохранённое тело через обычный pipeline Query; `.storeTo(...)` публикует их как при 200. После перезагрузки новая Composition получает все outputs из снимка. Если подходящего снимка нет, Runtime один раз повторяет обычный GET.
+- **401/403** — снимок удаляется и не восстанавливается; Query завершается ошибкой.
+- **Сетевая ошибка или невалидный ответ** не затирают снимок, но в первой версии показываются как ошибка Query: автоматического offline fallback нет.
+
+Кэш принадлежит Endge Runtime (`Endge.runtime.query.responseCache`). Ключ строится по фактическому GET после разрешения адреса, параметров и auth: URL с параметрами, заголовки запроса, effective locale, workspace, фасеты, пользователь и подтверждённый auth-профиль/субъект. Токены и cookies в ключ и запись не попадают. Имя Store, alias runtime-ноды и список outputs на ключ не влияют: один GET с двумя outputs хранит одну запись, разные параметры — разные записи. Запись ограничена 500 снимками и 50 MiB в IndexedDB (10 MiB на ответ) и удаляется, если сервер не подтверждал её 7 дней.
+
+Compiler проверяет kind runtime-ноды, повтор модификатора, неизвестные поля и значения (`composition-cache-*`), а при линковке — что Query является REST GET (`composition-cache-query-kind`, `composition-cache-query-method`). Если метод вычисляется выражением, выдаётся info, а Runtime проверяет фактический метод до обращения к кэшу. Mock Query, режим данных `mock` и `mockRequest` Simulation выполняются по прежнему пути без кэша.
+
+Для cross-origin API сервер должен разрешить заголовок `If-None-Match` (`Access-Control-Allow-Headers`) и отдать `ETag` через `Access-Control-Expose-Headers`.
 
 ## Hooks
 
