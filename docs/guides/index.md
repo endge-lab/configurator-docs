@@ -16,6 +16,7 @@ Core `1.2.0-dev.15` / UI `2.0.0-dev.14` поддерживает code-owned [Con
 | Руководство | Задача |
 | --- | --- |
 | [Работа с данными](/guides/data) | Получить данные Query и передать их потребителю |
+| [Справочники по REST с ETag](/guides/rest-dictionaries) | Настроить один Vocab или разложить ответ Query по полям Store |
 | [GraphQL](/guides/graphql) | Подключить GraphQL-источник |
 | [Преобразование данных](/guides/transformations) | Привести ответ к нужной форме |
 | [Вычисления](/guides/computations) | Посчитать производное значение |
@@ -27,6 +28,7 @@ Core `1.2.0-dev.15` / UI `2.0.0-dev.14` поддерживает code-owned [Con
 | [Создание интерфейса](/guides/components) | Собрать экран из Component SFC |
 | [События Component SFC](/guides/component-events) | Связать события компонента с действиями |
 | [Условное представление таблиц](/guides/table-presentation-computations) | Менять вид строк и ячеек по данным |
+| [Endge DevTools](/tools/devtools) | Проверить Composition, props, строки и ячейки в локальном приложении |
 | [JSON UI endge-ui/v1](/guides/json-ui) | Описать интерфейс в JSON |
 | [Стилизация](/guides/styling) | Оформить компоненты через EndgeCSS |
 
