@@ -1,10 +1,10 @@
 ---
-description: "Публичные TypeScript-контракты @endge/computation-sandbox 1.0.1-dev.9: точки входа, группы деклараций и полный список exports."
+description: "Публичные TypeScript-контракты @endge/computation-sandbox 1.0.4-dev.12: точки входа, группы деклараций и полный список exports."
 ---
 
 # @endge/computation-sandbox: публичные контракты
 
-Source version: **1.0.1-dev.9**. [Repository — навигация](https://github.com/endge-lab/computation-sandbox); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75](https://github.com/endge-lab/computation-sandbox/tree/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75). [Общий каталог](/reference/contracts/).
+Source version: **1.0.4-dev.12**. [Repository — навигация](https://github.com/endge-lab/computation-sandbox); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [cede5946635ffdfd458cd651f2a02ea44cd400c7](https://github.com/endge-lab/computation-sandbox/tree/cede5946635ffdfd458cd651f2a02ea44cd400c7). [Общий каталог](/reference/contracts/).
 
 Точные сигнатуры, overloads, generic-параметры, события и shapes собраны из исходников TypeScript. Вызовы из примеров документации сверяйте с этим snapshot. Извлечение declarations не заменяет typecheck или runtime verification.
 
@@ -12,7 +12,7 @@ Source version: **1.0.1-dev.9**. [Repository — навигация](https://git
 
 | Import | Source |
 | --- | --- |
-| `@endge/computation-sandbox` | [src/main.ts](https://github.com/endge-lab/computation-sandbox/blob/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75/src/main.ts) |
+| `@endge/computation-sandbox` | [src/main.ts](https://github.com/endge-lab/computation-sandbox/blob/cede5946635ffdfd458cd651f2a02ea44cd400c7/src/main.ts) |
 
 ## Контракты по владельцам
 
@@ -24,7 +24,7 @@ Source version: **1.0.1-dev.9**. [Repository — навигация](https://git
 
 | Import | Export | Объявление |
 | --- | --- | --- |
-| `@endge/computation-sandbox` | `createQuickJSComputationSandbox` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75/src/QuickJSComputationSandbox.ts) |
-| `@endge/computation-sandbox` | `EndgeComputationSandboxPlugin` | [src/EndgeComputationSandboxPlugin.ts](https://github.com/endge-lab/computation-sandbox/blob/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75/src/EndgeComputationSandboxPlugin.ts) |
-| `@endge/computation-sandbox` | `QuickJSComputationSandbox` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75/src/QuickJSComputationSandbox.ts) |
-| `@endge/computation-sandbox` | `QuickJSComputationSandboxOptions` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75/src/QuickJSComputationSandbox.ts) |
+| `@endge/computation-sandbox` | `createQuickJSComputationSandbox` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/cede5946635ffdfd458cd651f2a02ea44cd400c7/src/QuickJSComputationSandbox.ts) |
+| `@endge/computation-sandbox` | `EndgeComputationSandboxPlugin` | [src/EndgeComputationSandboxPlugin.ts](https://github.com/endge-lab/computation-sandbox/blob/cede5946635ffdfd458cd651f2a02ea44cd400c7/src/EndgeComputationSandboxPlugin.ts) |
+| `@endge/computation-sandbox` | `QuickJSComputationSandbox` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/cede5946635ffdfd458cd651f2a02ea44cd400c7/src/QuickJSComputationSandbox.ts) |
+| `@endge/computation-sandbox` | `QuickJSComputationSandboxOptions` | [src/QuickJSComputationSandbox.ts](https://github.com/endge-lab/computation-sandbox/blob/cede5946635ffdfd458cd651f2a02ea44cd400c7/src/QuickJSComputationSandbox.ts) |

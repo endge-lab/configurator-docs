@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа runtime; исходных модулей: 72."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа runtime; исходных модулей: 77."
 ---
 
 # @endge/core: runtime
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/runtime/ComponentSFCEventBoundary.ts
 
-Исходный модуль: `src/features/core/modules/runtime/ComponentSFCEventBoundary.ts`
+Исходный модуль: [src/features/core/modules/runtime/ComponentSFCEventBoundary.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/ComponentSFCEventBoundary.ts)
 
 ```ts
 import type { RComponentSFC_IR_EventBinding } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -34,7 +34,7 @@ export declare class ComponentSFCEventBoundary {
 
 ## src/features/core/modules/runtime/domain/component-sfc-render-port.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/component-sfc-render-port.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/component-sfc-render-port.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/component-sfc-render-port.types.ts)
 
 ```ts
 import type { ComponentSFCRuntimeHost } from '@/features/core/modules/runtime/hosts/ComponentSFCRuntimeHost';
@@ -50,7 +50,7 @@ export type ComponentSFCRenderPort = Pick<ComponentSFCRuntimeHost, 'id' | 'entit
 
 ## src/features/core/modules/runtime/domain/controllers/controller.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/controllers/controller.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/controllers/controller.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/controllers/controller.types.ts)
 
 ```ts
 import type { StoreRuntimeHost } from '../../hosts/StoreRuntimeHost';
@@ -178,7 +178,7 @@ export interface CollectionWindowState {
 
 ## src/features/core/modules/runtime/domain/controllers/page-cache.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/controllers/page-cache.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/controllers/page-cache.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/controllers/page-cache.types.ts)
 
 ```ts
 export interface PageCacheOptions {
@@ -226,7 +226,7 @@ export declare function normalizePageCacheOptions(value: unknown): Required<Page
 
 ## src/features/core/modules/runtime/domain/execution-context.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/execution-context.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/execution-context.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/execution-context.types.ts)
 
 ```ts
 export interface EndgeExecutionContext {
@@ -245,7 +245,7 @@ export interface EndgeExecutionContextResolutionInput {
 
 ## src/features/core/modules/runtime/domain/graphql-query-error.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/graphql-query-error.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/graphql-query-error.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/graphql-query-error.ts)
 
 ```ts
 import type { QueryGraphQLErrorPolicy } from '@/features/core/modules/source/domain/types/query-source.types';
@@ -307,13 +307,41 @@ export type GraphQLNextRouting = {
 export declare function routeGraphQLNextResult(result: GraphQLExecutionResult, errorPolicy: QueryGraphQLErrorPolicy, request: GraphQLQueryErrorRequest): GraphQLNextRouting;
 ```
 
+## src/features/core/modules/runtime/domain/query-cache.types.ts
+
+Исходный модуль: [src/features/core/modules/runtime/domain/query-cache.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/query-cache.types.ts)
+
+```ts
+export type QueryCacheStorage = 'indexeddb' | 'memory';
+export type QueryCacheStrategy = 'network-first';
+export interface QueryCachePolicy {
+    storage: QueryCacheStorage;
+    strategy: QueryCacheStrategy;
+}
+export type QueryCacheOutcome = 'not-modified' | 'stored' | 'not-stored' | 'invalidated' | 'bypass';
+export declare const QUERY_CACHE_POLICY_FIELDS: readonly [
+    "storage",
+    "strategy"
+];
+export declare const QUERY_CACHE_STORAGES: readonly QueryCacheStorage[];
+export declare const QUERY_CACHE_STRATEGIES: readonly QueryCacheStrategy[];
+export type QueryCachePolicyErrorCode = 'shape' | 'property' | 'storage-required' | 'storage' | 'strategy';
+export declare class QueryCachePolicyError extends TypeError {
+    readonly code: QueryCachePolicyErrorCode;
+    readonly field?: string | undefined;
+    constructor(code: QueryCachePolicyErrorCode, message: string, field?: string | undefined);
+}
+export declare function normalizeQueryCachePolicy(value: unknown): QueryCachePolicy;
+```
+
 ## src/features/core/modules/runtime/domain/query-execution.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/query-execution.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/query-execution.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/query-execution.types.ts)
 
 ```ts
 import type { QueryProgramPayload } from '@/features/core/modules/program/domain/types/program.types';
 import type { GraphQLResponseError } from '@/features/core/modules/runtime/domain/graphql-query-error';
+import type { QueryCacheOutcome, QueryCachePolicy } from '@/features/core/modules/runtime/domain/query-cache.types';
 export interface QueryExecutionRequest {
     protocol: 'REST' | 'GraphQL';
     method: string;
@@ -335,18 +363,20 @@ export interface QueryExecutionResponse {
 export interface QueryExecutionObserver {
     onRequest?: (request: QueryExecutionRequest) => void;
     onResponse?: (response: QueryExecutionResponse) => void;
+    onCache?: (outcome: QueryCacheOutcome) => void;
 }
 export interface QueryExecutionContext extends QueryExecutionObserver {
     payload: QueryProgramPayload;
     vars?: Record<string, unknown>;
     signal?: AbortSignal;
     onGraphQLErrors?: (errors: readonly GraphQLResponseError[]) => void;
+    cache?: QueryCachePolicy;
 }
 ```
 
 ## src/features/core/modules/runtime/domain/runtime-entity-map.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-entity-map.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-entity-map.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-entity-map.types.ts)
 
 ```ts
 import type { ControllerModel } from './controllers/controller.types';
@@ -376,7 +406,7 @@ export type RuntimeEntityType = keyof RuntimeEntityModelMap;
 
 ## src/features/core/modules/runtime/domain/runtime-execute.type.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-execute.type.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-execute.type.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-execute.type.ts)
 
 ```ts
 import type { EndgePersistenceDriver } from '@/features/core/modules/context/domain/context-persistence.types';
@@ -401,7 +431,7 @@ export type RuntimeAppScopeExecuteOptions = Omit<RuntimeExecuteOptions, 'appScop
 
 ## src/features/core/modules/runtime/domain/runtime-host.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-host.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-host.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-host.types.ts)
 
 ```ts
 import type { PathEvent, PhaseName, RaphFrameContext, RaphNode } from '@raphy-js/raph';
@@ -557,6 +587,7 @@ export interface RuntimeHostUpdateBinding {
     };
     policy?: {
         debounceMs?: number;
+        distinct?: 'structural';
     };
 }
 export interface RuntimeHostResolvedUpdate {
@@ -694,7 +725,7 @@ export interface RuntimeHost<TType extends RuntimeEntityType = RuntimeEntityType
 
 ## src/features/core/modules/runtime/domain/runtime-inspection.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-inspection.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-inspection.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-inspection.types.ts)
 
 ```ts
 import type { RuntimeHostStatus } from './runtime-host.types';
@@ -727,7 +758,7 @@ export interface RuntimeStatusChange {
 
 ## src/features/core/modules/runtime/domain/runtime-registry.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-registry.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-registry.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-registry.types.ts)
 
 ```ts
 import type { RuntimeEntityType } from '@/features/core/modules/runtime/domain/runtime-entity-map.types';
@@ -757,7 +788,7 @@ export interface RuntimeHostRegistryLike {
 
 ## src/features/core/modules/runtime/domain/runtime-render-inspection.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-render-inspection.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-render-inspection.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-render-inspection.types.ts)
 
 ```ts
 import type { ComputationRuntimeErrorShape } from '@/features/core/modules/domain/types/computation/computation-runtime.types';
@@ -789,7 +820,7 @@ export interface RuntimeRenderInspection {
 
 ## src/features/core/modules/runtime/domain/runtime-resource.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-resource.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-resource.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-resource.types.ts)
 
 ```ts
 export interface RuntimeOwnedResource {
@@ -811,7 +842,7 @@ export interface RuntimeResourceBagSnapshot {
 
 ## src/features/core/modules/runtime/domain/runtime-scope.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-scope.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-scope.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-scope.types.ts)
 
 ```ts
 import type { RuntimeHost } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -861,7 +892,7 @@ export interface RuntimeScopeLifecycleHooks {
 
 ## src/features/core/modules/runtime/domain/runtime-strategy.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime-strategy.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime-strategy.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime-strategy.types.ts)
 
 ```ts
 import type { RuntimeEntityType } from './runtime-entity-map.types';
@@ -890,7 +921,7 @@ export type AnyRuntimeStrategy = RuntimeStrategy<any, any>;
 
 ## src/features/core/modules/runtime/domain/runtime.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/runtime.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/runtime.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/runtime.types.ts)
 
 ```ts
 import type { ControllerModel } from './controllers/controller.types';
@@ -971,7 +1002,7 @@ export type RuntimeEventsByKind<K extends keyof RuntimeProfiles> = RuntimeProfil
 
 ## src/features/core/modules/runtime/domain/sfc-render-inspection.type.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/sfc-render-inspection.type.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/sfc-render-inspection.type.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/sfc-render-inspection.type.ts)
 
 ```ts
 import type { RComponentSFC_SourceRange } from '@/features/core/modules/domain/types/component/sfc/location.types';
@@ -1004,6 +1035,14 @@ export interface SFCRenderInspectionNode extends SFCRenderInspectionNodeInput {
     id: string;
     updatedAt: number;
 }
+export interface SFCRenderInspectionNodeHeader extends Omit<SFCRenderInspectionNodeInput, 'props' | 'componentProps' | 'locals' | 'bindings' | 'meta'> {
+    id: string;
+    updatedAt: number;
+    revision: number;
+}
+export interface SFCRenderInspectionSessionOptions {
+    projection?: 'eager' | 'lazy';
+}
 export interface SFCRenderInspectionTreeNode extends SFCRenderInspectionNode {
     children: SFCRenderInspectionTreeNode[];
 }
@@ -1020,7 +1059,7 @@ export interface SFCRenderInspectionSessionLike {
 
 ## src/features/core/modules/runtime/domain/simulation-runtime.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/simulation-runtime.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/simulation-runtime.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/simulation-runtime.types.ts)
 
 ```ts
 import type { RuntimeArtifactReader } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -1048,7 +1087,7 @@ export interface SimulationRuntimeSession {
 
 ## src/features/core/modules/runtime/domain/stream-runtime.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/stream-runtime.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/stream-runtime.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/stream-runtime.types.ts)
 
 ```ts
 import type { GraphQLResponseError } from '@/features/core/modules/runtime/domain/graphql-query-error';
@@ -1080,7 +1119,7 @@ export interface StreamTransportFactory {
 
 ## src/features/core/modules/runtime/domain/table-binding.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/table-binding.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/table-binding.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/table-binding.types.ts)
 
 ```ts
 export interface TableBinding {
@@ -1093,7 +1132,7 @@ export interface TableBinding {
 
 ## src/features/core/modules/runtime/domain/table.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/table.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/table.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/table.types.ts)
 
 ```ts
 export interface ColumnSortConfig {
@@ -1104,7 +1143,7 @@ export interface ColumnSortConfig {
 
 ## src/features/core/modules/runtime/domain/vocab-cache.types.ts
 
-Исходный модуль: `src/features/core/modules/runtime/domain/vocab-cache.types.ts`
+Исходный модуль: [src/features/core/modules/runtime/domain/vocab-cache.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/domain/vocab-cache.types.ts)
 
 ```ts
 export type VocabReference = string | number;
@@ -1116,6 +1155,12 @@ export interface VocabLoadPolicy {
     onError: VocabLoadErrorPolicy;
 }
 export declare const DEFAULT_VOCAB_LOAD_POLICY: Readonly<VocabLoadPolicy>;
+export type VocabNetworkMode = 'snapshot' | 'revalidate' | 'full';
+export declare class VocabHttpError extends Error {
+    readonly status: number;
+    constructor(status: number, statusText?: string, url?: string);
+    get isAuthDenied(): boolean;
+}
 export type VocabCacheOperationStatus = 'cache-hit' | 'loaded' | 'refreshed' | 'refreshing' | 'invalidated';
 export interface VocabCacheOperationResult {
     identity: string;
@@ -1135,7 +1180,7 @@ export interface VocabOptionMapping {
 
 ## src/features/core/modules/runtime/EndgeControllers_Module.ts
 
-Исходный модуль: `src/features/core/modules/runtime/EndgeControllers_Module.ts`
+Исходный модуль: [src/features/core/modules/runtime/EndgeControllers_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/EndgeControllers_Module.ts)
 
 ```ts
 import type { ControllerDefinition, ControllerModel, ControllerMountOptions, ControllerProvider } from './domain/controllers/controller.types';
@@ -1164,7 +1209,7 @@ export declare class EndgeControllers_Module extends EndgeModule {
 
 ## src/features/core/modules/runtime/EndgeRuntime_Module.ts
 
-Исходный модуль: `src/features/core/modules/runtime/EndgeRuntime_Module.ts`
+Исходный модуль: [src/features/core/modules/runtime/EndgeRuntime_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/EndgeRuntime_Module.ts)
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -1186,6 +1231,7 @@ import { RuntimeModules } from '@/features/core/modules/runtime/module/RuntimeMo
 import { EndgeOperations_Module } from '@/features/core/modules/runtime/operation/EndgeOperations_Module';
 import { RuntimeAppScope } from '@/features/core/modules/runtime/RuntimeAppScope';
 import { RuntimeScope } from '@/features/core/modules/runtime/RuntimeScope';
+import { SFCRenderInspectionAttachment } from '@/features/core/modules/runtime/services/SFCRenderInspectionAttachment';
 import { EndgeModule } from '@/features/federation/EndgeModule';
 import { EndgeControllers_Module } from './EndgeControllers_Module';
 export declare class EndgeRuntime_Module extends EndgeModule<EndgeBootContext> {
@@ -1195,6 +1241,7 @@ export declare class EndgeRuntime_Module extends EndgeModule<EndgeBootContext> {
     readonly composition: EndgeComposition;
     readonly simulation: EndgeSimulation;
     readonly modules: RuntimeModules;
+    readonly renderInspection: SFCRenderInspectionAttachment;
     readonly operations: EndgeOperations_Module;
     readonly scopes: EndgeRuntimeScopes_Module;
     acquireDestroyedHostSnapshots(limit: number): RuntimeInspectionLease;
@@ -1254,7 +1301,7 @@ export declare class EndgeRuntime_Module extends EndgeModule<EndgeBootContext> {
 
 ## src/features/core/modules/runtime/EndgeRuntimeScopes_Module.ts
 
-Исходный модуль: `src/features/core/modules/runtime/EndgeRuntimeScopes_Module.ts`
+Исходный модуль: [src/features/core/modules/runtime/EndgeRuntimeScopes_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/EndgeRuntimeScopes_Module.ts)
 
 ```ts
 import type { RuntimeHost } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -1278,7 +1325,7 @@ export declare class EndgeRuntimeScopes_Module extends EndgeModule {
 
 ## src/features/core/modules/runtime/execution/endge-composition.ts
 
-Исходный модуль: `src/features/core/modules/runtime/execution/endge-composition.ts`
+Исходный модуль: [src/features/core/modules/runtime/execution/endge-composition.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/execution/endge-composition.ts)
 
 ```ts
 import type { CompositionRuntimeHost } from '@/features/core/modules/runtime/hosts/CompositionRuntimeHost';
@@ -1292,7 +1339,7 @@ export declare function materializeCompositionPreviewProps(previewProps: Composi
 
 ## src/features/core/modules/runtime/execution/endge-data-view.ts
 
-Исходный модуль: `src/features/core/modules/runtime/execution/endge-data-view.ts`
+Исходный модуль: [src/features/core/modules/runtime/execution/endge-data-view.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/execution/endge-data-view.ts)
 
 ```ts
 import type { DataViewProgramPayload, ProgramArtifact } from '@/features/core/modules/program/domain/types/program.types';
@@ -1318,21 +1365,25 @@ export declare class EndgeDataView {
 
 ## src/features/core/modules/runtime/execution/endge-query.ts
 
-Исходный модуль: `src/features/core/modules/runtime/execution/endge-query.ts`
+Исходный модуль: [src/features/core/modules/runtime/execution/endge-query.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/execution/endge-query.ts)
 
 ```ts
 import type { RQuery } from '@/features/core/modules/domain/entities/RQuery';
 import type { QueryProgramPayload } from '@/features/core/modules/program/domain/types/program.types';
 import type { GraphQLResponseError } from '@/features/core/modules/runtime/domain/graphql-query-error';
+import type { QueryCachePolicy } from '@/features/core/modules/runtime/domain/query-cache.types';
 import type { QueryExecutionContext, QueryExecutionObserver } from '@/features/core/modules/runtime/domain/query-execution.types';
 import type { RuntimeParentRef } from '@/features/core/modules/runtime/domain/runtime-execute.type';
 import { QueryExecutor_Adapter } from '@/features/core/modules/runtime/adapters/QueryExecutor_Adapter';
+import { QueryResponseCacheService } from '@/features/core/modules/runtime/services/query-cache/QueryResponseCacheService';
 export declare class EndgeQuery {
-    constructor(executor?: QueryExecutor_Adapter);
+    readonly responseCache: QueryResponseCacheService;
+    constructor(executor?: QueryExecutor_Adapter, responseCache?: QueryResponseCacheService);
     run(query: RQuery, params?: Record<string, unknown>, parent?: RuntimeParentRef | null, options?: {
         observer?: QueryExecutionObserver;
         signal?: AbortSignal;
         artifactReader?: import('../domain/runtime-host.types').RuntimeArtifactReader;
+        cache?: QueryCachePolicy;
     }): Promise<any>;
     executeArtifact(input: {
         payload: QueryProgramPayload;
@@ -1340,7 +1391,10 @@ export declare class EndgeQuery {
         signal?: AbortSignal;
         onGraphQLErrors?: QueryExecutionContext['onGraphQLErrors'];
         observer?: QueryExecutionObserver;
+        cache?: QueryCachePolicy;
     }): Promise<any>;
+    clearCache(): Promise<void>;
+    resetCache(): void;
     applySimulatedGraphQLErrors(input: {
         payload: QueryProgramPayload;
         data: unknown;
@@ -1354,7 +1408,7 @@ export declare class EndgeQuery {
 
 ## src/features/core/modules/runtime/execution/endge-response-output.ts
 
-Исходный модуль: `src/features/core/modules/runtime/execution/endge-response-output.ts`
+Исходный модуль: [src/features/core/modules/runtime/execution/endge-response-output.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/execution/endge-response-output.ts)
 
 ```ts
 import type { ProgramArtifact } from '@/features/core/modules/program/domain/types/program.types';
@@ -1365,7 +1419,7 @@ export declare function runResponseOutputTransforms(transforms: readonly Respons
 
 ## src/features/core/modules/runtime/execution/endge-simulation.ts
 
-Исходный модуль: `src/features/core/modules/runtime/execution/endge-simulation.ts`
+Исходный модуль: [src/features/core/modules/runtime/execution/endge-simulation.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/execution/endge-simulation.ts)
 
 ```ts
 import type { SimulationMountOptions, SimulationRuntimeSession } from '@/features/core/modules/runtime/domain/simulation-runtime.types';
@@ -1376,7 +1430,7 @@ export declare class EndgeSimulation {
 
 ## src/features/core/modules/runtime/hosts/ActionRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/ActionRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/ActionRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/ActionRuntimeHost.ts)
 
 ```ts
 import type { RAction } from '@/features/core/modules/domain/entities/RAction';
@@ -1406,7 +1460,7 @@ export declare class ActionRuntimeHost extends RuntimeHostBase<'action'> {
 
 ## src/features/core/modules/runtime/hosts/ComponentSFCRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/ComponentSFCRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/ComponentSFCRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/ComponentSFCRuntimeHost.ts)
 
 ```ts
 import type { ActionExecutionTarget } from '@/features/core/modules/actions/domain/action.types';
@@ -1491,7 +1545,7 @@ export declare class ComponentSFCRuntimeHost extends RuntimeHostBase<'component-
 
 ## src/features/core/modules/runtime/hosts/CompositionRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/CompositionRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/CompositionRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/CompositionRuntimeHost.ts)
 
 ```ts
 import type { RComposition } from '@/features/core/modules/domain/entities/RComposition';
@@ -1545,7 +1599,7 @@ export declare class CompositionRuntimeHost extends RuntimeHostBase<'composition
 
 ## src/features/core/modules/runtime/hosts/ControllerRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/ControllerRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/ControllerRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/ControllerRuntimeHost.ts)
 
 ```ts
 import type { ControllerDefinition, ControllerDependency, ControllerModel, ControllerProgramPayload, ControllerProvider } from '../domain/controllers/controller.types';
@@ -1590,7 +1644,7 @@ export declare class ControllerRuntimeHost extends RuntimeHostBase<'controller',
 
 ## src/features/core/modules/runtime/hosts/FilterRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/FilterRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/FilterRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/FilterRuntimeHost.ts)
 
 ```ts
 import type { RFilter } from '@/features/core/modules/domain/entities/RFilter';
@@ -1627,7 +1681,7 @@ export declare class FilterRuntimeHost extends RuntimeHostBase<'filter', Runtime
 
 ## src/features/core/modules/runtime/hosts/FilterViewRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/FilterViewRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/FilterViewRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/FilterViewRuntimeHost.ts)
 
 ```ts
 import type { RFilter } from '@/features/core/modules/domain/entities/RFilter';
@@ -1666,7 +1720,7 @@ export declare class FilterViewRuntimeHost extends RuntimeHostBase<'filter', Run
 
 ## src/features/core/modules/runtime/hosts/PageRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/PageRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/PageRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/PageRuntimeHost.ts)
 
 ```ts
 import type { RPage } from '@/features/core/modules/domain/entities/RPage';
@@ -1692,11 +1746,12 @@ export declare class PageRuntimeHost extends RuntimeHostBase<'page'> {
 
 ## src/features/core/modules/runtime/hosts/QueryRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/QueryRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/QueryRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/QueryRuntimeHost.ts)
 
 ```ts
 import type { RQuery } from '@/features/core/modules/domain/entities/RQuery';
 import type { QueryProgramPayload } from '@/features/core/modules/program/domain/types/program.types';
+import type { QueryCachePolicy } from '@/features/core/modules/runtime/domain/query-cache.types';
 import type { QueryExecutionObserver } from '@/features/core/modules/runtime/domain/query-execution.types';
 import type { RuntimeArtifactReader, RuntimeHost, RuntimeHostContext, RuntimeHostUpdateContext } from '@/features/core/modules/runtime/domain/runtime-host.types';
 import { RuntimeHostBase } from '@/features/core/modules/runtime/RuntimeHostBase';
@@ -1725,6 +1780,7 @@ export declare class QueryRuntimeHost extends RuntimeHostBase<'query', RuntimeHo
     run(propsPatch?: Record<string, unknown>, options?: {
         observer?: QueryExecutionObserver;
         signal?: AbortSignal;
+        cache?: QueryCachePolicy;
     }): Promise<Record<string, unknown>>;
     pause(): void;
     stop(): void;
@@ -1737,7 +1793,7 @@ export declare class QueryRuntimeHost extends RuntimeHostBase<'query', RuntimeHo
 
 ## src/features/core/modules/runtime/hosts/SimulationRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/SimulationRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/SimulationRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/SimulationRuntimeHost.ts)
 
 ```ts
 import type { RSimulation } from '@/features/core/modules/domain/entities/RSimulation';
@@ -1777,7 +1833,7 @@ export declare class SimulationRuntimeHost extends RuntimeHostBase<'simulation',
 
 ## src/features/core/modules/runtime/hosts/StoreRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/StoreRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/StoreRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/StoreRuntimeHost.ts)
 
 ```ts
 import type { RStore } from '@/features/core/modules/domain/entities/RStore';
@@ -1818,7 +1874,7 @@ export declare class StoreRuntimeHost extends RuntimeHostBase<'store', RuntimeHo
 
 ## src/features/core/modules/runtime/hosts/StreamRuntimeHost.ts
 
-Исходный модуль: `src/features/core/modules/runtime/hosts/StreamRuntimeHost.ts`
+Исходный модуль: [src/features/core/modules/runtime/hosts/StreamRuntimeHost.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/hosts/StreamRuntimeHost.ts)
 
 ```ts
 import type { RStream } from '@/features/core/modules/domain/entities/RStream';
@@ -1856,7 +1912,7 @@ export declare class StreamRuntimeHost extends RuntimeHostBase<'stream', Runtime
 
 ## src/features/core/modules/runtime/module/module-artifact.ts
 
-Исходный модуль: `src/features/core/modules/runtime/module/module-artifact.ts`
+Исходный модуль: [src/features/core/modules/runtime/module/module-artifact.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/module-artifact.ts)
 
 ```ts
 import type { ModuleReference } from './module-reference';
@@ -1889,6 +1945,7 @@ export interface ModuleManifest extends ModuleReference {
 export interface ModuleTimelinePresetDescriptor {
     name: string;
     label?: string;
+    managed?: readonly string[];
 }
 export declare const WORKSPACE_MODULE_ATTACHMENT_PREFIX = "workspace-ui:";
 export declare function workspaceModuleAttachment(reference: ModuleReference): string;
@@ -1908,17 +1965,30 @@ export declare function createLocalModuleLoader(entries: readonly {
     artifact: ModuleArtifact;
 }[], fallback?: ModuleArtifactLoader): ModuleArtifactLoader;
 export declare function moduleReferenceKey(reference: Readonly<ModuleReference>): string;
+export declare function moduleResourceAttachment(reference: string): string;
 ```
 
 ## src/features/core/modules/runtime/module/module-reference.ts
 
-Исходный модуль: `src/features/core/modules/runtime/module/module-reference.ts`
+Исходный модуль: [src/features/core/modules/runtime/module/module-reference.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/module-reference.ts)
 
 ```ts
 export interface ModuleReference {
     identity: string;
     version: string;
+    resource?: string;
 }
+export declare const MODULE_RESOURCE_SELECTION_PREFIX = "@";
+export declare function parseModuleResourceReference(value: unknown): {
+    module: string;
+    export: string;
+} | undefined;
+export declare function parseQualifiedReference(value: unknown): {
+    module: string;
+    entity: string;
+} | undefined;
+export declare function parseModuleResourceSelection(value: unknown): string | undefined;
+export declare function isModuleResourceReference(reference: ModuleReference): boolean;
 export interface ModuleRendererReference extends ModuleReference {
     rendererId: string;
 }
@@ -1935,11 +2005,27 @@ export declare function parseModuleRendererSelection(value: unknown): {
 export declare function isModuleReference(identity: string, version: string): boolean;
 ```
 
-## src/features/core/modules/runtime/module/timeline-marker-settings.ts
+## src/features/core/modules/runtime/module/shared-resource-runtime.ts
 
-Исходный модуль: `src/features/core/modules/runtime/module/timeline-marker-settings.ts`
+Исходный модуль: [src/features/core/modules/runtime/module/shared-resource-runtime.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/shared-resource-runtime.ts)
 
 ```ts
+import type { ModuleReference } from './module-reference';
+import type { CompositionRuntimeDescriptor, CompositionScopeDescriptor } from '@/features/core/modules/source/domain/types/composition-source.types';
+export declare function resolveSharedResourceReference(reference: string): Promise<ModuleReference>;
+export declare function scopeRendererResources(descriptor: Pick<CompositionScopeDescriptor, 'path'>, payload: {
+    runtimes: ReadonlyArray<Pick<CompositionRuntimeDescriptor, 'scopePath' | 'renderers'>>;
+}): string[];
+```
+
+## src/features/core/modules/runtime/module/timeline-marker-settings.ts
+
+Исходный модуль: [src/features/core/modules/runtime/module/timeline-marker-settings.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/timeline-marker-settings.ts)
+
+```ts
+import type { TimelineRecipeExpressionEvaluator, TimelineRecipeFillField } from '@/features/core/modules/domain/component/timeline-recipe-style';
+import type { TimelineRecipeBorder, TimelineRecipeFill } from '@/features/core/modules/domain/component/timeline-task-recipe';
+import type { ComponentSFCInteractionTriggerSet } from '@/features/core/modules/domain/types/component/sfc/ir.types';
 export type TimelineMarkerValue<T> = T | {
     expression: string;
 };
@@ -1951,24 +2037,89 @@ export declare const TIMELINE_MARKER_MODIFIERS: readonly [
     "option"
 ];
 export type TimelineMarkerModifier = typeof TIMELINE_MARKER_MODIFIERS[number];
+export declare const TIMELINE_MARKER_CONDITIONS: {
+    readonly selection: "$timeline.selection.task != null";
+    readonly drag: "$timeline.drag != null";
+};
+export type TimelineMarkerLabelPreset = 'hidden' | 'text' | 'badge' | 'dot' | 'diamond' | 'square' | 'triangle';
+export interface TimelineMarkerLabelAppearance {
+    preset: TimelineMarkerLabelPreset;
+    text?: TimelineMarkerValue<string>;
+    color?: string;
+    background?: string;
+    position?: 'top' | 'right';
+    offsetX?: number;
+    offsetY?: number;
+    size?: number;
+}
+declare const strokeParts: readonly [
+    "startStroke",
+    "endStroke"
+];
+declare const labelParts: readonly [
+    "startLabel",
+    "endLabel"
+];
+declare const strokeFields: readonly [
+    "color",
+    "width"
+];
+declare const labelFields: readonly [
+    "color",
+    "background",
+    "offsetX",
+    "offsetY",
+    "size"
+];
+export type TimelineMarkerVisualField = TimelineRecipeFillField | `${typeof strokeParts[number]}.${typeof strokeFields[number]}` | `${typeof labelParts[number]}.${typeof labelFields[number]}`;
+export interface TimelineMarkerVisual {
+    expressions?: Partial<Record<TimelineMarkerVisualField, string>>;
+    startStroke?: TimelineRecipeBorder;
+    endStroke?: TimelineRecipeBorder;
+    startLabel?: TimelineMarkerLabelAppearance;
+    endLabel?: TimelineMarkerLabelAppearance;
+    fill?: TimelineRecipeFill;
+    opacity?: number;
+}
+export type TimelineMarkerArea = 'main' | 'ungrouped' | 'both';
 export interface TimelineMarkerAppearance {
+    area?: TimelineMarkerArea;
+    visual?: TimelineMarkerVisual;
+    closable?: boolean;
     label?: TimelineMarkerValue<string>;
     color?: string;
     lineWidth?: number;
     lineStyle?: 'solid' | 'dashed';
 }
+export declare function resolveTimelineMarkerVisual(marker: TimelineMarkerAppearance, evaluate: TimelineRecipeExpressionEvaluator): TimelineMarkerVisual | undefined;
 export interface TimelineConfiguredMarker extends TimelineMarkerAppearance {
     id: string;
+    name?: string;
     kind: 'line' | 'range';
+    paused?: boolean;
+    when?: TimelineMarkerValue<boolean>;
     time: TimelineMarkerValue<number | string>;
     endTime?: TimelineMarkerValue<number | string>;
+    openStart?: boolean;
+    openEnd?: boolean;
 }
 export interface TimelineUserMarkerSettings extends TimelineMarkerAppearance {
     enabled: boolean;
+    trigger?: TimelineMarkerValue<ComponentSFCInteractionTriggerSet>;
     modifier?: TimelineMarkerValue<TimelineMarkerModifier | TimelineMarkerModifier[]>;
     shortcut?: TimelineMarkerValue<string>;
 }
+export interface TimelinePersonalMarkerVariant extends TimelineMarkerAppearance {
+    id: string;
+    name: string;
+    kind: 'line' | 'range' | 'auto';
+    paused?: boolean;
+    trigger: TimelineMarkerValue<ComponentSFCInteractionTriggerSet>;
+    shortcut?: TimelineMarkerValue<string>;
+    modifier?: TimelineUserMarkerSettings['modifier'];
+}
 export interface TimelineMarkerSettings {
+    personalVariants?: TimelinePersonalMarkerVariant[];
     configured?: TimelineConfiguredMarker[];
     user?: TimelineUserMarkerSettings;
     dragGuides?: boolean;
@@ -1977,13 +2128,18 @@ export declare function isTimelineMarkerExpression(value: unknown): value is {
     expression: string;
 };
 export declare function isTimelineMarkerModifier(value: unknown): value is TimelineMarkerModifier;
+export declare function readTimelineUserMarkerTrigger(value: unknown): ComponentSFCInteractionTriggerSet;
+export declare function readTimelinePersonalMarkerTrigger(value: unknown): ComponentSFCInteractionTriggerSet;
 export declare function readTimelineMarkerSettings(value: unknown): TimelineMarkerSettings;
 export declare function mergeTimelineMarkerSettings(base?: TimelineMarkerSettings, local?: TimelineMarkerSettings): TimelineMarkerSettings;
+export declare function listTimelineConfiguredMarkers(settings: TimelineMarkerSettings): readonly TimelineConfiguredMarker[];
+export declare function listTimelinePersonalMarkerVariants(settings: TimelineMarkerSettings): readonly TimelinePersonalMarkerVariant[];
+export {};
 ```
 
 ## src/features/core/modules/runtime/module/timeline-preset-definition.ts
 
-Исходный модуль: `src/features/core/modules/runtime/module/timeline-preset-definition.ts`
+Исходный модуль: [src/features/core/modules/runtime/module/timeline-preset-definition.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/timeline-preset-definition.ts)
 
 ```ts
 import type { ModuleManifest } from './module-artifact';
@@ -1992,6 +2148,7 @@ import type { TimelineSortSettings } from './timeline-sort-settings';
 import type { TimelineAppearanceSelection, TimelineGroupAppearance, TimelineInteractionAppearance } from '@/features/core/modules/domain/component/timeline-appearance';
 import type { TimelineGroupingSettings } from '@/features/core/modules/domain/component/timeline-grouping';
 import type { TimelineRecipeLayout, TimelineRecipeTarget } from '@/features/core/modules/domain/component/timeline-task-recipe';
+import type { TimelineTooltipSettings } from '@/features/core/modules/domain/component/timeline-tooltips';
 export interface TimelinePresetRecipe {
     id: string;
     name?: string;
@@ -2004,6 +2161,7 @@ export interface TimelinePresetRecipe {
 }
 export interface TimelinePresetDefinition {
     name: string;
+    attributes?: Partial<Record<'title' | 'height' | 'min-height' | 'max-height' | 'hidden' | 'collapsed' | 'timezone', string | number | boolean>>;
     options?: Record<string, unknown>;
     columns?: Record<string, unknown>[];
     columnPresentation?: Record<string, unknown>;
@@ -2013,15 +2171,36 @@ export interface TimelinePresetDefinition {
     markers?: TimelineMarkerSettings;
     sorting?: TimelineSortSettings;
     recipes?: TimelinePresetRecipe[];
+    tooltips?: TimelineTooltipSettings;
     profiles?: Record<string, Omit<TimelinePresetRecipe, 'id'>>;
 }
+export interface TimelinePresetLocalState {
+    settings?: Record<string, unknown>;
+    pausedRecipes?: string[];
+    pausedTooltips?: string[];
+}
+export declare const timelinePresetAttributes: readonly [
+    "title",
+    "height",
+    "min-height",
+    "max-height",
+    "hidden",
+    "collapsed",
+    "timezone"
+];
+export declare function timelinePresetStateKey(name: unknown, identity?: string): string;
+export declare function timelinePresetLocalState(input: unknown, key: string): TimelinePresetLocalState | undefined;
+export declare function timelinePresetManagedPaths(definition?: TimelinePresetDefinition, declared?: readonly string[]): string[];
+export declare function timelinePresetManages(paths: readonly string[], path: string): boolean;
+export declare function resolveTimelinePresetValue(preset: unknown, local: unknown, paths: readonly string[], path: string): unknown;
+export declare function validateTimelinePresetManagedPaths(paths: unknown): void;
 export declare function moduleManifestHasCode(manifest: ModuleManifest): boolean;
 export declare function readTimelinePresetDefinitions(value: unknown, manifest: ModuleManifest): TimelinePresetDefinition[];
 ```
 
 ## src/features/core/modules/runtime/module/timeline-sort-settings.ts
 
-Исходный модуль: `src/features/core/modules/runtime/module/timeline-sort-settings.ts`
+Исходный модуль: [src/features/core/modules/runtime/module/timeline-sort-settings.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/module/timeline-sort-settings.ts)
 
 ```ts
 export interface TimelineSortKey {
@@ -2077,7 +2256,7 @@ export declare function mergeTimelineSortSettings(inherited?: TimelineSortSettin
 
 ## src/features/core/modules/runtime/operation/EndgeOperations_Module.ts
 
-Исходный модуль: `src/features/core/modules/runtime/operation/EndgeOperations_Module.ts`
+Исходный модуль: [src/features/core/modules/runtime/operation/EndgeOperations_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/operation/EndgeOperations_Module.ts)
 
 ```ts
 import type { RuntimeHost } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -2099,7 +2278,7 @@ export declare class EndgeOperations_Module extends EndgeModule {
 
 ## src/features/core/modules/runtime/operation/operation-history.ts
 
-Исходный модуль: `src/features/core/modules/runtime/operation/operation-history.ts`
+Исходный модуль: [src/features/core/modules/runtime/operation/operation-history.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/operation/operation-history.ts)
 
 ```ts
 import type { ComponentSFCInteractionTrigger } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -2154,7 +2333,7 @@ export declare function defaultOperationHistoryShortcuts(): OperationHistoryShor
 
 ## src/features/core/modules/runtime/RuntimeActionRegistry.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeActionRegistry.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeActionRegistry.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeActionRegistry.ts)
 
 ```ts
 import type { AnyRuntimeAction, RuntimeAction, RuntimeActionContext, RuntimeActionId, RuntimeActionRegistrySnapshot } from '@/features/core/modules/actions/domain/action.types';
@@ -2176,7 +2355,7 @@ export declare class RuntimeActionRegistry {
 
 ## src/features/core/modules/runtime/RuntimeAppScope.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeAppScope.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeAppScope.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeAppScope.ts)
 
 ```ts
 import type { RuntimeEntityType } from '@/features/core/modules/runtime/domain/runtime-entity-map.types';
@@ -2227,7 +2406,7 @@ export {};
 
 ## src/features/core/modules/runtime/RuntimeBindingScope.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeBindingScope.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeBindingScope.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeBindingScope.ts)
 
 ```ts
 import type { RuntimeHost } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -2257,7 +2436,7 @@ export declare function resolveScopedTablePath(input: {
 
 ## src/features/core/modules/runtime/RuntimeHostBase.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeHostBase.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeHostBase.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeHostBase.ts)
 
 ```ts
 import type { RaphNode, RaphPhaseEffect } from '@raphy-js/raph';
@@ -2340,7 +2519,7 @@ export declare abstract class RuntimeHostBase<TType extends RuntimeEntityType, T
 
 ## src/features/core/modules/runtime/RuntimeHostFactory.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeHostFactory.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeHostFactory.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeHostFactory.ts)
 
 ```ts
 import type { RuntimeEntityModelMap, RuntimeEntityType } from '@/features/core/modules/runtime/domain/runtime-entity-map.types';
@@ -2360,7 +2539,7 @@ export declare function createRuntimeHost(input: RuntimeHostFactoryAnyInput): Ru
 
 ## src/features/core/modules/runtime/RuntimeHostRegistry.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeHostRegistry.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeHostRegistry.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeHostRegistry.ts)
 
 ```ts
 import type { RuntimeEntityType } from '@/features/core/modules/runtime/domain/runtime-entity-map.types';
@@ -2385,7 +2564,7 @@ export declare class RuntimeHostRegistry implements RuntimeHostRegistryLike {
 
 ## src/features/core/modules/runtime/RuntimeResourceBag.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeResourceBag.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeResourceBag.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeResourceBag.ts)
 
 ```ts
 import type { RuntimeOwnedResource, RuntimeResourceBagSnapshot } from '@/features/core/modules/runtime/domain/runtime-resource.types';
@@ -2402,7 +2581,7 @@ export declare class RuntimeResourceBag {
 
 ## src/features/core/modules/runtime/RuntimeScope.ts
 
-Исходный модуль: `src/features/core/modules/runtime/RuntimeScope.ts`
+Исходный модуль: [src/features/core/modules/runtime/RuntimeScope.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/RuntimeScope.ts)
 
 ```ts
 import type { RuntimeHost } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -2448,7 +2627,7 @@ export declare class RuntimeScope implements RuntimeScopeHandle {
 
 ## src/features/core/modules/runtime/services/component-sfc-expression-evaluate.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/component-sfc-expression-evaluate.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/component-sfc-expression-evaluate.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/component-sfc-expression-evaluate.ts)
 
 ```ts
 import type { ComponentSFCExpressionIR as Expression } from '@/features/core/modules/domain/types/component/sfc/expression-ir.types';
@@ -2469,16 +2648,105 @@ export declare function evaluateComponentSFCExpression(expression: Expression, c
 
 ## src/features/core/modules/runtime/services/controllers/builtins/collection-window.definition.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/controllers/builtins/collection-window.definition.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/controllers/builtins/collection-window.definition.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/controllers/builtins/collection-window.definition.ts)
 
 ```ts
 import type { ControllerDefinition } from '../../../domain/controllers/controller.types';
 export declare const collectionWindowDefinition: ControllerDefinition;
 ```
 
+## src/features/core/modules/runtime/services/query-cache/QueryResponseCacheService.ts
+
+Исходный модуль: [src/features/core/modules/runtime/services/query-cache/QueryResponseCacheService.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/query-cache/QueryResponseCacheService.ts)
+
+```ts
+import type { QueryCacheOutcome, QueryCachePolicy } from '@/features/core/modules/runtime/domain/query-cache.types';
+export interface QueryResponseCacheRecord {
+    version: 1;
+    key: string;
+    scope: string;
+    body: unknown;
+    etag: string;
+    validatedAt: number;
+    storedAt: number;
+    bytes: number;
+}
+export interface QueryResponseCacheStorage {
+    get: (key: string) => Promise<QueryResponseCacheRecord | undefined>;
+    put: (record: QueryResponseCacheRecord, limits: QueryResponseCacheLimits) => Promise<boolean>;
+    delete: (key: string) => Promise<void>;
+    deleteScope: (scope: string) => Promise<void>;
+    close?: () => void;
+}
+export type QueryResponseCacheStorageFactory = () => QueryResponseCacheStorage | null;
+export interface QueryResponseCacheLimits {
+    maxEntries: number;
+    maxBytes: number;
+    maxRecordBytes: number;
+    maxAgeMs: number;
+}
+export declare const QUERY_RESPONSE_CACHE_LIMITS: QueryResponseCacheLimits;
+export declare const QUERY_RESPONSE_CACHE_DATABASE = "endge-query-response-cache";
+export interface QueryCacheRequest {
+    url: string;
+    params: Record<string, unknown>;
+    headers: Record<string, string>;
+    authHeaders: readonly string[];
+    authParams: readonly string[];
+    auth: {
+        mode: string;
+        profile: string | null;
+        subject: string | null;
+    };
+}
+export interface QueryCacheTransportResponse {
+    status?: number;
+    headers: Record<string, string>;
+    data: unknown;
+}
+export interface QueryCacheExecuteInput {
+    policy: QueryCachePolicy;
+    request: QueryCacheRequest;
+    signal?: AbortSignal;
+    send: (conditionalHeaders: Record<string, string>) => Promise<QueryCacheTransportResponse>;
+    onOutcome?: (outcome: QueryCacheOutcome) => void;
+}
+export interface QueryCacheContextScope {
+    workspace: unknown;
+    facets: unknown;
+    user: unknown;
+    locale: unknown;
+}
+export interface QueryResponseCacheDependencies {
+    readContext: () => QueryCacheContextScope | null;
+    storage?: QueryResponseCacheStorageFactory;
+    now?: () => number;
+}
+export declare class IndexedDbQueryResponseCacheStorage implements QueryResponseCacheStorage {
+    get(key: string): Promise<QueryResponseCacheRecord | undefined>;
+    put(record: QueryResponseCacheRecord, limits: QueryResponseCacheLimits): Promise<boolean>;
+    delete(key: string): Promise<void>;
+    deleteScope(scope: string): Promise<void>;
+    close(): void;
+}
+export declare class QueryResponseCacheService {
+    lastError: string | null;
+    constructor(_dependencies: QueryResponseCacheDependencies);
+    execute(input: QueryCacheExecuteInput): Promise<unknown>;
+    clearScope(): Promise<void>;
+    resetMemory(): void;
+    useStorage(factory: QueryResponseCacheStorageFactory): void;
+    flush(): Promise<void>;
+    read(key: string, persistent: boolean): Promise<QueryResponseCacheRecord | undefined>;
+    delete(key: string): Promise<void>;
+}
+export declare function measureJson(value: unknown): number | null;
+export declare function selectEvictions(entries: ReadonlyArray<Pick<QueryResponseCacheRecord, 'key' | 'validatedAt' | 'bytes'>>, keep: string, now: number, limits: QueryResponseCacheLimits): string[];
+```
+
 ## src/features/core/modules/runtime/services/RuntimeStrategyRegistry.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/RuntimeStrategyRegistry.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/RuntimeStrategyRegistry.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/RuntimeStrategyRegistry.ts)
 
 ```ts
 import type { AnyRuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2489,16 +2757,33 @@ export declare class RuntimeStrategyRegistry {
 }
 ```
 
-## src/features/core/modules/runtime/services/SFCRenderInspectionSession.ts
+## src/features/core/modules/runtime/services/SFCRenderInspectionAttachment.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/SFCRenderInspectionSession.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/SFCRenderInspectionAttachment.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/SFCRenderInspectionAttachment.ts)
 
 ```ts
-import type { SFCRenderInspectionNode, SFCRenderInspectionNodeInput, SFCRenderInspectionSessionLike, SFCRenderInspectionTreeNode } from '@/features/core/modules/runtime/domain/sfc-render-inspection.type';
+import type { SFCRenderInspectionSessionLike } from '@/features/core/modules/runtime/domain/sfc-render-inspection.type';
+export declare class SFCRenderInspectionAttachment {
+    get session(): SFCRenderInspectionSessionLike | null;
+    attach(session: SFCRenderInspectionSessionLike): VoidFunction;
+    detach(session: SFCRenderInspectionSessionLike): void;
+    subscribe(listener: () => void): VoidFunction;
+}
+```
+
+## src/features/core/modules/runtime/services/SFCRenderInspectionSession.ts
+
+Исходный модуль: [src/features/core/modules/runtime/services/SFCRenderInspectionSession.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/SFCRenderInspectionSession.ts)
+
+```ts
+import type { SFCRenderInspectionNode, SFCRenderInspectionNodeHeader, SFCRenderInspectionNodeInput, SFCRenderInspectionSessionLike, SFCRenderInspectionSessionOptions, SFCRenderInspectionTreeNode } from '@/features/core/modules/runtime/domain/sfc-render-inspection.type';
 export declare class SFCRenderInspectionSession implements SFCRenderInspectionSessionLike {
+    constructor(options?: SFCRenderInspectionSessionOptions);
     registerNode(input: SFCRenderInspectionNodeInput): string;
     unregisterNode(id: string): void;
     getNode(id: string): SFCRenderInspectionNode | null;
+    getNodeHeader(id: string): SFCRenderInspectionNodeHeader | null;
+    get size(): number;
     getTree(runtimeId?: string): SFCRenderInspectionTreeNode[];
     subscribe(listener: () => void): VoidFunction;
     clearRuntime(runtimeId: string): void;
@@ -2508,7 +2793,7 @@ export declare class SFCRenderInspectionSession implements SFCRenderInspectionSe
 
 ## src/features/core/modules/runtime/services/strategies/ActionRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/ActionRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/ActionRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/ActionRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2523,7 +2808,7 @@ export declare class ActionRuntimeStrategy implements RuntimeStrategy<RAction> {
 
 ## src/features/core/modules/runtime/services/strategies/ComponentSFCRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/ComponentSFCRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/ComponentSFCRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/ComponentSFCRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2539,7 +2824,7 @@ export declare class ComponentSFCRuntimeStrategy implements RuntimeStrategy<RCom
 
 ## src/features/core/modules/runtime/services/strategies/CompositionRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/CompositionRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/CompositionRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/CompositionRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2555,7 +2840,7 @@ export declare class CompositionRuntimeStrategy implements RuntimeStrategy<RComp
 
 ## src/features/core/modules/runtime/services/strategies/FilterRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/FilterRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/FilterRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/FilterRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2571,7 +2856,7 @@ export declare class FilterRuntimeStrategy implements RuntimeStrategy<RFilter, F
 
 ## src/features/core/modules/runtime/services/strategies/PageRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/PageRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/PageRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/PageRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2586,7 +2871,7 @@ export declare class PageRuntimeStrategy implements RuntimeStrategy<RPage> {
 
 ## src/features/core/modules/runtime/services/strategies/QueryRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/QueryRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/QueryRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/QueryRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2602,7 +2887,7 @@ export declare class QueryRuntimeStrategy implements RuntimeStrategy<RQuery, Que
 
 ## src/features/core/modules/runtime/services/strategies/StoreRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/StoreRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/StoreRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/StoreRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2618,7 +2903,7 @@ export declare class StoreRuntimeStrategy implements RuntimeStrategy<RStore, Sto
 
 ## src/features/core/modules/runtime/services/strategies/StreamRuntimeStrategy.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/strategies/StreamRuntimeStrategy.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/strategies/StreamRuntimeStrategy.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/strategies/StreamRuntimeStrategy.ts)
 
 ```ts
 import type { RuntimeStrategy } from '@/features/core/modules/runtime/domain/runtime-strategy.types';
@@ -2636,7 +2921,7 @@ export declare class StreamRuntimeStrategy implements RuntimeStrategy<RStream, S
 
 ## src/features/core/modules/runtime/services/transports/BrowserGraphQLSseStreamTransportFactory.ts
 
-Исходный модуль: `src/features/core/modules/runtime/services/transports/BrowserGraphQLSseStreamTransportFactory.ts`
+Исходный модуль: [src/features/core/modules/runtime/services/transports/BrowserGraphQLSseStreamTransportFactory.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/transports/BrowserGraphQLSseStreamTransportFactory.ts)
 
 ```ts
 import type { StreamTransportConnection, StreamTransportFactory } from '@/features/core/modules/runtime/domain/stream-runtime.types';
@@ -2653,9 +2938,52 @@ export declare class BrowserGraphQLSseStreamTransportFactory implements StreamTr
 }
 ```
 
+## src/features/core/modules/runtime/services/vocab/VocabSnapshotStore.ts
+
+Исходный модуль: [src/features/core/modules/runtime/services/vocab/VocabSnapshotStore.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/services/vocab/VocabSnapshotStore.ts)
+
+```ts
+export interface VocabSnapshotRecord {
+    key: string;
+    vocab: string;
+    items: unknown[];
+    etag: string | null;
+    validatedAt: number;
+    storedAt: number;
+    version: 1;
+}
+export interface VocabSnapshotStorage {
+    get: (key: string) => Promise<VocabSnapshotRecord | undefined>;
+    put: (record: VocabSnapshotRecord) => Promise<void>;
+    delete: (key: string) => Promise<void>;
+    deleteVocab: (vocab: string) => Promise<void>;
+    close?: () => void;
+}
+export type VocabSnapshotStorageFactory = () => VocabSnapshotStorage | null;
+export declare const VOCAB_SNAPSHOT_DATABASE = "endge-vocab-snapshots";
+export declare class IndexedDbVocabSnapshotStorage implements VocabSnapshotStorage {
+    get(key: string): Promise<VocabSnapshotRecord | undefined>;
+    put(record: VocabSnapshotRecord): Promise<void>;
+    delete(key: string): Promise<void>;
+    deleteVocab(vocab: string): Promise<void>;
+    close(): void;
+}
+export declare class VocabSnapshotStore {
+    lastError: string | null;
+    constructor(factory?: VocabSnapshotStorageFactory);
+    useStorage(factory: VocabSnapshotStorageFactory): void;
+    read(key: string, persistent: boolean): Promise<VocabSnapshotRecord | undefined>;
+    write(record: VocabSnapshotRecord, persistent: boolean): Promise<void>;
+    deleteVocab(vocab: string): Promise<void>;
+    resetMemory(): void;
+    deleteKey(key: string): Promise<void>;
+    flush(): Promise<void>;
+}
+```
+
 ## src/features/core/modules/runtime/tools/runtime-render-inspection.ts
 
-Исходный модуль: `src/features/core/modules/runtime/tools/runtime-render-inspection.ts`
+Исходный модуль: [src/features/core/modules/runtime/tools/runtime-render-inspection.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/tools/runtime-render-inspection.ts)
 
 ```ts
 import type { RComponentSFC_IR_DataMetaReference } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -2667,7 +2995,7 @@ export declare function runtimeInspectionMetaKey(reference: RComponentSFC_IR_Dat
 
 ## src/features/core/modules/runtime/tools/runtime-render-values.ts
 
-Исходный модуль: `src/features/core/modules/runtime/tools/runtime-render-values.ts`
+Исходный модуль: [src/features/core/modules/runtime/tools/runtime-render-values.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/runtime/tools/runtime-render-values.ts)
 
 ```ts
 import type { VocabOptionMapping } from '@/features/core/modules/runtime/domain/vocab-cache.types';

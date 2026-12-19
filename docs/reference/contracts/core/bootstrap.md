@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа bootstrap; исходных модулей: 10."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа bootstrap; исходных модулей: 10."
 ---
 
 # @endge/core: bootstrap
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/kernel/config/kernel.config.ts
 
-Исходный модуль: `src/features/core/kernel/config/kernel.config.ts`
+Исходный модуль: [src/features/core/kernel/config/kernel.config.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/config/kernel.config.ts)
 
 ```ts
 import type { EndgeMockProvider } from '@/features/core/modules/mock/domain/types/mock-data.type';
@@ -44,7 +44,7 @@ export default _default;
 
 ## src/features/core/kernel/constants/kernel.constants.ts
 
-Исходный модуль: `src/features/core/kernel/constants/kernel.constants.ts`
+Исходный модуль: [src/features/core/kernel/constants/kernel.constants.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/constants/kernel.constants.ts)
 
 ```ts
 export declare const DEFAULT_LOCALE = "en";
@@ -60,7 +60,7 @@ export declare const DEFAULT_SCOPE: {
 
 ## src/features/core/kernel/endge.ts
 
-Исходный модуль: `src/features/core/kernel/endge.ts`
+Исходный модуль: [src/features/core/kernel/endge.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/endge.ts)
 
 ```ts
 import type { EndgeBootContext, EndgeBootMode } from '@/features/core/kernel/types/bootstrap.types';
@@ -297,7 +297,7 @@ declare class EndgeCore extends EndgeCore_base {
         bundles: {
             context: {
                 configuration: {
-                    defaultRenderers: Partial<Record<"Text" | "DateTime" | "Number" | "Icon" | "Badge" | "Dot" | "Box" | "Flex" | "Grid" | "Divider" | "Input" | "Textarea" | "Checkbox" | "Select" | "Tooltip" | "Table" | "TimelineChart" | "TimelineGroup", import("../../../main").ModuleRendererReference>> | undefined;
+                    defaultRenderers: Partial<Record<"Text" | "DateTime" | "Number" | "Icon" | "Badge" | "Dot" | "Box" | "Flex" | "Grid" | "Divider" | "Input" | "Textarea" | "Checkbox" | "Select" | "Tooltip" | "Table" | "TimelineChart" | "TimelineGroup", import("../../../main").WorkspaceRendererReference>> | undefined;
                     userStateDriver?: import("../../../main").EndgeWorkspaceStateDriver;
                     vars: import("../../../main").EndgeVariableDefinition[];
                     locales: import("../../../main").EndgeLocaleDefinition[];
@@ -310,7 +310,7 @@ declare class EndgeCore extends EndgeCore_base {
                     defaultAuthProfileIdentity: string | null;
                     sfcAdapterIds: string[];
                     defaultSfcAdapterId: string;
-                    timelinePresets?: import("../../../main").ModuleTimelinePresetReference[];
+                    timelinePresets?: import("../../../main").WorkspaceTimelinePresetReference[];
                     defaultTimelinePreset?: string;
                     sfcEditing: import("../../../main").EndgeSFCEditingConfiguration;
                     tooltips: import("../../../main").EndgeTooltipConfiguration;
@@ -351,7 +351,7 @@ export {};
 
 ## src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts
 
-Исходный модуль: `src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts`
+Исходный модуль: [src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts)
 
 ```ts
 export declare class EndgeDebuggerReadOnlyError extends Error {
@@ -362,7 +362,7 @@ export declare class EndgeDebuggerReadOnlyError extends Error {
 
 ## src/features/core/kernel/services/EndgeBundleCodec_Service.ts
 
-Исходный модуль: `src/features/core/kernel/services/EndgeBundleCodec_Service.ts`
+Исходный модуль: [src/features/core/kernel/services/EndgeBundleCodec_Service.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/services/EndgeBundleCodec_Service.ts)
 
 ```ts
 import type { EndgeBundle, EndgeBundleFileFormat } from '../types/endge-bundle.types';
@@ -379,21 +379,37 @@ export declare class EndgeBundleCodec_Service {
 
 ## src/features/core/kernel/tools/bundle-delivery.ts
 
-Исходный модуль: `src/features/core/kernel/tools/bundle-delivery.ts`
+Исходный модуль: [src/features/core/kernel/tools/bundle-delivery.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/tools/bundle-delivery.ts)
 
 ```ts
 import type { BundleDelivery } from '../types/endge-bundle.types';
+import type { EndgeLiveSharedModule } from '@/features/core/modules/domain/shared-modules/shared-modules';
 import type { ExecutionBundle } from '@/features/core/modules/program/domain/types/execution-bundle.types';
 import type { ModuleReference } from '@/features/core/modules/runtime/module/module-reference';
 export declare function selectDeliveryRenderers(bundle: ExecutionBundle): ExecutionBundle['context']['configuration']['defaultRenderers'];
 export declare function collectDeliveryModules(bundle: ExecutionBundle): ModuleReference[];
 export declare function readBundleDelivery(bundle: ExecutionBundle, input: unknown): BundleDelivery;
+export declare function deliverySharedModules(delivery: BundleDelivery | undefined): EndgeLiveSharedModule[];
 export declare function selectDeliveryProgram(bundle: ExecutionBundle, delivery: BundleDelivery, facets: Readonly<Record<string, string>>): ExecutionBundle;
+export interface DeliverySharedResourceUse {
+    reference: string;
+    reason: string;
+}
+export declare function collectDeliverySharedResources(bundle: ExecutionBundle): DeliverySharedResourceUse[];
+export declare function assembleSharedDelivery(variants: readonly ExecutionBundle[], registry: {
+    resource: (reference: string) => {
+        module: EndgeLiveSharedModule;
+        resource: EndgeLiveSharedModule['resources'][number];
+    } | undefined;
+}, readArtifactFile: (module: string, artifact: {
+    id: string;
+    sha256: string;
+}, file: 'module.js' | 'module.css') => Promise<string>): Promise<Pick<BundleDelivery, 'sharedResources' | 'sharedArtifacts' | 'report'>>;
 ```
 
 ## src/features/core/kernel/tools/read-only-document.ts
 
-Исходный модуль: `src/features/core/kernel/tools/read-only-document.ts`
+Исходный модуль: [src/features/core/kernel/tools/read-only-document.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/tools/read-only-document.ts)
 
 ```ts
 export declare function readOnlyDocument<T extends object>(value: T, mutableRootKeys?: readonly string[]): T;
@@ -401,7 +417,7 @@ export declare function readOnlyDocument<T extends object>(value: T, mutableRoot
 
 ## src/features/core/kernel/types/bootstrap.types.ts
 
-Исходный модуль: `src/features/core/kernel/types/bootstrap.types.ts`
+Исходный модуль: [src/features/core/kernel/types/bootstrap.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/types/bootstrap.types.ts)
 
 ```ts
 import type { EndgeAuthBootOptions } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -429,6 +445,7 @@ export interface EndgeBootContext extends EndgeFederationContext {
     workspaceState?: EndgeWorkspaceStateOptions;
     mode?: EndgeBootMode;
     moduleLoader?: ModuleArtifactLoader;
+    sharedModules?: import('@/features/core/modules/domain/shared-modules/shared-modules').EndgeLiveSharedModule[];
     deliveryProgram?: ExecutionBundle;
     dataProvider?: EndgeDataProvider;
     scope: EndgeLoadScope;
@@ -447,13 +464,13 @@ export interface EndgeBootContext extends EndgeFederationContext {
 
 ## src/features/core/kernel/types/endge-bundle.types.ts
 
-Исходный модуль: `src/features/core/kernel/types/endge-bundle.types.ts`
+Исходный модуль: [src/features/core/kernel/types/endge-bundle.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/types/endge-bundle.types.ts)
 
 ```ts
 import type { InspectionRecording } from '@/features/core/modules/inspection/types/inspection.types';
 import type { ExecutionBundle } from '@/features/core/modules/program/domain/types/execution-bundle.types';
-import type { TimelinePresetDefinition } from '@/features/core/modules/runtime/module/timeline-preset-definition';
 import type { ModuleManifest } from '@/features/core/modules/runtime/module/module-artifact';
+import type { TimelinePresetDefinition } from '@/features/core/modules/runtime/module/timeline-preset-definition';
 export type DeliveryFacetSelection = Readonly<Record<string, {
     mode: 'one';
     identity: string;
@@ -466,9 +483,31 @@ export interface DeliveryModule {
     timelinePresets?: TimelinePresetDefinition[];
     css?: string;
 }
+export interface DeliverySharedResource {
+    reference: string;
+    kind: 'renderer' | 'timeline-preset';
+    contract: string;
+    label: string;
+    entrypoint?: string;
+    definition?: Record<string, unknown>;
+    artifact?: string;
+}
+export interface DeliverySharedArtifact {
+    sha256: string;
+    js: string;
+    css?: string;
+}
+export interface DeliveryReportEntry {
+    item: string;
+    kind: 'module' | 'resource' | 'artifact';
+    reason: string;
+}
 export interface BundleDelivery {
     variants: ExecutionBundle[];
     modules?: DeliveryModule[];
+    sharedResources?: DeliverySharedResource[];
+    sharedArtifacts?: DeliverySharedArtifact[];
+    report?: DeliveryReportEntry[];
 }
 export interface EndgeBundle {
     format: 'endge-bundle';
@@ -485,7 +524,7 @@ export type BundleJsonValue = null | boolean | number | string | BundleJsonValue
 
 ## src/main.ts
 
-Исходный модуль: `src/main.ts`
+Исходный модуль: [src/main.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/main.ts)
 
 ```ts
 export * from '@/features/federation/EndgeFederation';
@@ -497,7 +536,8 @@ export * from '@/features/federation/constants/federation.constants';
 export * from '@/features/federation/types/federation.types';
 export * from '@/features/core/kernel/endge';
 export * from '@/features/core/kernel/types/endge-bundle.types';
-export { collectDeliveryModules, selectDeliveryProgram } from '@/features/core/kernel/tools/bundle-delivery';
+export { assembleSharedDelivery, collectDeliveryModules, collectDeliverySharedResources, deliverySharedModules, selectDeliveryProgram } from '@/features/core/kernel/tools/bundle-delivery';
+export type { DeliverySharedResourceUse } from '@/features/core/kernel/tools/bundle-delivery';
 export * from '@/features/core/kernel/services/EndgeBundleCodec_Service';
 export * from '@/features/core/modules/program/domain/types/execution-bundle.types';
 export { restoreProgramArtifactSource } from '@/features/core/modules/program/tools/restore-program-source';
@@ -539,6 +579,9 @@ export * from '@/features/core/modules/runtime/module/timeline-marker-settings';
 export * from '@/features/core/modules/runtime/module/timeline-sort-settings';
 export * from '@/features/core/modules/runtime/module/timeline-preset-definition';
 export * from '@/features/core/modules/runtime/module/module-reference';
+export * from '@/features/core/modules/runtime/module/shared-resource-runtime';
+export * from '@/features/core/modules/domain/shared-modules/shared-modules';
+export * from '@/features/core/modules/source/services/source-reference-rules';
 export * from '@/features/core/modules/auth/EndgeAuth_Module';
 export * from '@/features/core/modules/auth/domain/AuthInteractionRequiredError';
 export * from '@/features/core/modules/auth/adapters/OidcBrowserSession_Adapter';
@@ -619,9 +662,11 @@ export * from '@/features/core/modules/source/domain/types/action-source.types';
 export * from '@/features/core/modules/context/domain/context-persistence.types';
 export * from '@/features/core/modules/context/domain/context-events.types';
 export * from '@/features/core/modules/context/domain/context-state.types';
+export * from '@/features/core/modules/context/domain/context-options';
 export * from '@/features/core/modules/runtime/domain/execution-context.types';
 export * from '@/features/core/modules/runtime/domain/graphql-query-error';
 export { GraphQLSseHttpError } from '@/features/core/modules/runtime/services/transports/BrowserGraphQLSseStreamTransportFactory';
+export * from '@/features/core/modules/runtime/domain/query-cache.types';
 export * from '@/features/core/modules/runtime/domain/query-execution.types';
 export * from '@/features/core/modules/runtime/domain/runtime-entity-map.types';
 export * from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -771,6 +816,8 @@ export { compositionCompletionTypes, storeCompletionType } from '@/features/core
 export { computedCompletionType, readCompletionType, sampleCompletionType } from '@/features/core/modules/source/services/source-completion-types';
 export * from '@/features/core/modules/source/services/filter-source-patch';
 export * from '@/features/core/modules/source/services/vocab-source-patch';
+export * from '@/features/core/modules/runtime/services/query-cache/QueryResponseCacheService';
+export * from '@/features/core/modules/runtime/services/vocab/VocabSnapshotStore';
 export * from '@/features/core/modules/source/services/compilers/vocab-source-compile';
 export * from '@/features/core/modules/source/services/type-source-serialize';
 export * from '@/features/core/modules/source/services/graphql-schema';
@@ -786,6 +833,7 @@ export * from '@/features/core/modules/source/services/component-sfc/component-s
 export * from '@/features/core/modules/source/services/component-sfc/component-sfc-metadata-source-patch';
 export * from '@/features/core/modules/runtime/services/RuntimeStrategyRegistry';
 export * from '@/features/core/modules/runtime/services/SFCRenderInspectionSession';
+export * from '@/features/core/modules/runtime/services/SFCRenderInspectionAttachment';
 export * from '@/features/core/modules/actions/services/table-actions';
 export * from '@/features/core/modules/runtime/services/strategies/ActionRuntimeStrategy';
 export * from '@/features/core/modules/runtime/services/strategies/ComponentSFCRuntimeStrategy';
@@ -808,6 +856,8 @@ export * from '@/features/core/modules/runtime/domain/controllers/page-cache.typ
 export * from '@/features/core/modules/runtime/hosts/ControllerRuntimeHost';
 export * from '@/features/core/modules/runtime/EndgeControllers_Module';
 export * from '@/features/core/modules/runtime/services/controllers/builtins/collection-window.definition';
+export * from '@/features/core/modules/domain/component/timeline-tooltips';
 export * from '@/features/core/modules/domain/component/timeline-task-recipe';
+export * from '@/features/core/modules/domain/component/timeline-recipe-text-template';
 export * from '@/features/core/modules/domain/component/timeline-recipe-style';
 ```

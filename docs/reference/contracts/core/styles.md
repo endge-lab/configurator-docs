@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа styles; исходных модулей: 4."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа styles; исходных модулей: 4."
 ---
 
 # @endge/core: styles
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/styles/domain/types/style.types.ts
 
-Исходный модуль: `src/features/core/modules/styles/domain/types/style.types.ts`
+Исходный модуль: [src/features/core/modules/styles/domain/types/style.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/styles/domain/types/style.types.ts)
 
 ```ts
 export interface EndgeStyleSourceRange {
@@ -210,7 +210,7 @@ export interface EndgeStyleLease {
 
 ## src/features/core/modules/styles/EndgeStyles_Module.ts
 
-Исходный модуль: `src/features/core/modules/styles/EndgeStyles_Module.ts`
+Исходный модуль: [src/features/core/modules/styles/EndgeStyles_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/styles/EndgeStyles_Module.ts)
 
 ```ts
 import type { AcquireEndgeStyleOptions, EndgeStyleLease, EndgeStyleMatchNode, EndgeStylePlacement, EndgeStyleResolvedDeclaration, EndgeStyleSheetArtifact, EndgeStyleTargetProfile } from '@/features/core/modules/styles/domain/types/style.types';
@@ -233,7 +233,7 @@ export declare class EndgeStyles_Module extends EndgeModule {
 
 ## src/features/core/modules/styles/services/endgecss-compile.ts
 
-Исходный модуль: `src/features/core/modules/styles/services/endgecss-compile.ts`
+Исходный модуль: [src/features/core/modules/styles/services/endgecss-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/styles/services/endgecss-compile.ts)
 
 ```ts
 import type { CompileEndgeCSSOptions, CompileEndgeCSSResult, EndgeStyleSelector, EndgeStyleSupportCondition } from '@/features/core/modules/styles/domain/types/style.types';
@@ -244,7 +244,7 @@ export declare function compileEndgeCSS(source: string, options?: CompileEndgeCS
 
 ## src/features/core/modules/styles/services/endgecss-match.ts
 
-Исходный модуль: `src/features/core/modules/styles/services/endgecss-match.ts`
+Исходный модуль: [src/features/core/modules/styles/services/endgecss-match.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/styles/services/endgecss-match.ts)
 
 ```ts
 import type { EndgeStyleMatchNode, EndgeStyleResolvedDeclaration, EndgeStyleRule, EndgeStyleSelector, EndgeStyleSheetArtifact, EndgeStyleSupportCondition, EndgeStyleTargetProfile } from '@/features/core/modules/styles/domain/types/style.types';

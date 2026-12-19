@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа workspace; исходных модулей: 2."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа workspace; исходных модулей: 2."
 ---
 
 # @endge/core: workspace
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/workspace/domain/workspace.types.ts
 
-Исходный модуль: `src/features/core/modules/workspace/domain/workspace.types.ts`
+Исходный модуль: [src/features/core/modules/workspace/domain/workspace.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/workspace/domain/workspace.types.ts)
 
 ```ts
 import type { EndgeConfiguration, EndgeLocaleDefinition, EndgeThemeDefinition, EndgeTimezoneDefinition, EndgeVariableDefinition } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -45,7 +45,7 @@ export type EndgeWorkspaceDefinitionInput = Partial<EndgeWorkspaceDefinition> & 
 
 ## src/features/core/modules/workspace/EndgeWorkspace_Module.ts
 
-Исходный модуль: `src/features/core/modules/workspace/EndgeWorkspace_Module.ts`
+Исходный модуль: [src/features/core/modules/workspace/EndgeWorkspace_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/workspace/EndgeWorkspace_Module.ts)
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';

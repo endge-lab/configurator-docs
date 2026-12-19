@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 2.6.0-dev.50, группа ui; исходных модулей: 33."
+description: "TypeScript-декларации @endge/ui-vue 3.7.0-dev.108, группа ui; исходных модулей: 39."
 ---
 
 # @endge/ui-vue: ui
 
-Версия source: 2.6.0-dev.50. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 3.7.0-dev.108. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [a232c70734f8d4f64215e77504d62db300d7bbb4](https://github.com/endge-lab/ui-vue/tree/a232c70734f8d4f64215e77504d62db300d7bbb4).
 
 ## src/ui/filter/index.ts
 
-Исходный модуль: `src/ui/filter/index.ts`
+Исходный модуль: [src/ui/filter/index.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/filter/index.ts)
 
 ```ts
 export { default as EndgeFilterField } from './EndgeFilterField.vue';
@@ -17,7 +17,7 @@ export { default as EndgeFilterRenderer } from './EndgeFilterRenderer.vue';
 
 ## src/ui/overlay/context-menu-manager.ts
 
-Исходный модуль: `src/ui/overlay/context-menu-manager.ts`
+Исходный модуль: [src/ui/overlay/context-menu-manager.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/overlay/context-menu-manager.ts)
 
 ```ts
 import type { ContextMenuDescriptor, ContextMenuItemDescriptor, ContextMenuNodeDescriptor, RuntimeActionContext } from '@endge/core';
@@ -72,7 +72,7 @@ export declare function resolveEndgeContextMenuItemLabel(item: ContextMenuItemDe
 
 ## src/ui/overlay/tooltip/endge-tooltip-manager.ts
 
-Исходный модуль: `src/ui/overlay/tooltip/endge-tooltip-manager.ts`
+Исходный модуль: [src/ui/overlay/tooltip/endge-tooltip-manager.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/overlay/tooltip/endge-tooltip-manager.ts)
 
 ```ts
 import type { EndgeTooltipConfiguration } from '@endge/core';
@@ -122,7 +122,7 @@ export declare function attachEndgeTooltipTriggerAttrs(attrs: Record<string, unk
 
 ## src/ui/render/sfc/SFCRender_Badge.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Badge.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Badge.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Badge.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -131,7 +131,7 @@ export declare const SFCRender_Badge: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Base.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Base.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Base.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Base.ts)
 
 ```ts
 import type { EndgeStyleMatchNode, RComponentSFC_IR_ElementNode } from '@endge/core';
@@ -145,7 +145,7 @@ export declare function createSFCNodeEventAttrs(node: RComponentSFC_IR_ElementNo
 
 ## src/ui/render/sfc/SFCRender_BoundaryRegistry.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_BoundaryRegistry.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_BoundaryRegistry.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_BoundaryRegistry.ts)
 
 ```ts
 import type { RuntimeBoundaryPatch } from '@endge/core';
@@ -163,7 +163,7 @@ export declare function createSFCVueBoundaryRegistry(): SFCVueBoundaryRegistry;
 
 ## src/ui/render/sfc/SFCRender_Box.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Box.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Box.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Box.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -172,7 +172,7 @@ export declare const SFCRender_Box: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Checkbox.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Checkbox.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Checkbox.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Checkbox.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -181,7 +181,7 @@ export declare const SFCRender_Checkbox: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Component.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Component.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Component.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Component.ts)
 
 ```ts
 import type { SFCVueRenderFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -190,7 +190,7 @@ export declare const SFCRender_Component: SFCVueRenderFunction;
 
 ## src/ui/render/sfc/SFCRender_Context.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Context.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Context.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Context.ts)
 
 ```ts
 import type { ComponentSFCEventBoundary, ComponentSFCRenderPort, ComponentSFCRequiredPortBinding, EndgeStyleMatchNode, EndgeStyleSheetArtifact, ProgramMetadata, RComponentSFC_IR, SFCRenderInspectionSessionLike } from '@endge/core';
@@ -207,7 +207,7 @@ export declare function extendSFCVueStyleContext(context: SFCVueRenderContext, p
 
 ## src/ui/render/sfc/SFCRender_DateTime.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_DateTime.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_DateTime.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_DateTime.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -217,7 +217,7 @@ export declare function formatSFCDateTime(value: unknown, format: unknown, timez
 
 ## src/ui/render/sfc/SFCRender_Divider.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Divider.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Divider.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Divider.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -226,7 +226,7 @@ export declare const SFCRender_Divider: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Dot.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Dot.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Dot.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Dot.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -235,7 +235,7 @@ export declare const SFCRender_Dot: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Evaluator.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Evaluator.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Evaluator.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Evaluator.ts)
 
 ```ts
 import type { RComponentSFC_IR_Value } from '@endge/core';
@@ -250,7 +250,7 @@ export declare function readSFCObjectPath(path: string, source: unknown): unknow
 
 ## src/ui/render/sfc/SFCRender_Flex.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Flex.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Flex.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Flex.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -259,7 +259,7 @@ export declare const SFCRender_Flex: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Grid.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Grid.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Grid.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Grid.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -268,7 +268,7 @@ export declare const SFCRender_Grid: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Icon.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Icon.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Icon.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Icon.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -277,7 +277,7 @@ export declare const SFCRender_Icon: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Input.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Input.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Input.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Input.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -286,7 +286,7 @@ export declare const SFCRender_Input: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Node.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Node.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Node.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Node.ts)
 
 ```ts
 import type { RComponentSFC_IR_Node } from '@endge/core';
@@ -297,7 +297,7 @@ export declare function renderSFCNode(h: SFCVueRenderH, node: RComponentSFC_IR_N
 
 ## src/ui/render/sfc/SFCRender_Number.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Number.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Number.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Number.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -306,7 +306,7 @@ export declare const SFCRender_Number: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Select.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Select.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Select.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Select.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -315,7 +315,7 @@ export declare const SFCRender_Select: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Table.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Table.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Table.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Table.ts)
 
 ```ts
 import type { SFCVueRenderFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -336,7 +336,7 @@ export declare function applyRowSnapshots(rows: Record<string, unknown>[], patch
 
 ## src/ui/render/sfc/SFCRender_TableAlignment.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_TableAlignment.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_TableAlignment.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_TableAlignment.ts)
 
 ```ts
 export type SFCTableCellAlign = 'left' | 'center' | 'right';
@@ -350,7 +350,7 @@ export declare function normalizeSFCTableCellAlignment(horizontal: unknown, vert
 
 ## src/ui/render/sfc/SFCRender_TableMenu.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_TableMenu.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_TableMenu.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_TableMenu.ts)
 
 ```ts
 import type { ComponentSFCTableMenuDescriptor, ContextMenuDescriptor } from '@endge/core';
@@ -360,7 +360,7 @@ export declare function resolveSFCTableMenu(descriptor: ComponentSFCTableMenuDes
 
 ## src/ui/render/sfc/SFCRender_TableStyle.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_TableStyle.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_TableStyle.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_TableStyle.ts)
 
 ```ts
 import type { SFCVueRenderContext } from '@/services/render/sfc/sfc-vue-render.type';
@@ -415,7 +415,7 @@ export declare function getSFCTableCellStyleSurfaces(row: Record<string, unknown
 
 ## src/ui/render/sfc/SFCRender_Text.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Text.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Text.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Text.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -424,7 +424,7 @@ export declare const SFCRender_Text: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Textarea.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Textarea.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Textarea.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Textarea.ts)
 
 ```ts
 import type { SFCVueRenderAdapterFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -433,7 +433,7 @@ export declare const SFCRender_Textarea: SFCVueRenderAdapterFunction;
 
 ## src/ui/render/sfc/SFCRender_Tooltip.ts
 
-Исходный модуль: `src/ui/render/sfc/SFCRender_Tooltip.ts`
+Исходный модуль: [src/ui/render/sfc/SFCRender_Tooltip.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/render/sfc/SFCRender_Tooltip.ts)
 
 ```ts
 import type { SFCVueRenderFunction } from '@/services/render/sfc/sfc-vue-render.type';
@@ -442,7 +442,7 @@ export declare const SFCRender_Tooltip: SFCVueRenderFunction;
 
 ## src/ui/table/tanstack-table.types.ts
 
-Исходный модуль: `src/ui/table/tanstack-table.types.ts`
+Исходный модуль: [src/ui/table/tanstack-table.types.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/table/tanstack-table.types.ts)
 
 ```ts
 import type { ComponentSFCEventBoundary, ComponentSFCTableColumnMenuDescriptor, ComponentSFCTableColumnPinMode, ComponentSFCTableColumnPinStateItem, ComponentSFCTableRowMenuDescriptor, ComponentSFCTableSortComparator, ComponentSFCTableSortMode, ComponentSFCTableSortStateItem, RComponentSFC_IR_ElementNode, RComponentSFC_IR_EventBinding, RComponentSFC_IR_Node, TableCellSelectionMode, TableSelectionMode, TableSelectionTrigger, TableViewportOptions } from '@endge/core';
@@ -476,6 +476,7 @@ export interface EndgeTanStackTableProps extends TableViewportOptions {
     nodeId?: string;
     tableRef?: string | null;
     tableId: string;
+    tableStateScope?: string;
     eventBoundary?: ComponentSFCEventBoundary | null;
     eventBindings?: RComponentSFC_IR_EventBinding[];
     selectionMode?: TableSelectionMode;
@@ -483,6 +484,7 @@ export interface EndgeTanStackTableProps extends TableViewportOptions {
     cellSelectionMode?: TableCellSelectionMode;
     runtimeState: SFCVueRuntimeStateController | null;
     columns: EndgeTanStackTableColumn[];
+    declaredColumnKeys?: string[];
     source: Record<string, unknown>[];
     styleContract: SFCTableStyleContract;
     rowKey: string;
@@ -504,9 +506,35 @@ export interface EndgeTanStackTableProps extends TableViewportOptions {
 }
 ```
 
+## src/ui/timeline/timeline-grid.ts
+
+Исходный модуль: [src/ui/timeline/timeline-grid.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-grid.ts)
+
+```ts
+export declare function resolveTimelineGrid(input: unknown): {
+    type: "striped" | "plain";
+    horizontal: {
+        accent: string;
+        color: string;
+        width: number;
+    };
+    vertical: {
+        major: {
+            color: string;
+            width: number;
+        };
+        minor: {
+            color: string;
+            width: number;
+        };
+        accent: string;
+    };
+};
+```
+
 ## src/ui/timeline/timeline-group-context.ts
 
-Исходный модуль: `src/ui/timeline/timeline-group-context.ts`
+Исходный модуль: [src/ui/timeline/timeline-group-context.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-group-context.ts)
 
 ```ts
 import type { TimelineChart } from '@nova-lab/timeline';
@@ -524,12 +552,21 @@ export interface TimelineGroupContext {
 export declare const timelineGroupKey: InjectionKey<TimelineGroupContext>;
 export declare const timelinePreviewInteractionKey: InjectionKey<Readonly<Ref<boolean>>>;
 export declare const timelinePreviewGroupsHiddenKey: InjectionKey<Readonly<Ref<boolean>>>;
+export declare const timelinePreviewFocusKey: InjectionKey<Readonly<Ref<{
+    sourceStart: number;
+    chartKey?: string;
+} | undefined>>>;
+export interface TimelinePreviewSelection {
+    id: string;
+    kind: 'task' | 'summary' | 'background' | 'group' | 'point' | 'link';
+}
+export declare const timelinePreviewSelectionKey: InjectionKey<(chartKey: string, selection?: TimelinePreviewSelection) => void>;
 export {};
 ```
 
 ## src/ui/timeline/timeline-presets.ts
 
-Исходный модуль: `src/ui/timeline/timeline-presets.ts`
+Исходный модуль: [src/ui/timeline/timeline-presets.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-presets.ts)
 
 ```ts
 import type { ModuleReference, ModuleTimelinePresetDescriptor, RuntimeScope, TimelinePresetDefinition, TimelineRecipeLayout, TimelineRecipeTarget } from '@endge/core';
@@ -581,9 +618,11 @@ export declare function resolveTimelinePresetContribution(scope: RuntimeScope | 
     visualToken?: string;
     reference?: Readonly<ModuleReference>;
 } | undefined;
-export declare function resolveTimelinePreset(name: unknown, settings: unknown, entry?: TimelinePresetEntry): {
+export declare function compatibleTimelinePresetSettings(descriptor: TimelinePresetDescriptor | undefined, stored: Readonly<Record<string, unknown>>): Record<string, unknown>;
+export declare function resolveTimelinePreset(name: unknown, settings: unknown, entry?: TimelinePresetEntry, stored?: Record<string, unknown>): {
     provider: TimelinePresetProvider;
     definition: TimelinePresetDefinition | undefined;
+    managed: string[];
     compact: boolean;
     settings: Readonly<{
         [k: string]: {} | undefined;
@@ -592,38 +631,152 @@ export declare function resolveTimelinePreset(name: unknown, settings: unknown, 
 export {};
 ```
 
+## src/ui/timeline/timeline-recipe-drawing.ts
+
+Исходный модуль: [src/ui/timeline/timeline-recipe-drawing.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-recipe-drawing.ts)
+
+```ts
+import type { ResolvedTimelineRecipeStyle, TimelineRecipeBounds, TimelineRecipeFill, TimelineRecipeGeometry, TimelineRecipeLayout, TimelineRecipeRect, TimelineRecipeStyleValues } from '@endge/core';
+import type { TimelineVisualPrimitive } from '@nova-lab/timeline';
+import type { TimelineTextPaint } from './timeline-recipe-text';
+export type TimelineRecipeDrawing<Fill extends TimelineRecipeFill = TimelineRecipeFill> = (TimelineRecipeBounds & {
+    type: 'rect';
+    fill: Fill;
+    radius: number;
+    opacity?: number;
+}) | (TimelineRecipeBounds & {
+    type: 'text';
+    value: string;
+    style: TimelineTextPaint;
+    align?: Extract<TimelineVisualPrimitive, {
+        type: 'text';
+    }>['align'];
+    ellipsis?: boolean;
+    lineHeight?: number;
+}) | Extract<TimelineVisualPrimitive, {
+    type: 'image' | 'border';
+}>;
+export declare function timelineRecipeInset(padding: number, width: number): number;
+export declare function hitTestTimelineRecipeBlocks(blocks: readonly TimelineRecipeRect[], geometry: TimelineRecipeGeometry, x: number, y: number, hidden: (block: TimelineRecipeRect) => boolean): string | null;
+export declare function createTimelineRecipeDrawing(recipe: TimelineRecipeLayout): (datum: object, evaluate: (source: string) => unknown, textColor?: string, previewStyles?: Readonly<Record<string, ResolvedTimelineRecipeStyle>>) => {
+    styled: Map<string, TimelineRecipeRect>;
+    styles: Record<string, Partial<TimelineRecipeStyleValues>>;
+    elements: Map<string, import("@endge/core").TimelineRecipeElement>;
+    text: (id: string) => import("@endge/core").TimelineRecipeContent | undefined;
+    textValue: (value: NonNullable<ReturnType<(id: string) => import("@endge/core").TimelineRecipeContent | undefined>>) => string;
+    baseline: (id: string, width: number, height: number) => number | undefined;
+    evaluate: (source: string) => unknown;
+};
+type PreparedRecipeDrawing = ReturnType<ReturnType<typeof createTimelineRecipeDrawing>>;
+export declare function drawTimelineRecipe(prepared: PreparedRecipeDrawing, geometry: TimelineRecipeGeometry, options?: {
+    insets?: Readonly<Record<string, number>>;
+    nativeText?: boolean;
+}): TimelineRecipeDrawing<string>[];
+type ResolveRecipeFill = (fill: Exclude<TimelineRecipeFill, string>) => Extract<TimelineVisualPrimitive, {
+    type: 'rect';
+}>['color'] | undefined;
+export declare function timelineRecipeDrawingPrimitives(drawing: readonly TimelineRecipeDrawing<string>[], x: number, y: number): TimelineVisualPrimitive[];
+export declare function timelineRecipeDrawingPrimitives(drawing: readonly TimelineRecipeDrawing[], x: number, y: number, resolveFill: ResolveRecipeFill): TimelineVisualPrimitive[];
+export {};
+```
+
 ## src/ui/timeline/timeline-recipe-element.ts
 
-Исходный модуль: `src/ui/timeline/timeline-recipe-element.ts`
+Исходный модуль: [src/ui/timeline/timeline-recipe-element.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-recipe-element.ts)
 
 ```ts
 import type { TimelineRecipeBounds, TimelineRecipeRect, TimelineRecipeShape } from '@endge/core';
 export declare function timelineRecipeElementAsset(shape: TimelineRecipeShape, item: TimelineRecipeRect, bounds: TimelineRecipeBounds, clip: TimelineRecipeBounds): HTMLCanvasElement | undefined;
 ```
 
-## src/ui/timeline/timeline-task-recipes.ts
+## src/ui/timeline/timeline-recipe-text.ts
 
-Исходный модуль: `src/ui/timeline/timeline-task-recipes.ts`
+Исходный модуль: [src/ui/timeline/timeline-recipe-text.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-recipe-text.ts)
 
 ```ts
-import type { RComponentSFC_IR_ElementNode, SFCExpressionEvaluationContext, TimelinePresetRecipe, TimelineRecipeFill, TimelineRecipeLayout } from '@endge/core';
-import type { NovaAssets } from '@nova-lab/core';
-import type { TimelineChartMountConfig, TimelineGroupInput, TimelineMarker, TimelineTaskInput, TimelineTaskRecipe } from '@nova-lab/timeline';
+import type { TimelineRecipeContent, TimelineRecipeTextStyle } from '@endge/core';
+export interface TimelineTextPaint {
+    color: string;
+    family: string;
+    size: number;
+    bold?: boolean;
+    italic?: boolean;
+}
+export declare function timelineRecipeTextPaint(style?: TimelineRecipeTextStyle): TimelineTextPaint;
+type Run = TimelineTextPaint & {
+    value: string;
+};
+interface Paragraph {
+    runs: Run[];
+    gap: number;
+}
+export declare function timelineTextParagraphs(value: string, format: 'text' | 'markdown', style: TimelineTextPaint): Paragraph[];
+export declare function wrapTimelineText(paragraph: Paragraph, width: number): Array<Array<Run & {
+    width: number;
+}>>;
+export declare function measureTimelineRecipeText(content: TimelineRecipeContent, value: string, width: number): {
+    height: number;
+    runs: {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+        value: string;
+        style: TimelineTextPaint;
+    }[];
+};
+export declare function timelineRecipeTextBaseline(content: TimelineRecipeContent | undefined, width: number, height: number, wrappedValue?: string, editorScale?: number): number | undefined;
+export declare function timelineRecipeTextAsset(content: TimelineRecipeContent, value: string, width: number, height: number): HTMLCanvasElement | undefined;
+export {};
+```
+
+## src/ui/timeline/timeline-task-recipes.ts
+
+Исходный модуль: [src/ui/timeline/timeline-task-recipes.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-task-recipes.ts)
+
+```ts
+import type { RComponentSFC_IR_ElementNode, SFCExpressionEvaluationContext, TimelineMarkerArea, TimelinePresetRecipe, TimelineRecipeFill, TimelineRecipeLayout, TimelineRecipeTooltip, TimelineTooltipDefinition } from '@endge/core';
+import type { NovaAssets, NovaThemeDefinition } from '@nova-lab/core';
+import type { TimelineChartMountConfig, TimelineGroupInput, TimelineMarker, TimelineTaskInput, TimelineTaskRecipe, TimelineTimeScaleZoomLevel } from '@nova-lab/timeline';
 import type { InjectionKey, Ref } from 'vue';
+import type { resolveTimelineGrid } from './timeline-grid';
+import type { ConfiguredMarkerPosition } from './timeline-markers';
 import type { TimelinePresetProvider } from './timeline-presets';
 import type { SFCVueRenderContext } from '@/services/render/sfc/sfc-vue-render.type';
 type ChartOptions = NonNullable<TimelineChartMountConfig['options']>;
 type ChartData = NonNullable<TimelineChartMountConfig['data']>;
 type TaskProfiles = NonNullable<TimelineChartMountConfig['taskProfiles']>;
+export interface TimelineRecipeTooltipOverrides {
+    recipe?: TimelineRecipeTooltip;
+    base?: TimelineRecipeTooltip;
+    variants: ReadonlyMap<string, TimelineRecipeTooltip>;
+    evaluate: (source: string, task: TimelineTaskInput, timeline?: object) => unknown;
+}
 type TaskProfileSelector = NonNullable<NonNullable<ChartOptions['profiles']>['tasks']>['by'];
 export interface TimelineRecipeChartPreview {
     sourceStart: number;
     chartKey: string;
+    title?: string;
     data: ChartData;
+    sourceData?: ChartData;
     presetName?: string;
     presetResolved: boolean;
     presetError?: string;
     presetOptions?: ChartOptions;
+    presetModuleVersion?: string;
+    presetHeight?: number | string;
+    presetPortable?: boolean;
+    timeScaleWindowMs?: Readonly<Ref<number | undefined>>;
+    timeScaleRange?: Readonly<Ref<{
+        start: number;
+        end: number;
+    } | undefined>>;
+    timeScaleManualZoom?: Readonly<Ref<boolean>>;
+    focusTimeScaleWindow?: (durationMs: number) => void;
+    setTimeScalePreviewLevels?: (levels: TimelineTimeScaleZoomLevel[] | undefined) => void;
+    timeScaleLocale?: string;
+    grid?: ReturnType<typeof resolveTimelineGrid>;
+    gridThemeTokens?: NovaThemeDefinition['tokens'];
     profiles: readonly string[];
     editableRecipes?: TimelinePresetProvider['editableRecipes'];
     defaultProfile?: string;
@@ -632,6 +785,8 @@ export interface TimelineRecipeChartPreview {
     markerTimezone?: string;
     markerLocale?: string;
     markerTimes?: ReadonlyMap<string, number>;
+    liveMarkerTimes?: Readonly<Ref<ReadonlyMap<string, number>>>;
+    placeConfiguredMarker?: (kind: 'line' | 'range', complete: (position?: ConfiguredMarkerPosition) => void, area?: TimelineMarkerArea) => (() => void) | undefined;
     personalMarkers?: {
         items: Readonly<Ref<readonly TimelineMarker[]>>;
         begin: (kind: 'line' | 'range') => void;
@@ -654,23 +809,35 @@ export interface TimelineRecipeChartPreview {
         };
     };
     focusMarker?: (time: number) => void;
+    pinTooltip?: (id: string, definition: TimelineTooltipDefinition, focus: boolean) => boolean;
+    unpinTooltip?: () => void;
     focusGroup?: (id: string) => void;
     setGroupExpanded?: (id: string, expanded: boolean) => void;
     groupColumns?: readonly {
         id: string;
         title: string;
     }[];
+    sampleGroupCell?: (column: string, group?: TimelineGroupInput) => {
+        value: string;
+        width: number;
+        height: number;
+    } | undefined;
+    sampleGroupRow?: (group?: TimelineGroupInput) => {
+        width: number;
+        height: number;
+    } | undefined;
     sourceGroups?: ChartData['groups'];
     inspectGroupAppearance?: (column: string, group: TimelineGroupInput) => string | undefined;
     expressionBindings?: Readonly<Record<string, unknown>>;
     expressionContext?: SFCExpressionEvaluationContext;
 }
 export declare const timelineRecipePreviewKey: InjectionKey<(preview: TimelineRecipeChartPreview) => () => void>;
-declare function createRecipeAssets(api: typeof NovaAssets, namespace: string): {
-    fill(fill: TimelineRecipeFill): string;
-    bundle(): import("@nova-lab/core").NovaAssetBundle<Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>> | undefined;
+export declare function createRecipeAssets(api: typeof NovaAssets, namespace: string): {
+    fill: (fill: TimelineRecipeFill) => string;
+    ref: (fill: TimelineRecipeFill) => import("@nova-lab/core").NovaAssetRef<"fill"> | undefined;
+    bundle: () => import("@nova-lab/core").NovaAssetBundle<Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>, Record<string, import("@nova-lab/core").NovaAssetDescriptor>> | undefined;
 };
-export declare function createTimelineTaskRenderRecipe(layout: TimelineRecipeLayout, assets?: Pick<ReturnType<typeof createRecipeAssets>, 'fill'>, evaluate?: (source: string, task: TimelineTaskInput) => unknown): TimelineTaskRecipe<TimelineGroupInput, TimelineTaskInput>;
+export declare function createTimelineTaskRenderRecipe(authored: TimelineRecipeLayout, assets?: Pick<ReturnType<typeof createRecipeAssets>, 'fill'>, evaluate?: (source: string, task: TimelineTaskInput) => unknown, recipeId?: string): TimelineTaskRecipe<TimelineGroupInput, TimelineTaskInput>;
 export declare function inheritedTimelineProfile(base: Partial<TimelineChartMountConfig>, options: ChartOptions, task: TimelineTaskInput): string | undefined;
 export declare function inheritedTimelineBackgroundProfile(base: Partial<TimelineChartMountConfig>, options: ChartOptions, task: TimelineTaskInput): string | undefined;
 export declare function createTimelineRecipeProfiles(base: Partial<TimelineChartMountConfig>, options: ChartOptions, nodes: readonly RComponentSFC_IR_ElementNode[], current: () => {
@@ -681,7 +848,78 @@ export declare function createTimelineRecipeProfiles(base: Partial<TimelineChart
     select: NonNullable<TaskProfileSelector>;
     selectBackground?: NonNullable<TaskProfileSelector>;
     assets?: ReturnType<typeof assetApi.define>;
+    tooltips: ReadonlyMap<string, TimelineRecipeTooltipOverrides>;
 } | undefined;
 export declare function compileTimelinePresetRecipe(recipe: TimelinePresetRecipe, propNames: readonly string[], localNames: readonly string[]): RComponentSFC_IR_ElementNode;
 export {};
+```
+
+## src/ui/timeline/timeline-tooltip-layout.ts
+
+Исходный модуль: [src/ui/timeline/timeline-tooltip-layout.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-tooltip-layout.ts)
+
+```ts
+import type { TimelineTooltipDefinition } from '@endge/core';
+import type { TimelineRecipeDrawing } from './timeline-recipe-drawing';
+export declare function layoutTimelineTooltip(authored: TimelineTooltipDefinition, evaluate: (source: string) => unknown, maxWidth?: number, maxHeight?: number, task?: object): {
+    width: number;
+    height: number;
+    drawing: TimelineRecipeDrawing[];
+} | null;
+```
+
+## src/ui/timeline/timeline-tooltip-recipe.ts
+
+Исходный модуль: [src/ui/timeline/timeline-tooltip-recipe.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-tooltip-recipe.ts)
+
+```ts
+import type { ResolvedTimelineRecipeStyle, TimelineTooltipLayoutContent } from '@endge/core';
+import type { TimelineRecipeDrawing } from './timeline-recipe-drawing';
+import { timelineRecipeInset as timelineTooltipInset } from './timeline-recipe-drawing';
+export { timelineTooltipInset };
+export declare function measureTimelineTooltipRecipe(content: TimelineTooltipLayoutContent, width: number, evaluate: (source: string) => unknown, task: object, maxHeight?: number, previewStyles?: Readonly<Record<string, ResolvedTimelineRecipeStyle>>): {
+    height: number;
+    geometry: import("@endge/core").TimelineRecipeGeometry;
+    styled: Map<string, import("@endge/core").TimelineRecipeRect>;
+    styles: Record<string, Partial<import("@endge/core").TimelineRecipeStyleValues>>;
+    elements: Map<string, import("@endge/core").TimelineRecipeElement>;
+    text: (id: string) => import("@endge/core").TimelineRecipeContent | undefined;
+    textValue: (value: NonNullable<ReturnType<(id: string) => import("@endge/core").TimelineRecipeContent | undefined>>) => string;
+    prepared: {
+        styled: Map<string, import("@endge/core").TimelineRecipeRect>;
+        styles: Record<string, Partial<import("@endge/core").TimelineRecipeStyleValues>>;
+        elements: Map<string, import("@endge/core").TimelineRecipeElement>;
+        text: (id: string) => import("@endge/core").TimelineRecipeContent | undefined;
+        textValue: (value: NonNullable<ReturnType<(id: string) => import("@endge/core").TimelineRecipeContent | undefined>>) => string;
+        baseline: (id: string, width: number, height: number) => number | undefined;
+        evaluate: (source: string) => unknown;
+    };
+    insets: {
+        [k: string]: number;
+    } | undefined;
+};
+export declare function drawTimelineTooltipRecipe(content: TimelineTooltipLayoutContent, width: number, evaluate: (source: string) => unknown, task: object, maxHeight: number): {
+    height: number;
+    drawing: TimelineRecipeDrawing[];
+};
+```
+
+## src/ui/timeline/timeline-tooltips.ts
+
+Исходный модуль: [src/ui/timeline/timeline-tooltips.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/ui/timeline/timeline-tooltips.ts)
+
+```ts
+import type { SFCExpressionEvaluationContext, TimelineRecipeFill, TimelineTooltipDefinition, TimelineTooltipSettings, TimelineTooltipTiming } from '@endge/core';
+import type { TimelineGroupInput, TimelineTaskInput, TimelineTooltipOptions, TimelineTooltipSpec } from '@nova-lab/timeline';
+import type { compileTimelineGroupAppearance } from './timeline-group-appearance';
+import type { createRecipeAssets, TimelineRecipeTooltipOverrides } from './timeline-task-recipes';
+export declare function prepareTimelineTooltips(settings: TimelineTooltipSettings, props: string[], locals: string[], definitions?: readonly (TimelineTooltipDefinition & {
+    when?: string;
+})[]): {
+    settings: TimelineTooltipSettings;
+    evaluate: (source: string, context: SFCExpressionEvaluationContext | undefined, task: object | null, group: unknown, timeline?: object, cellValue?: unknown) => unknown;
+};
+export declare function timelineTooltipFills(settings: TimelineTooltipSettings | undefined, overrides?: readonly TimelineTooltipDefinition[]): TimelineRecipeFill[];
+export declare function createTimelineTooltipSpec(definition: TimelineTooltipDefinition, evaluate: (source: string) => unknown, assets: ReturnType<typeof createRecipeAssets>, task?: object, timing?: TimelineTooltipTiming): TimelineTooltipSpec;
+export declare function timelineTooltipResolver(prepared: ReturnType<typeof prepareTimelineTooltips> | undefined, getContext: () => SFCExpressionEvaluationContext | undefined, assets: ReturnType<typeof createRecipeAssets>, overrides?: ReadonlyMap<string, TimelineRecipeTooltipOverrides>, columns?: ReturnType<typeof compileTimelineGroupAppearance>, columnExpressions?: ReturnType<typeof prepareTimelineTooltips>, nativeFallback?: boolean): NonNullable<TimelineTooltipOptions<TimelineGroupInput, TimelineTaskInput>['resolveHover']>;
 ```
