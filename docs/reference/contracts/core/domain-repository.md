@@ -1,21 +1,21 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа domain-repository; исходных модулей: 2."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа domain-repository; исходных модулей: 2."
 ---
 
 # @endge/core: domain-repository
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts
 
-Исходный модуль: `src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts`
+Исходный модуль: [src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts)
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
 import type { DocumentCreateRequest, DocumentCreateResult } from '@/features/core/modules/domain/types/document/document-create.type';
 import type { EndgeDomainDocumentMove } from '@/features/core/modules/domain/types/document/document-move.type';
 import type { DomainDocumentType } from '@/features/core/modules/domain/types/document/document.types';
-import type { EndgeArchivedDocument, EndgeArchivePage, EndgeDomainRepositoryCapabilities } from '@/features/core/modules/domain/types/document/domain-provider.type';
+import type { EndgeArchivedDocument, EndgeArchivePage, EndgeDomainProviderOrigin, EndgeDomainRepositoryCapabilities } from '@/features/core/modules/domain/types/document/domain-provider.type';
 import type { EndgeDocumentServerState, EndgeLiveDomainDocument, EndgeLiveDomainSnapshot } from '@/features/core/modules/domain/types/document/domain-snapshot.type';
 import { RFacet } from '@/features/core/modules/domain/entities/RFacet';
 import { RFacetDocument } from '@/features/core/modules/domain/entities/RFacetDocument';
@@ -27,6 +27,7 @@ export declare class EndgeDomainRepositoryReadOnlyError extends Error {
 export declare class EndgeDomainRepository_Module extends EndgeModule<EndgeBootContext> {
     get generation(): number;
     get capabilities(): EndgeDomainRepositoryCapabilities;
+    get origin(): EndgeDomainProviderOrigin | null;
     get domainETag(): string | null;
     get isHealthy(): boolean;
     get hasErrors(): boolean;
@@ -69,7 +70,7 @@ export declare class EndgeDomainRepository_Module extends EndgeModule<EndgeBootC
 
 ## src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts
 
-Исходный модуль: `src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts`
+Исходный модуль: [src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts)
 
 ```ts
 import type { EndgeDomainBundle } from '../../domain/types/document/domain-export.type';

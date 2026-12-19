@@ -3,20 +3,34 @@
   "packages": [
     {
       "name": "@endge/core",
-      "version": "1.11.0-dev.47",
+      "version": "2.10.0-dev.89",
       "repository": "https://github.com/endge-lab/core",
-      "revision": "ee79051a8440e023d33157e41f5db922675113ec",
+      "revision": "659e15e7a827288d988e0b3eb874096674e2cd06",
       "revisionScope": "source-checkout",
-      "sourceDirty": true,
-      "sourceSha256": "58e9fa01869f37884f7ddf7eeb936338f7aebc3b3da482afd03673316c75033b",
+      "sourceDirty": false,
+      "publication": {
+        "checkedAt": "2026-12-19T14:53:12.174Z",
+        "version": "2.10.0-dev.89",
+        "registryUrl": "https://registry.npmjs.org/%40endge%2Fcore/2.10.0-dev.89",
+        "integrity": "sha512-MIWDVvDhHXE0KlUDRaBuA/Nyk8TcEbY67Z/I7s8bknZ03iVfv6/vkcrEJ8e30/EO6D/cTRi6ZJh33U4Wqah6fw==",
+        "tarball": "https://registry.npmjs.org/@endge/core/-/core-2.10.0-dev.89.tgz",
+        "observedDistTags": {
+          "latest": "1.0.0-dev.12",
+          "dev": "2.10.0-dev.89"
+        },
+        "gitHead": "659e15e7a827288d988e0b3eb874096674e2cd06",
+        "sourceRevision": "659e15e7a827288d988e0b3eb874096674e2cd06",
+        "sourceUrl": "https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06"
+      },
+      "sourceSha256": "75590c42e3351a7ec4ef08d59180b9b2ede8738f5c493ca14df9f403f80113f6",
       "entrypoints": [
         {
           "import": "@endge/core",
           "source": "src/main.ts"
         }
       ],
-      "exportCount": 1755,
-      "declarationModuleCount": 336,
+      "exportCount": 1918,
+      "declarationModuleCount": 346,
       "exportPatterns": {},
       "peerDependencies": {
         "@raphy-js/raph": ">=1.0.0-dev.18 <2 || >=1.0.1-dev.25 <2",
@@ -59,23 +73,37 @@
     },
     {
       "name": "@endge/ui-vue",
-      "version": "2.6.0-dev.50",
+      "version": "3.7.0-dev.108",
       "repository": "https://github.com/endge-lab/ui-vue",
-      "revision": "1e059b57bcdfe115c544fdfc9a4e10b5771069c5",
+      "revision": "a232c70734f8d4f64215e77504d62db300d7bbb4",
       "revisionScope": "source-checkout",
-      "sourceDirty": true,
-      "sourceSha256": "2049355591826a7f0192bbf8afaab52beee20f15f354ee7aa5f5535b06b805c6",
+      "sourceDirty": false,
+      "publication": {
+        "checkedAt": "2026-12-19T14:53:13.027Z",
+        "version": "3.7.0-dev.108",
+        "registryUrl": "https://registry.npmjs.org/%40endge%2Fui-vue/3.7.0-dev.108",
+        "integrity": "sha512-4KU1wej6S6raIfZJECz7J1dgPsCls8zpm5SdBjK1EcvMrd5eevn5c5dBBOs74/88eDCE1BRSWSBr5kli5TUmyg==",
+        "tarball": "https://registry.npmjs.org/@endge/ui-vue/-/ui-vue-3.7.0-dev.108.tgz",
+        "observedDistTags": {
+          "latest": "1.0.0-dev.11",
+          "dev": "3.7.0-dev.108"
+        },
+        "gitHead": "a232c70734f8d4f64215e77504d62db300d7bbb4",
+        "sourceRevision": "a232c70734f8d4f64215e77504d62db300d7bbb4",
+        "sourceUrl": "https://github.com/endge-lab/ui-vue/tree/a232c70734f8d4f64215e77504d62db300d7bbb4"
+      },
+      "sourceSha256": "a42da3ac730f07e33c37ec00a82ec5937f11a6e7b56beed9281054790bd0f28f",
       "entrypoints": [
         {
           "import": "@endge/ui-vue",
           "source": "src/main.ts"
         }
       ],
-      "exportCount": 174,
-      "declarationModuleCount": 54,
+      "exportCount": 194,
+      "declarationModuleCount": 61,
       "exportPatterns": {},
       "peerDependencies": {
-        "@endge/core": "^1.11.0-dev.47",
+        "@endge/core": "^2.1.0-dev.79 || ^2.4.0-dev.82 || ^2.6.0-dev.84 || ^2.7.0-dev.85 || ^2.8.0-dev.87 || ^2.9.0-dev.88 || ^2.10.0-dev.89",
         "@endge/utils": ">=1.0.0-dev <2",
         "@raphy-js/raph": ">=1.0.0-dev.18 <2 || >=1.0.1-dev.25 <2",
         "vue": "^3.3.0"
@@ -124,26 +152,26 @@
     },
     {
       "name": "@endge/computation-sandbox",
-      "version": "1.0.1-dev.9",
+      "version": "1.0.4-dev.12",
       "repository": "https://github.com/endge-lab/computation-sandbox",
-      "revision": "92b61a3556d429415cfc6df574a2324b9559ec47",
+      "revision": "cede5946635ffdfd458cd651f2a02ea44cd400c7",
       "revisionScope": "source-checkout",
       "sourceDirty": false,
       "publication": {
-        "checkedAt": "2026-11-17T15:22:25.873Z",
-        "version": "1.0.1-dev.9",
-        "registryUrl": "https://registry.npmjs.org/%40endge%2Fcomputation-sandbox/1.0.1-dev.9",
-        "integrity": "sha512-IP51qFkoaFn3NXUyNMaud+Kth7Ca8UHPYL7GTp4nEK4//A9e34fAZjbvj2TFt87WfVjQ4XBIQo4HnHBPMoHtpA==",
-        "tarball": "https://registry.npmjs.org/@endge/computation-sandbox/-/computation-sandbox-1.0.1-dev.9.tgz",
+        "checkedAt": "2026-12-19T14:53:13.911Z",
+        "version": "1.0.4-dev.12",
+        "registryUrl": "https://registry.npmjs.org/%40endge%2Fcomputation-sandbox/1.0.4-dev.12",
+        "integrity": "sha512-bt7pAP2b8nVL76KVnhxz47W0sBv3Hie5+Jv5dF1U+bRyGuVwrfCoizQjQfDKp9ICiM9Q0P77IpoUMLHnM/oiOw==",
+        "tarball": "https://registry.npmjs.org/@endge/computation-sandbox/-/computation-sandbox-1.0.4-dev.12.tgz",
         "observedDistTags": {
           "latest": "1.0.0-dev.3",
-          "dev": "1.0.1-dev.9"
+          "dev": "1.0.4-dev.12"
         },
-        "gitHead": "3b8b2e1333999fa373ac432ed8cde2212592a09c",
-        "sourceRevision": "9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75",
-        "sourceUrl": "https://github.com/endge-lab/computation-sandbox/tree/9ff99c3e84afc9e3dd024abc93a4bf69c10b0a75"
+        "gitHead": "cede5946635ffdfd458cd651f2a02ea44cd400c7",
+        "sourceRevision": "cede5946635ffdfd458cd651f2a02ea44cd400c7",
+        "sourceUrl": "https://github.com/endge-lab/computation-sandbox/tree/cede5946635ffdfd458cd651f2a02ea44cd400c7"
       },
-      "sourceSha256": "505a02adfdb4edb79fd8f56f7b2313f3883f6e611ff4050608a1eff679003d18",
+      "sourceSha256": "12dd9e811cf039a003b326ada2a24a64ff5676b396d7073c9c656439d3371219",
       "entrypoints": [
         {
           "import": "@endge/computation-sandbox",
@@ -154,7 +182,7 @@
       "declarationModuleCount": 3,
       "exportPatterns": {},
       "peerDependencies": {
-        "@endge/core": ">=1.0.0-dev.4 <2 || >=1.1.0-dev.13 <2"
+        "@endge/core": ">=1.0.0-dev.4 <2 || >=1.1.0-dev.13 <2 || >=2.0.0-dev.76 <3 || ^2.9.0-dev.88 || ^2.10.0-dev.89"
       },
       "pages": [
         "reference/contracts/computation-sandbox/EndgeComputationSandboxPlugin.md",

@@ -162,4 +162,4 @@ description: "Функции и readers общего языка выражени
 
 `facet`, `config`, `context`, `contextSwitch` — отдельные compiler-owned конструкции структурного контекста. `input`, `event`, `now` и другие специализированные readers принадлежат конкретным языкам; отсутствие в общей таблице не отменяет их локальный контракт.
 
-Владеющий compiler: `src/features/core/modules/source/services/compilers/source-expression-compile.ts`. Путь относится к сгенерированному source snapshot; repository main не подтверждает этот контракт.
+Владеющий compiler: [src/features/core/modules/source/services/compilers/source-expression-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/compilers/source-expression-compile.ts). Путь относится к сгенерированному source snapshot; repository main не подтверждает этот контракт.

@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 2.6.0-dev.50, группа main; исходных модулей: 1."
+description: "TypeScript-декларации @endge/ui-vue 3.7.0-dev.108, группа main; исходных модулей: 1."
 ---
 
 # @endge/ui-vue: main
 
-Версия source: 2.6.0-dev.50. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 3.7.0-dev.108. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [a232c70734f8d4f64215e77504d62db300d7bbb4](https://github.com/endge-lab/ui-vue/tree/a232c70734f8d4f64215e77504d62db300d7bbb4).
 
 ## src/main.ts
 
-Исходный модуль: `src/main.ts`
+Исходный модуль: [src/main.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/main.ts)
 
 ```ts
 import '@/assets/styles.scss';
@@ -24,6 +24,7 @@ export * from '@/services/debug/vue-console';
 export * from '@/services/modules/vue-delivery';
 export * from '@/services/modules/vue-module';
 export * from '@/services/modules/vue-module-catalog-loader';
+export * from '@/services/modules/vue-shared-resource-loader';
 export * from '@/services/render/register-vue-ui-renderer';
 export * from '@/services/render/sfc/native-vue-sfc-adapter';
 export * from '@/services/render/sfc/sfc-vue-render.type';
@@ -67,10 +68,18 @@ export * from '@/ui/render/sfc/SFCRender_Tooltip';
 export * from '@/ui/table/tanstack-table.types';
 export { default as TanStackSfcDataTable } from '@/ui/table/TanStackSfcDataTable.vue';
 export { default as TanStackTableRuntimeRenderer } from '@/ui/table/TanStackTableRuntimeRenderer.vue';
-export { timelinePreviewGroupsHiddenKey, timelinePreviewInteractionKey } from '@/ui/timeline/timeline-group-context';
-export { listTimelinePresets, registerTimelinePreset, resolveTimelinePresetContribution } from '@/ui/timeline/timeline-presets';
+export { resolveTimelineGrid } from '@/ui/timeline/timeline-grid';
+export { timelinePreviewFocusKey, timelinePreviewGroupsHiddenKey, timelinePreviewInteractionKey, timelinePreviewSelectionKey } from '@/ui/timeline/timeline-group-context';
+export type { TimelinePreviewSelection } from '@/ui/timeline/timeline-group-context';
+export { compatibleTimelinePresetSettings, listTimelinePresets, registerTimelinePreset, resolveTimelinePresetContribution } from '@/ui/timeline/timeline-presets';
 export type { TimelinePresetContext, TimelinePresetDescriptor, TimelinePresetEditableRecipe, TimelinePresetField, TimelinePresetProvider } from '@/ui/timeline/timeline-presets';
 export { timelineRecipeElementAsset } from '@/ui/timeline/timeline-recipe-element';
+export { timelineRecipeTextAsset, timelineRecipeTextBaseline } from '@/ui/timeline/timeline-recipe-text';
 export { createTimelineTaskRenderRecipe, timelineRecipePreviewKey } from '@/ui/timeline/timeline-task-recipes';
 export type { TimelineRecipeChartPreview } from '@/ui/timeline/timeline-task-recipes';
+export { layoutTimelineTooltip } from '@/ui/timeline/timeline-tooltip-layout';
+export { measureTimelineTooltipRecipe, timelineTooltipInset } from '@/ui/timeline/timeline-tooltip-recipe';
+export { prepareTimelineTooltips } from '@/ui/timeline/timeline-tooltips';
+export type { TimelineTimeScaleBandRange, TimelineTimeScaleLabelToken, TimelineTimeScalePresentation, TimelineTimeScalePreset, TimelineTimeScaleStepUnit, TimelineTimeScaleZoomLevel } from '@nova-lab/timeline';
+export { resolveTimelineMarkerLabelMetrics } from '@nova-lab/timeline/marker-label';
 ```

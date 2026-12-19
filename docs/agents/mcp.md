@@ -32,7 +32,7 @@ claude mcp add --transport http endge https://endge.example.com/endge/mcp \
 1. Прочитайте ресурс `llms-agent` (`<AGENT_DOCS_URL>/llms-agent.txt`). В начале ядра находятся [правила работы с документами Endge](/agents/authoring-rules), которые также доступны отдельно через `resources/read` по URI `<AGENT_DOCS_URL>/agents/authoring-rules.md`. Инструкции сервера (`initialize`) направляют к ядру. Оно приходит [частями](#чтение-по-частям): прочитайте все части по порядку.
 2. `endge_status` → `endge_list_workspaces` → чтение: `endge_get_workspace`, `endge_list_documents`, `endge_get_document`. Перед созданием документа прочитайте похожий документ той же коллекции, проверенное тело в ресурсе `agents/document-examples.md` и часть справочника `llms-full/reference/{type}.txt`.
    Для сложной задачи со связями (несколько Composition, Store и Update, компоненты с портами, различия тенантов) прочитайте ресурс `agents/vertical-slice.md`: порядок создания, выбор документа и коды ошибок каждой связи.
-   Для TimelineChart и TimelineGroup начните со [сценария Timeline](/agents/timeline) (ресурс `agents/timeline.md`). Для изменения внешнего вида прочитайте [рецепты балок](/domain/components/timeline-recipes) и [настройки и пресеты](/domain/components/timeline-settings). Подключение версии модуля и операции каталога через REST описаны в [маршруте модулей](/agents/modules).
+   Для TimelineChart и TimelineGroup начните со [сценария Timeline](/agents/timeline) (ресурс `agents/timeline.md`). Для изменения внешнего вида прочитайте [рецепты балок](/domain/components/timeline-recipes) и [настройки и пресеты](/domain/components/timeline-settings). Общие модули читаются инструментами `endge_list_modules`, `endge_get_module`, `endge_module_usage`, `endge_list_workspace_modules` и полем `modules[]` в `endge_get_workspace`. Публикация, код, подключение и перенос через MCP недоступны: это REST и Configurator в пользовательской сессии. [Маршрут модулей](/agents/modules)
 3. Изменение: `endge_create_document`, `endge_update_document`, откат `endge_restore_revision`. Каждый вызов с `revision` проверяет текущую ревизию; при `revision_conflict` перечитайте документ.
 4. `endge_commit_plan` — покажите пользователю документы плана, особенно чужие правки. `endge_commit` — только по его просьбе.
 
@@ -60,7 +60,10 @@ origin, identity workspace и нужную ветку Composition.
 | `endge_list_workspaces` | все | доступные workspace в области токена, с эффективными ролями и `revision` |
 | `endge_list_documents` | все | документы коллекции: `withSource`, `limit` 1–500 (по умолчанию 100), `offset`, `folderIdentity`, `includeDeleted` |
 | `endge_get_document` | все | документ коллекции |
-| `endge_get_workspace` | все | сводка workspace по коллекциям или полный снимок (`full=true`) |
+| `endge_get_workspace` | все | сводка workspace по коллекциям, `modules[]` подключённых модулей или полный снимок (`full=true`) |
+| `endge_list_modules`, `endge_get_module` | все | каталог общих модулей: статус, текущий коммит, экспорты без Source |
+| `endge_module_usage` | все | подключения и сохранённые ссылки в доступных вам workspace (`workspace`, `target`, `limit`, `offset`) |
+| `endge_list_workspace_modules` | все | модули, подключённые к workspace |
 | `endge_document_revisions` | все | история документа: `limit` (20), `offset`, `withSnapshot` |
 | `endge_get_revision` | все | одна ревизия со снимком документа (`revisionId`) |
 | `endge_commit_plan` | все | план коммита с перечнем документов |

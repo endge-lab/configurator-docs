@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа compiler; исходных модулей: 16."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа compiler; исходных модулей: 16."
 ---
 
 # @endge/core: compiler
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/compiler/EndgeCompiler_Module.ts
 
-Исходный модуль: `src/features/core/modules/compiler/EndgeCompiler_Module.ts`
+Исходный модуль: [src/features/core/modules/compiler/EndgeCompiler_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/EndgeCompiler_Module.ts)
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -63,7 +63,7 @@ export declare class EndgeCompiler_Module extends EndgeModule<EndgeBootContext> 
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-attributes.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-attributes.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-attributes.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-attributes.ts)
 
 ```ts
 import type { RComponentContractInput, RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -76,7 +76,7 @@ export declare function createComponentSFCAttributeContractsFromInputs(inputs: r
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-built-in-tags.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-built-in-tags.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-built-in-tags.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-built-in-tags.ts)
 
 ```ts
 import type { RComponentSFC_IR_Tag } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -86,7 +86,7 @@ export declare function isComponentSFCBuiltInTag(tag: string): tag is RComponent
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-compile.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-compile.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-compile.ts)
 
 ```ts
 import type { EndgeSFCEditingConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -119,6 +119,7 @@ export interface ComponentSFCCompileOptions {
     resolvePortProvider?: (identity: string, expectedKind: 'computation' | 'component' | 'action' | 'query') => ComponentSFCPortProviderDescriptor | null;
     resolveComponentPortManifest?: (identity: string) => ComponentSFCPortManifest | null;
     resolveComponentVariants?: (identity: string) => string[] | null;
+    isTimelineChartComponent?: (identity: string) => boolean;
     resolveTypeDefinition?: (identity: string) => TypeSourceDefinition | null;
     sfcEditing?: EndgeSFCEditingConfiguration;
 }
@@ -127,7 +128,7 @@ export declare function compileComponentSFC(source: string, options?: ComponentS
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-expression.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-expression.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-expression.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-expression.ts)
 
 ```ts
 import type { Node } from '@babel/types';
@@ -144,7 +145,7 @@ export interface ComponentSFCExpressionCompileResult {
     value: RComponentSFC_IR_Value;
     diagnostics: RComponentDiagnostic[];
 }
-export type ComponentSFCExpressionCompletionScope = 'table-row-menu' | 'table-column-menu' | 'timeline-recipe' | 'timeline-column' | 'timeline-title';
+export type ComponentSFCExpressionCompletionScope = 'table-row-menu' | 'table-column-menu' | 'timeline-recipe' | 'timeline-column' | 'timeline-title' | 'timeline-marker' | 'timeline-tooltip';
 export interface ComponentSFCExpressionCompletionRequest {
     source: string;
     cursor: number;
@@ -156,7 +157,7 @@ export interface ComponentSFCExpressionCompletionRequest {
 export interface ComponentSFCExpressionCompletion {
     label: string;
     insertText: string;
-    kind: 'variable' | 'property' | 'configuration';
+    kind: 'variable' | 'property' | 'configuration' | 'value';
     detail: string;
     documentation?: string;
     replace: {
@@ -172,7 +173,7 @@ export declare function compileComponentSFCExpressionAST(ast: Node, source: stri
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-forward.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-forward.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-forward.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-forward.ts)
 
 ```ts
 import type { RComponentDependencies, RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -195,7 +196,7 @@ export declare function listBuiltInComponentPortManifests(): Array<{
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-parse.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-parse.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-parse.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-parse.ts)
 
 ```ts
 import type { RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -211,7 +212,7 @@ export declare function parseComponentSFC(source: string): ComponentSFCParseResu
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-ports.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-ports.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-ports.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-ports.ts)
 
 ```ts
 import type { File } from '@babel/types';
@@ -238,7 +239,7 @@ export declare function analyzeComponentSFCPorts(script: RComponentSFC_AST_Scrip
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-script.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-script.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-script.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-script.ts)
 
 ```ts
 import type { File } from '@babel/types';
@@ -274,7 +275,7 @@ export declare function readPreviewLiteral(node: any): {
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-style.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-style.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-style.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-style.ts)
 
 ```ts
 import type { RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -292,7 +293,7 @@ export declare function compileComponentSFCStyle(style: RComponentSFC_AST_Style 
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-table-menu.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-table-menu.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-table-menu.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-table-menu.ts)
 
 ```ts
 import type { ComponentSFCTableCellMenuDescriptor, ComponentSFCTableColumnMenuDescriptor, ComponentSFCTableRowMenuDescriptor, RComponentSFC_IR_ElementNode } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -317,7 +318,7 @@ export declare function readComponentSFCTableMenuActionPortReference(source: str
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-table-pin.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-table-pin.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-table-pin.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-table-pin.ts)
 
 ```ts
 import type { TableColumnPinSide } from '@/features/core/modules/actions/domain/action.types';
@@ -354,7 +355,7 @@ export declare function normalizeTableColumnPinSide(value: unknown): TableColumn
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-table-sort.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-table-sort.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-table-sort.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-table-sort.ts)
 
 ```ts
 import type { RComponentDiagnostic } from '@/features/core/modules/domain/types/component/component-core.types';
@@ -404,7 +405,7 @@ export declare function parseComponentSFCTableSortPaths(value: unknown, fallback
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-table-visibility.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-table-visibility.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-table-visibility.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-table-visibility.ts)
 
 ```ts
 import type { RComponentSFC_IR_ElementNode } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -414,7 +415,7 @@ export declare function normalizeComponentSFCTableColumnVisibility(tableNode: RC
 
 ## src/features/core/modules/compiler/services/component-sfc/component-sfc-template.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/component-sfc/component-sfc-template.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/component-sfc/component-sfc-template.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/component-sfc/component-sfc-template.ts)
 
 ```ts
 import type { EndgeSFCEditingConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -434,6 +435,7 @@ export interface ComponentSFCTemplateCompileContext {
     resolveComponentPortManifest?: (identity: string) => ComponentSFCPortManifest | null;
     resolvePortProvider?: (identity: string, expectedKind: ComponentSFCRequiredPortKind) => ComponentSFCPortProviderDescriptor | null;
     resolveComponentVariants?: (identity: string) => string[] | null;
+    isTimelineChartComponent?: (identity: string) => boolean;
     sfcEditing?: EndgeSFCEditingConfiguration;
 }
 export interface ComponentSFCTemplateCompileResult {
@@ -450,7 +452,7 @@ export declare function readComponentSFCTimelineRecipeLayout(source: string): im
 
 ## src/features/core/modules/compiler/services/computation/computation-compile.ts
 
-Исходный модуль: `src/features/core/modules/compiler/services/computation/computation-compile.ts`
+Исходный модуль: [src/features/core/modules/compiler/services/computation/computation-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/compiler/services/computation/computation-compile.ts)
 
 ```ts
 import type { ComputationProgramPayload } from '@/features/core/modules/domain/types/computation/computation-program.types';

@@ -184,7 +184,7 @@ inspector: contextSwitch({
 - modifiers (`withProps`, `activateOn`, `enabledWhen`, `activateWhen` и другие) пишутся после `contextSwitch(...)`, а не внутри ветки (`composition-context-switch-branch-modifier`);
 - выбирается case с наибольшим числом совпавших условий; пересечение cases одинаковой специфичности — `composition-context-switch-ambiguous`;
 - в значениях `withProps` работает `contextSwitch` значений и функции `facet`, `config`, `context` — см. [Контекст сборки](/reference/value-expressions#контекст-сборки);
-- в `resources` ветки `contextSwitch` могут выбирать точные ссылки на [модули композиции](#модули-композиции).
+- в `resources` и `withRenderers` ветки `contextSwitch` могут выбирать ресурсы общих модулей `resource('module:export')` ([общие модули](#общие-модули-и-resource)) или точные ссылки на [версии ZIP](#модули-композиции-версии-zip).
 
 ### `enabledWhen`: элемент только для фасета
 
@@ -340,7 +340,48 @@ composition('item-board').withData({
 })
 ```
 
-### Модули композиции
+### Общие модули и resource
+
+Подключённый к workspace общий модуль даёт доступ к своим экспортам по стабильной ссылке `module-identity:entity-identity`. Первый сегмент — identity модуля; он не зависит от имени ключа в `resources` и от версии.
+
+```ts
+defineComposition({
+  resources: {
+    // Именованный ресурс для повторного использования в ветке и потомках.
+    loadView: resource('slot-ui:resource-load'),
+  },
+  runtimes: {
+    // Прямое назначение рендерера экземпляру компонента.
+    table: component('slot-season-table').withRenderers({ Table: resource('slot-ui:compact-table') }),
+    wide: component('slot-season-table').withRenderers({
+      Table: contextSwitch({ default: 'adapter:default', cases: [{ when: { tenant: 'large' }, use: resource('slot-ui:wide-table') }] }),
+    }),
+    // Публичная Composition модуля; её внутренние Query, Store и Type доступны ей, но не вам.
+    directory: composition('vocabs-service:airport-catalog'),
+  },
+})
+```
+
+- `type('m:X')`, `query('m:x')`, `composition('m:x')`, `component('m:x')`, `store('m:x')` и `field(type('m:X'))` ссылаются на экспортированные документы. Локальные документы с тем же именем остаются отдельными.
+- `resource('m:export')` ссылается на экспортированный ресурс: рендерер с контрактом `sfc-renderer:<Tag>` или пресет TimelineChart с контрактом `timeline-preset`. В `withRenderers` тег должен совпадать с контрактом.
+- Подключение модуля ничего не активирует. Реализация загружается только в scope, где есть ссылка, и освобождается вместе с ним. Независимые экземпляры получают свои регистрации и CSS.
+- Компилятор проверяет все ветки `contextSwitch`, а сборка фасета включает только выбранную.
+- Приоритет рендерера: `withRenderers` экземпляра, затем атрибут `renderer` в SFC, затем назначение workspace по умолчанию, затем адаптер.
+
+| Код | Причина |
+| --- | --- |
+| `module-not-connected` | Модуль не подключён к workspace |
+| `module-export-private` | Документ модуля не экспортирован |
+| `module-export-missing` | В опубликованном состоянии модуля нет такого документа |
+| `module-resource-missing` | Модуль не экспортирует ресурс, в том числе в ветке `contextSwitch` |
+| `module-resource-contract` | Контракт ресурса не подходит месту назначения |
+| `module-reference-escapes-owner` | Документ модуля ссылается на документ рабочего пространства |
+| `module-archived` | Предупреждение: модуль в архиве, используется последнее опубликованное состояние |
+| `composition-resource-reference` | Аргумент `resource(...)` не имеет вида `module:export` |
+
+[Общие модули в Configurator](/configurator/modules#общие-модули) · [Маршрут агента](/agents/modules)
+
+### Модули композиции (версии ZIP)
 
 `module(identity, version)` подключает точную опубликованную версию. Ключ подключения определяет наследование в дереве композиций и scope. Ближайшее объявление с тем же ключом даёт ветке отдельный экземпляр и заменяет все регистрации предка под этим ключом.
 
@@ -378,7 +419,7 @@ defineComposition({
 />
 ```
 
-См. [каталог Backend и формат сборки](/configurator/modules#каталог-модулей-backend).
+См. [каталог Backend и формат сборки](/configurator/modules#общие-модули).
 
 ## Runtime-ноды
 

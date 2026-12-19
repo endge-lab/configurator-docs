@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 1.11.0-dev.47, группа events; исходных модулей: 2."
+description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа events; исходных модулей: 2."
 ---
 
 # @endge/core: events
 
-Версия source: 1.11.0-dev.47. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source checkout содержит незакоммиченные изменения; публикация этого кандидата не подтверждена. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
+Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
 
 ## src/features/core/modules/events/domain/events.types.ts
 
-Исходный модуль: `src/features/core/modules/events/domain/events.types.ts`
+Исходный модуль: [src/features/core/modules/events/domain/events.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/events/domain/events.types.ts)
 
 ```ts
 import type { RuntimeHostStatus } from '@/features/core/modules/runtime/domain/runtime-host.types';
@@ -63,7 +63,7 @@ export interface EndgePublishedEvent<T = unknown> extends EndgeEvent<T> {
 
 ## src/features/core/modules/events/EndgeEvents_Module.ts
 
-Исходный модуль: `src/features/core/modules/events/EndgeEvents_Module.ts`
+Исходный модуль: [src/features/core/modules/events/EndgeEvents_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/events/EndgeEvents_Module.ts)
 
 ```ts
 import type { EventCallback, OneOrMany } from '@endge/utils';
