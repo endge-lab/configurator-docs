@@ -1,12 +1,12 @@
 ---
-description: "Все 310 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
+description: "Все 311 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
 ---
 
 <!-- Сгенерировано scripts/build-error-reference.mjs из docs/error-codes.yaml Service Backend. Не редактируйте вручную: pnpm errors:build. -->
 
 # Коды ошибок Service Backend
 
-Справочник собран из каталога ошибок backend 0.32.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `75262d006683`): 310 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
+Справочник собран из каталога ошибок backend 0.33.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `68216b1fc041`): 311 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
 
 Controller/window diagnostics нового source candidate не являются HTTP-кодами backend: [отдельный справочник](/reference/controller-errors).
 
@@ -57,7 +57,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 - [Фасеты](#facets) — 15
 - [Коммиты, восстановление, импорт и экспорт](#history) — 27
 - [Релизы и сборки](#releases) — 12
-- [Глобальный каталог модулей](#module-catalog) — 29
+- [Глобальный каталог модулей](#module-catalog) — 30
 - [Рабочие настройки пользователей](#user-state) — 12
 - [Профили сборки](#build-profiles) — 7
 - [Документы, Source и папки](#documents) — 51
@@ -242,16 +242,16 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 | <a id="module_artifact_invalid"></a>`module_artifact_invalid` | 400 | ZIP артефакта не соответствует формату 3. | Передайте manifest.json с identity модуля, formatVersion 3, hostApi 1 и exports (id, kind, contract, entrypoint), module.js и необязательный module.css. |
 | <a id="module_asset_not_found"></a>`module_asset_not_found` | 404 | Запрошенный файл отсутствует в опубликованной версии. | Получите метаданные версии и используйте адрес из assets. |
 | <a id="module_collection_unsupported"></a>`module_collection_unsupported` | 400 | Этот вид документа принадлежит рабочему пространству и не может принадлежать модулю. | Оставьте документ в рабочем пространстве. Модуль владеет types, queries, stores, updates, compositions, components, computations, converters, filters, styles, i18n-bundles, mocks и data-views. |
-| <a id="module_commit_message_invalid"></a>`module_commit_message_invalid` | 400 | У публикации нет сообщения коммита. | Передайте непустой message длиной до 2000 символов. |
+| <a id="module_commit_message_invalid"></a>`module_commit_message_invalid` | 400 | У коммита модуля нет сообщения. | Передайте непустой message длиной до 2000 символов. |
 | <a id="module_conflict"></a>`module_conflict` | 409 | Идентификатор занят активным модулем, ревизия устарела или версия уже опубликована с другими байтами. | Откройте существующий модуль или выберите свободный identity. При конфликте ревизии обновите карточку. Для изменённого ZIP в устаревшем API выберите свободную версию. |
 | <a id="module_document_identity_invalid"></a>`module_document_identity_invalid` | 400 | Identity документа модуля содержит двоеточие. | Используйте identity без ':'. Квалифицированная ссылка module:entity формируется автоматически. |
-| <a id="module_entity_not_found"></a>`module_entity_not_found` | 404 | Модуль, его папка, документ, ресурс или коммит не найдены. | Перечитайте черновик GET /api/v1/modules/{identity}/draft или историю и используйте существующий identity. |
+| <a id="module_entity_not_found"></a>`module_entity_not_found` | 404 | Модуль, его папка, документ, ресурс или коммит не найдены. | Перечитайте состояние GET /api/v1/modules/{identity}/state или историю и используйте существующий identity. |
 | <a id="module_folder_cycle"></a>`module_folder_cycle` | 400 | Новый родитель папки создал бы цикл. | Выберите родителя вне поддерева переносимой папки. |
 | <a id="module_folder_invalid"></a>`module_folder_invalid` | 400 | Папка модуля без identity или названия либо identity содержит ':'. | Укажите identity и displayName до 160 символов. |
-| <a id="module_folder_parent_invalid"></a>`module_folder_parent_invalid` | 400 | Родительская или целевая папка не является активной папкой этого же модуля. | Возьмите identity папки из черновика того же модуля или не передавайте поле, чтобы использовать корень модуля. |
+| <a id="module_folder_parent_invalid"></a>`module_folder_parent_invalid` | 400 | Родительская или целевая папка не является активной папкой этого же модуля. | Возьмите identity папки из текущего состояния того же модуля или не передавайте поле, чтобы использовать корень модуля. |
 | <a id="module_metadata_invalid"></a>`module_metadata_invalid` | 400 | Поля карточки модуля отсутствуют или не проходят проверку. | Укажите identity в нижнем регистре, название и необязательное описание в пределах лимита. |
 | <a id="module_not_found"></a>`module_not_found` | 404 | Модуль отсутствует в глобальном каталоге Backend или устаревший API не нашёл запрошенную версию ZIP. | Проверьте identity в каталоге. При обращении к /versions/{version} уточните номер опубликованной версии ZIP. |
-| <a id="module_platform_admin_required"></a>`module_platform_admin_required` | 403 | Изменять каталог и публиковать коммиты модулей может администратор платформы. | Используйте сессию администратора платформы. |
+| <a id="module_platform_admin_required"></a>`module_platform_admin_required` | 403 | Изменять каталог, содержимое и историю модулей может администратор платформы. | Используйте сессию администратора платформы. |
 | <a id="module_resource_artifact_invalid"></a>`module_resource_artifact_invalid` | 400 | Артефакт ресурса не принадлежит этому модулю. | Загрузите артефакт в этот модуль и используйте его id. |
 | <a id="module_resource_contract_invalid"></a>`module_resource_contract_invalid` | 400 | Контракт ресурса не соответствует виду. | Для renderer используйте sfc-renderer:&lt;Tag&gt;, например sfc-renderer:Table, для timeline-preset — timeline-preset. |
 | <a id="module_resource_contract_mismatch"></a>`module_resource_contract_mismatch` | 400 | Manifest артефакта не объявляет экспорт с тем же видом, контрактом и entrypoint. | Сверьте exports в manifest.json артефакта и поля ресурса. |
@@ -259,7 +259,8 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 | <a id="module_resource_delivery_invalid"></a>`module_resource_delivery_invalid` | 400 | Способ поставки ресурса не соответствует виду. | renderer требует artifactId и entrypoint. timeline-preset требует либо definition, либо artifactId и entrypoint. |
 | <a id="module_resource_invalid"></a>`module_resource_invalid` | 400 | Идентификатор или подпись ресурса некорректны. | Используйте id в kebab-case и непустой label. |
 | <a id="module_resource_kind_invalid"></a>`module_resource_kind_invalid` | 400 | Неизвестный вид ресурса. | Используйте renderer или timeline-preset. |
-| <a id="module_revision_conflict"></a>`module_revision_conflict` | 409 | Черновик, документ, папка или ресурс модуля изменились после чтения либо имя уже занято. | Перечитайте черновик модуля, сверьте изменения и повторите запрос с актуальным If-Match. |
+| <a id="module_revision_conflict"></a>`module_revision_conflict` | 409 | Модуль, его документ, папка или ресурс изменились после чтения либо имя уже занято. | Перечитайте состояние модуля, сверьте изменения и повторите запрос с актуальным If-Match. |
+| <a id="module_revision_invalid"></a>`module_revision_invalid` | 400 | Ревизия не относится к документу, папке или ресурсу модуля. | Возьмите id ревизии из GET /api/v1/modules/{identity}/revisions. |
 | <a id="module_transfer_name_conflict"></a>`module_transfer_name_conflict` | 409 | В модуле уже есть документ этой коллекции с тем же identity. | Переименуйте документ в рабочем пространстве или выберите другой модуль. Ничего не изменено. |
 | <a id="module_transfer_request_invalid"></a>`module_transfer_request_invalid` | 400 | План переноса некорректен. | Передайте requestId (UUID), от 1 до 200 документов и не более 500 переписываемых документов. |
 | <a id="module_transfer_request_reused"></a>`module_transfer_request_reused` | 409 | requestId уже использован другим пользователем. | Создайте новый requestId для своего переноса. |

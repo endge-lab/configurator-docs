@@ -372,11 +372,11 @@ defineComposition({
 | --- | --- |
 | `module-not-connected` | Модуль не подключён к workspace |
 | `module-export-private` | Документ модуля не экспортирован |
-| `module-export-missing` | В опубликованном состоянии модуля нет такого документа |
+| `module-export-missing` | В текущем состоянии модуля нет такого экспорта |
 | `module-resource-missing` | Модуль не экспортирует ресурс, в том числе в ветке `contextSwitch` |
 | `module-resource-contract` | Контракт ресурса не подходит месту назначения |
 | `module-reference-escapes-owner` | Документ модуля ссылается на документ рабочего пространства |
-| `module-archived` | Предупреждение: модуль в архиве, используется последнее опубликованное состояние |
+| `module-archived` | Предупреждение: модуль в архиве, используется его последнее состояние |
 | `composition-resource-reference` | Аргумент `resource(...)` не имеет вида `module:export` |
 
 [Общие модули в Configurator](/configurator/modules#общие-модули) · [Маршрут агента](/agents/modules)
