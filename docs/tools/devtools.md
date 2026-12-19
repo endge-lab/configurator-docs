@@ -6,8 +6,9 @@ description: "Endge DevTools: подключение к Vite, диагности
 
 Endge DevTools показывает запущенные Composition, значения Store, входы и
 выходы Query и props экземпляров Component SFC. Для инспекции строк и ячеек
-используйте `@endge/devtools@0.3.0-dev.15` с
-`@endge/ui-vue@3.6.0-dev.107` и Chrome-расширение из того же релиза DevTools.
+в этой поставке используются `@endge/devtools@0.4.0-dev.18`,
+`@endge/ui-vue@3.7.0-dev.108` и Chrome-расширение из релиза DevTools.
+Вложенные объекты и массивы подгружаются при раскрытии в панели.
 
 ## Подключить к приложению
 
