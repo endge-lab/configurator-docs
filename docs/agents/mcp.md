@@ -27,6 +27,10 @@ claude mcp add --transport http endge https://endge.example.com/endge/mcp \
 - Без учётных данных или с неверным токеном — `401` с телом `AuthMiddleware` (`unauthorized`, `access_token_invalid`, `access_token_revoked`, `access_token_expired`) и заголовком `WWW-Authenticate: Bearer realm="endge"`.
 - Workspace: параметр `workspace` можно опустить для токена на один workspace (другой identity даёт `access_token_workspace_forbidden`). Для токена на все workspace и для JWT явно передавайте identity из `endge_list_workspaces` (`workspace_required`).
 
+## Timeline в обычном репозитории
+
+Если задача касается кода приложения на JS, TypeScript или Vue, прочитайте через `resources/read` ресурсы `guides/timeline.md` и `reference/contracts/timeline/index.md` под `AGENT_DOCS_URL`. Для чтения справочника операции с документами workspace не нужны. В [примере приложения](/guides/timeline) показан полный цикл работы.
+
 ## Порядок работы
 
 1. Прочитайте ресурс `llms-agent` (`<AGENT_DOCS_URL>/llms-agent.txt`). В начале ядра находятся [правила работы с документами Endge](/agents/authoring-rules), которые также доступны отдельно через `resources/read` по URI `<AGENT_DOCS_URL>/agents/authoring-rules.md`. Инструкции сервера (`initialize`) направляют к ядру. Оно приходит [частями](#чтение-по-частям): прочитайте все части по порядку.

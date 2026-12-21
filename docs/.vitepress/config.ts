@@ -279,6 +279,8 @@ const referenceSidebar: Array<SidebarItem> = [
   {
     text: 'Контракты и Raph',
     items: [
+      { text: 'Timeline в приложении', link: '/guides/timeline' },
+      { text: 'Timeline · Указатель API', link: '/reference/contracts/timeline/' },
       { text: 'Контракты API пакетов', link: '/reference/contracts/' },
       { text: 'Raph в Endge', link: '/reference/raph' },
       { text: 'Контракты Raph', link: '/raph/contracts/' },

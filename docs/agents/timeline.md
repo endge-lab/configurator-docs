@@ -6,9 +6,19 @@ description: "Сценарий для ИИ-агента через Endge MCP: п
 
 `TimelineChart` и `TimelineGroup` — встроенные теги Component SFC. В документном API оба сохраняются в коллекции `components`, поле формата — `modelVersion: 1`. Тег в корне `<template>` определяет специализированную форму в Configurator. В составе другой вёрстки теги обрабатываются тем же runtime.
 
+## Выбрать способ подключения
+
+| Где пишете код | Что открыть через `resources/read` |
+| --- | --- |
+| Документ Endge в Configurator | Оставайтесь здесь. См. [цельный SFC](/domain/components/timeline-example) в `domain/components/timeline-example.md` |
+| Vue, TypeScript или JavaScript в репозитории приложения | [Монтаж и обновление](/guides/timeline) в `guides/timeline.md`. Операции с workspace пропустите |
+| Пресет Vue-хоста Endge | [Пресет приложения](/domain/components/timeline-chart#пресет-приложения) в `domain/components/timeline-chart.md`. Адаптер передаёт экземпляр в `mounted` и сам его уничтожает |
+
+Для всех трёх случаев сверяйте версию и имена типов по [указателю](/reference/contracts/timeline/) в `reference/contracts/timeline/index.md`. В том же каталоге `data.md` содержит `TimelineAnchorInput` для связей, `chart.md` содержит методы `TimelineRootApi` и `TimelineChartHandle`, а `events.md` содержит параметры событий. В Component SFC доступны только [входы и события адаптера](/domain/components/timeline-chart#входы). Не переносите произвольные функции из TypeScript в шаблон.
+
 ## Найти контракт и исходник
 
-1. Через `resources/read` откройте под `AGENT_DOCS_URL` стенда этот маршрут (`agents/timeline.md`), [рецепты балок](/domain/components/timeline-recipes) (`domain/components/timeline-recipes.md`), [настройки и пресеты](/domain/components/timeline-settings) (`domain/components/timeline-settings.md`) и [тултипы, метки, контекст выражений](/domain/components/timeline-overlays) (`domain/components/timeline-overlays.md`). Начните с [цельного примера](/domain/components/timeline-example) (`domain/components/timeline-example.md`), если нужно собрать несколько функций в одном SFC. Для событий и формата данных используйте [TimelineChart](/domain/components/timeline-chart), для синхронизации графиков — [TimelineGroup](/domain/components/timeline-group). Шаблон URI описан в [MCP-документации](./mcp#документация-как-ресурсы).
+1. Выберите нужные страницы по задаче. Через `resources/read` откройте под `AGENT_DOCS_URL` стенда этот маршрут (`agents/timeline.md`), [рецепты балок](/domain/components/timeline-recipes) (`domain/components/timeline-recipes.md`), [настройки и пресеты](/domain/components/timeline-settings) (`domain/components/timeline-settings.md`) и [тултипы, метки, контекст выражений](/domain/components/timeline-overlays) (`domain/components/timeline-overlays.md`). Начните с [цельного примера](/domain/components/timeline-example) (`domain/components/timeline-example.md`), если нужно собрать несколько функций в одном SFC. Для событий и формата данных используйте [TimelineChart](/domain/components/timeline-chart), для синхронизации графиков — [TimelineGroup](/domain/components/timeline-group). Шаблон URI описан в [MCP-документации](./mcp#документация-как-ресурсы).
 2. Определите workspace через `endge_status` и `endge_list_workspaces`. У PAT workspace зафиксирован токеном, для JWT передайте workspace в запросе. Через `endge_list_documents` найдите `components` и связанный документ `compositions`. Прочитайте их через `endge_get_document`. Сверьте `source`, `modelVersion` компонента и текущую `revision`. Перед изменением исходника проверьте владельца данных и доступный runtime.
 3. Выберите конструкцию по задаче. Отдельный график — `<TimelineChart>`. Несколько панелей с общими панорамированием и зумом — один `<TimelineGroup sync="time" splitter>` с прямыми детьми `<TimelineChart>`. Для нескольких однотипных графиков добавьте `for="item in props.resources"` и `:key="item.id"` на дочерний тег. Для произвольной вёрстки вложите Timeline-теги в нужную часть шаблона.
 
@@ -18,7 +28,7 @@ description: "Сценарий для ИИ-агента через Endge MCP: п
 
 В поставке Configurator 2.30.0 с Docs 0.14.8 использовались Core 2.0.0-dev.76, UI Vue 3.0.0-dev.95 и Nova Timeline 2.0.0-dev.59.
 
-Новый контракт описан для Configurator 2.31.0 с Core 2.1.0-dev.79, UI Vue 3.1.0-dev.100 и Nova Timeline 2.2.0-dev.63. Руководство входит в Docs 0.14.9.
+Расширение контракта описано для Configurator 2.31.0 с Core 2.1.0-dev.79, UI Vue 3.1.0-dev.100 и Nova Timeline 2.2.0-dev.63. Руководство входит в Docs 0.14.9.
 
 | Возможность | В Configurator 2.30.0 | В Configurator 2.31.0 |
 | --- | --- | --- |
