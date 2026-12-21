@@ -1,0 +1,15 @@
+{
+  "version": "2.2.2-dev.65",
+  "integrity": "sha512-55fSbLRRtMbOuFs7l4N72OxQ7vm/XB1bl/VUD1gNccH6CaFWY7qk81oizuLyzIyipt68i/QODNT0BizTFYy6JQ==",
+  "generator": "f042b52131042e88fed6165bc4850834b10cfbc753731447798e62783b0b959c",
+  "pages": {
+    "chart.md": "f6b108bf6b35ad1a8678bbc715c17457347ae1d4ca51701815dcca988dc00729",
+    "events.md": "2b6f63230fbba66c11f465a1a16dc5b0c384740b8890f824fa7a13e727b132a0",
+    "data.md": "9b1ab2331a9310a3781b1d3c50ec8d030d6b148a18615f7c50407a06266b814c",
+    "visuals.md": "d124a26297dcb3cce77b7ce944343ec82a419fd9258cc070e8f5e0c9c8d7650a",
+    "options.md": "56a1c8df421374ef5cb64acbeb3ed50391e62f31b33df78419816f75dbbb7f98",
+    "helpers.md": "569bb5c1b63ba3331764d93b02acd96a14ca9f37541064e54b2c76a7c69d7f19",
+    "guide.md": "81d24d39b587edc607481fe8b5258a6b1301b52deac22eb7759df825a28bf23a",
+    "index.md": "97be4bd1d36fa0040f1c38c0d963596d2f5524090948b09d39517a7e8d164a5b"
+  }
+}

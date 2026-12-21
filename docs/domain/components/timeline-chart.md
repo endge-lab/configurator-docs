@@ -16,11 +16,14 @@ const props = defineProps<{ timeline: unknown }>()
 definePreviewProps({
   timeline: {
     groups: [{ id: 'line-1', title: 'Линия 1' }],
-    tasks: [{
-      id: 'job-1',
-      groupId: 'line-1',
-      startTime: 1794988800000,
-      endTime: 1794992400000,
+    tasks: [
+      { id: 'prepare', groupId: 'line-1', startTime: 1794988800000, endTime: 1794992400000 },
+      { id: 'load', groupId: 'line-1', startTime: 1794996000000, endTime: 1794999600000 },
+    ],
+    links: [{
+      id: 'sequence',
+      from: { type: 'task', taskId: 'prepare', side: 'end' },
+      to: { type: 'task', taskId: 'load', side: 'start' },
     }],
   },
 })
@@ -94,12 +97,14 @@ defineComposition({
 | `groups` | Строки левой области с `id`. `parentId` связывает строки в дерево. Добавляйте поля, по которым строятся колонки, например `title` |
 | `tasks` | Временные интервалы с `id`, `groupId`, `startTime` и `endTime`. `groupId: null` помещает задачу в нижнюю панель. `showWhenGroup: 'collapsed'` показывает сводный интервал на свёрнутой группе |
 | `points` | Точки с `id` и `time`, при необходимости с привязкой к `groupId` или `taskId` |
-| `links` | Связи с `id`, `from` и `to` в формате Timeline anchors |
+| `links` | Связи с `id`, `from` и `to` в формате [TimelineAnchorInput](/reference/contracts/timeline/data#timelineanchorinput) |
 | `backgrounds` | Фоновые интервалы с `id`, `startTime` и `endTime`. При необходимости укажите `groupId` и `kind` |
+
+В [первом графике](#первый-график) связь `sequence` соединяет конец задачи `prepare` с началом `load`. Обе задачи должны существовать в `tasks`. В `taskId` указывайте идентификатор задачи. Отдельно задайте уникальный идентификатор связи.
 
 У колонки обязательны уникальный `id` и `field`. `field` читает собственное поле объекта строки, например `title`. Для вложенных данных вынесите значение в плоское поле при подготовке данных или используйте accessor в явном коде пресета. `title` задаёт подпись и по умолчанию совпадает с `field`. `width` задаёт ширину в px, по умолчанию 160. `sortable: true` включает сортировку загруженных строк по колонке. Если колонки задаёт SFC, Vue-адаптер создаёт accessor для каждого `field`.
 
-`groups` определяет строки. Группировку нескольких балок в одну агрегированную задачу настраивают отдельно через правила Timeline, например через `taskGroupKey` в данных и конфигурацию группировки задач. Для оформления балок, подписей и слоёв в Source используйте [рецепты балок](./timeline-recipes).
+`groups` определяет строки. Группировку нескольких балок в одну агрегированную задачу настраивают отдельно через [TaskGroupingOptions](/reference/contracts/timeline/data#taskgroupingoptions), например через `taskGroupKey` в данных и конфигурацию группировки задач. Для оформления балок, подписей и слоёв в Source используйте [рецепты балок](./timeline-recipes).
 
 ### Базовые настройки
 
@@ -143,7 +148,7 @@ const ports = definePorts({
 const target = host.getNodeActionTarget('chart')
 if (target) {
   const focused = await Endge.actions.execute('timeline.focusTask', {
-    input: { id: 'job-1' },
+    input: { id: 'load' },
     target,
   })
 }
@@ -201,7 +206,7 @@ const unregister = registerTimelinePreset({
 })
 ```
 
-`unregister` снимает регистрацию имени. Функция, возвращённая из `mounted`, освобождает подписки конкретного экземпляра при его уничтожении или перемонтировании. Провайдер получает настоящий `TimelineChartHandle`, поэтому может использовать публичные методы Timeline. Самим экземпляром владеет Vue-адаптер. Для координации нескольких графиков на одном экране используйте [TimelineGroup](./timeline-group).
+`unregister` снимает регистрацию имени. Функция, возвращённая из `mounted`, освобождает подписки конкретного экземпляра при его уничтожении или перемонтировании. Провайдер получает [TimelineChartHandle](/reference/contracts/timeline/chart#timelinecharthandle) с [методами TimelineRootApi](/reference/contracts/timeline/chart#timelinerootapi), поэтому может использовать публичные методы Timeline. Самим экземпляром владеет Vue-адаптер. Для координации нескольких графиков на одном экране используйте [TimelineGroup](./timeline-group).
 
 Привязка пресета в SFC выглядит так:
 

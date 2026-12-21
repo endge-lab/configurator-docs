@@ -20,6 +20,14 @@ pnpm preview
 
 Build последовательно обновляет source-contract snapshots и справочник кодов ошибок при наличии исходников, выполняет typecheck, собирает VitePress, LLM files и Knowledge Bundle. Тесты этой командой не запускаются. Сайт находится в `docs/.vitepress/dist`, Knowledge Bundle — в `dist/knowledge` и, после HTML build, в `docs/.vitepress/dist/knowledge` для выдачи вместе с сайтом. Preview корректно отдаёт UTF-8 для Markdown и plain text.
 
+## Timeline для MCP
+
+`pnpm timeline:build` читает `pnpm-lock.yaml` соседнего Configurator. В отдельной рабочей копии путь задаётся явно командой `node scripts/build-timeline.mjs /path/to/configurator/pnpm-lock.yaml`. Выполните её до VitePress и генерации llms. В `pnpm build` этот шаг уже включён.
+
+Храните каталог `docs/reference/contracts/timeline/` вместе с `snapshot.json`. Генератор сверяет версию, integrity npm-архива, собственный SHA-256 и содержимое страниц. Если они совпадают, сеть не нужна. В автономной сборке без Configurator проверяется сохранённый снимок. Для его обновления нужны Node, tar, lockfile с одной версией Timeline и доступ к npm. Код пакета не запускается. Примеры берутся из README, а экспортируемые имена и достижимые декларации из точек входа `package.json#exports`.
+
+После обновления прочитайте в выдаче MCP `guides/timeline.md`, `agents/timeline.md` и `reference/contracts/timeline/index.md`. Сверьте пример с двумя задачами, событие `time.range` и очистку экземпляра. Проверьте переход от `TimelineChartHandle` к `TimelineRootApi` и от `links` к `TimelineAnchorInput`.
+
 ## Контракт публикации API snapshots
 
 `docs/reference/contracts/`, `docs/raph/contracts/`, `docs/reference/language-catalog.md` и `docs/public/contracts-manifest.json` — **сохраняемые в Git generated references**. Их владелец — `scripts/build-contract-reference.mjs`; вручную менять declarations не следует. Это публикационный snapshot, нужный для самостоятельной сборки repository документации без монорепозитория.

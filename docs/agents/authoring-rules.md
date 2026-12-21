@@ -151,4 +151,4 @@ MCP подтверждает запись документа. В Preview доп�
 Дальше используйте [справочник авторинга](/agents/authoring),
 [примеры документов](/agents/document-examples) и
 [вертикальный срез](/agents/vertical-slice).
-Для графиков начните со [сценария Timeline через MCP](/agents/timeline).
+Для Timeline в Component SFC начните с [сценария Endge](/agents/timeline) (`agents/timeline.md`). В обычном репозитории читайте [JS, TypeScript и Vue](/guides/timeline) (`guides/timeline.md`). Методы, события и типы для приложения и пресета ищите в [указателе API](/reference/contracts/timeline/) (`reference/contracts/timeline/index.md`).
