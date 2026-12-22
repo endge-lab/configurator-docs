@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. События и параметры обработчиков."
+description: "@nova-lab/timeline 2.3.0-dev.66. События и параметры обработчиков."
 ---
 
 # Timeline · События и параметры обработчиков
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Импортируйте типы через `import type`. Внутренние имена раскрыты в [пояснениях](./helpers).
 

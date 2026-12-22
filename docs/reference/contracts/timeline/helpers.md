@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. Вспомогательные типы сигнатур."
+description: "@nova-lab/timeline 2.3.0-dev.66. Вспомогательные типы сигнатур."
 ---
 
 # Timeline · Вспомогательные типы сигнатур
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Эти имена поясняют сигнатуры. Импортируйте только символы из указателя API.
 
@@ -399,6 +399,7 @@ export interface TimelineBorderRecipe<G extends TimelineGroupInput, T extends Ti
 
 ```ts
 export interface TimelineIconRecipe<G extends TimelineGroupInput, T extends TimelineTaskInput, P = unknown> {
+    opacity?: TimelineRecipeValue<G, T, number, P>;
     id?: string;
     active?: TimelineRecipeValue<G, T, boolean, P>;
     asset: TimelineRecipeValue<G, T, NovaAssetDrawableInput, P>;
@@ -414,6 +415,7 @@ export interface TimelineIconRecipe<G extends TimelineGroupInput, T extends Time
 
 ```ts
 export interface TimelineLabelRecipe<G extends TimelineGroupInput, T extends TimelineTaskInput, P = unknown> {
+    opacity?: TimelineRecipeValue<G, T, number, P>;
     id?: string;
     active?: TimelineRecipeValue<G, T, boolean, P>;
     text: TimelineRecipeValue<G, T, string, P>;
@@ -438,6 +440,9 @@ export interface TimelineLabelRecipe<G extends TimelineGroupInput, T extends Tim
 
 ```ts
 export interface TimelineChartApi {
+    readonly taskHeight: number;
+    hasTaskOverlap(taskId: string): boolean;
+    getOverlappingTaskIds(taskId: string): string[];
     readonly styles: TimelineStyleTokenResolver;
     readonly pxPerMs: number;
     timeToPx(time: number): number;
@@ -614,6 +619,7 @@ export type TimelineTemplateFactory<Context> = (ctx: Context) => NovaSchema;
 
 ```ts
 export interface GroupColumn<G extends TimelineGroupInput, T extends TimelineTaskInput> extends TimelineContext<G, T> {
+    hasSelectedTask?: boolean;
     group: TimelineGroup<G, T>;
     column: GroupColumnInput<G, T>;
     data: string;

@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. Монтаж, методы графика и синхронизация."
+description: "@nova-lab/timeline 2.3.0-dev.66. Монтаж, методы графика и синхронизация."
 ---
 
 # Timeline · Монтаж, методы графика и синхронизация
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Импортируйте типы через `import type`. Внутренние имена раскрыты в [пояснениях](./helpers).
 
@@ -185,6 +185,12 @@ export interface TimelineRootApi<G extends TimelineGroupInput = TimelineGroupInp
      */
     setRange(start: number, end: number): void;
     getData(): TimelineRootData<G, T>;
+    /** Видимые строки, включая частично обрезанные, в порядке отображения. */
+    getVisibleGroups(): TimelineGroupBounds[];
+    /** Для скрытой или отсутствующей строки возвращается null. */
+    getGroupBounds(groupId: string): TimelineGroupBounds | null;
+    /** Пересечения по загруженным интервалам группы, независимо от прокрутки. */
+    getOverlappingTaskIds(taskId: string): string[];
     /** Возвращает стабильные id выбранных задач из текущего владельца selection. */
     getSelectedTaskIds(): Array<string>;
     data(data: TimelineRootData<G, T>, meta?: TimelineHistoryMutationMeta): void;
@@ -241,7 +247,7 @@ export interface TimelineRootApi<G extends TimelineGroupInput = TimelineGroupInp
     clearSelection(): void;
     getSelectedPoints(): Array<TimelinePointInput>;
     getSelectedLinks(): Array<TimelineLinkInput>;
-    refresh(): void;
+    refresh(options?: TimelineRefreshOptions): void;
     hitTestBatch(points: ReadonlyArray<TimelineHitTestPoint>): Array<TimelineTask<G, T> | null>;
     batch(callback: (api: TimelineRootApi<G, T>) => void): void;
     getTaskOverlayAnchor(taskId: string): TimelineOverlayAnchor | null;

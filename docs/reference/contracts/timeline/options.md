@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. Настройки, плагины и шкала времени."
+description: "@nova-lab/timeline 2.3.0-dev.66. Настройки, плагины и шкала времени."
 ---
 
 # Timeline · Настройки, плагины и шкала времени
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Импортируйте типы через `import type`. Внутренние имена раскрыты в [пояснениях](./helpers).
 
@@ -937,6 +937,17 @@ export interface TimelinePluginLayerPlacement {
 }
 ```
 
+## TimelineRefreshOptions
+
+Из `@nova-lab/timeline`.
+
+```ts
+export interface TimelineRefreshOptions {
+    tasks?: boolean;
+    groups?: boolean;
+}
+```
+
 ## TimelineResizeCommitMode
 
 Из `@nova-lab/timeline`.
@@ -1343,10 +1354,19 @@ export interface TimelineUngroupedEmptyAreaContext {
 
 ```ts
 export interface TimelineUngroupedPanelOptions {
+    /** Reserved title area in pixels. Defaults to 28. */
+    headerHeight?: number;
+    /** Extend vertical grid lines below the header. Defaults to false. */
+    showGrid?: boolean;
     enabled: boolean;
     height: number;
     title: string;
     emptyArea?: TimelineUngroupedEmptyAreaRenderer | null;
+    /** Optional background under unassigned tasks, clipped to their viewport. */
+    background?: ((context: TimelineUngroupedEmptyAreaContext & {
+        hasSelectedTask: boolean;
+        taskHeight: number;
+    }) => ReadonlyArray<TimelineVisualPrimitive>) | null;
 }
 ```
 

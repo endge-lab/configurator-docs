@@ -4,7 +4,7 @@ description: "Примеры из README Timeline для TypeScript и JavaScrip
 
 # Timeline · Руководство пакета
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 ## Contents
 
@@ -53,7 +53,7 @@ and lets integrations release their resources during chart destruction.
 This ESM package includes TypeScript declarations. The `dev` tag tracks development releases; pin an exact version for reproducible applications. [The complete API reference](./index) contains every exported value, type, option, event payload and method signature.
 
 ```bash
-npm install @nova-lab/timeline@2.2.2-dev.65
+npm install @nova-lab/timeline@2.3.0-dev.66
 ```
 
 Give the host an actual size; `width: '100%'` and `height: '100%'` use its
@@ -250,7 +250,10 @@ The handle combines `TimelineRootApi` with instance ownership:
 | `selectLinks(ids, { clearPrevious? })` / `unselectLinks(ids)` | Add/remove link selection. |
 | `selectAnnotations({ points?, links? }, { clearPrevious? })` | Select both annotation kinds. |
 | `clearSelection()` / `getSelectedPoints()` / `getSelectedLinks()` | Clear selection or read selected annotations. |
-| `refresh()` | Request a render after external state used by callbacks changes. |
+| `refresh(options?)` | Re-evaluate task and group callbacks and redraw custom layers. Pass `{ tasks: true }` or `{ groups: true }` to limit the work, or `{}` for custom layers only. |
+| `getVisibleGroups()` | Read on-screen rows in display order, including partially visible rows. |
+| `getGroupBounds(id)` | Read a row's content offset, canvas Y and height in CSS pixels. Returns `null` for missing or filtered rows. |
+| `getOverlappingTaskIds(id)` | Query loaded ranges in the same group, including those outside the viewport. Touching endpoints do not overlap. |
 | `hitTestBatch([{ x, y }, ...])` | Resolve tasks at canvas points, returning a task or `null` for each point. |
 | `batch(api => { ... })` | Group root API changes into one batch. |
 | `getTaskOverlayAnchor(taskId)` | Get an anchor for a visible task, or `null`. |
@@ -447,7 +450,7 @@ entries declare `enabled`, buttons, modifiers and hit area. Data-level
 `editable`/`selectable` and annotation-level options further restrict them.
 
 `options.interaction.tasks.dragAppearance` sets the four task drag cursors and
-the start/end handles. The optional `resolve({ task, group })` returns one complete
+the start/end handles. The optional `resolve({ task, group, hovered, modifiers })` returns one complete
 `TimelineTaskDragAppearance` for that task or `undefined` to use the base set.
 `group` is the current group data, or `null` for an ungrouped task. Handles can
 draw colored lines or use `{ type: 'image', source }` with a Timeline image source.
@@ -473,7 +476,10 @@ chart.options({
 })
 ```
 
-Timeline caches the resolved appearance of the selected task and freezes it for
+Use `visible: hovered && (modifiers.altKey || modifiers.metaKey)` on each
+handle to show it only while the pointer is over the task and a modifier is held.
+Visibility affects drawing only. Timeline refreshes the selected task's appearance
+on hover or modifier changes and freezes it for
 the duration of a drag. Pass an updated `dragAppearance` option when a resolver's
 external dependencies change. Set `dragAppearance: null` to restore the built-in
 appearance.
@@ -886,6 +892,35 @@ state, resize edges and opacity. Timeline still owns hit testing and
 scrolling. `scroll.resize` enables handles; `scroll.appearance` controls
 idle/active track and thumb opacity. `ungroupedPanel.emptyArea(context)`
 customizes the empty area's visual, clipped to that area.
+
+Set `ungroupedPanel.headerHeight` to reserve space above the first unassigned
+task (28 CSS pixels by default, zero allowed). Enable `showGrid` on that panel
+to extend vertical lines below the header. Its optional `background` callback
+receives the clipped body area, title, scroll offset, task height and
+`hasSelectedTask`. The latter flag is also available on `visuals.groupColumn`.
+Use the selection targets `group` and `group-header` with `clear-all` to clear
+selection on column clicks. Interactive header controls retain their own actions.
+
+To restore the top row after data is ready, save the first visible row ID and
+its clipped distance. Recalculate the offset after a sort or size change.
+
+```ts
+const first = chart.getVisibleGroups()[0]
+const anchor = first && { id: first.id, clipped: chart.getViewport().mainScrollY - first.offsetY }
+// After restoring data and layout
+const row = anchor && chart.getGroupBounds(anchor.id)
+if (row) chart.setViewport({ mainScrollY: row.offsetY + anchor.clipped })
+```
+
+Recipe callbacks can use `ctx.api.hasTaskOverlap(ctx.item.id)` for a boolean
+or `ctx.api.getOverlappingTaskIds(ctx.item.id)` for neighbours. Both work with
+`allowOverlap` enabled. The layout flag `isOverlapped` and the visual stacking
+order keep their existing meaning. Read `ctx.api.taskHeight`, `ctx.height`
+and `ctx.group?.height` for the configured, rendered and row heights.
+Recipe labels and icons accept `opacity` from 0 to 1, including a callback.
+For example, use `opacity: ctx => matches(ctx.item) ? 1 : 0.25`.
+Pass concrete CSS colors such as `oklch(62% 0.2 240)` or `rebeccapurple`.
+Resolve DOM-dependent values such as `var(--accent)` before passing them to Nova.
 
 The built-in scrollbars also accept `scroll.appearance.thumbFill` (a color or
 `{ type: 'linear-gradient', from, to, angle }`), `trackColor`, `radius`, and
