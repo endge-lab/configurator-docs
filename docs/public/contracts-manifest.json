@@ -73,26 +73,26 @@
     },
     {
       "name": "@endge/ui-vue",
-      "version": "3.7.0-dev.108",
+      "version": "3.8.0-dev.109",
       "repository": "https://github.com/endge-lab/ui-vue",
-      "revision": "a232c70734f8d4f64215e77504d62db300d7bbb4",
+      "revision": "96846e0ceefadc7e87d4b40084f8510ba8a7d8b7",
       "revisionScope": "source-checkout",
       "sourceDirty": false,
       "publication": {
-        "checkedAt": "2026-12-19T14:53:13.027Z",
-        "version": "3.7.0-dev.108",
-        "registryUrl": "https://registry.npmjs.org/%40endge%2Fui-vue/3.7.0-dev.108",
-        "integrity": "sha512-4KU1wej6S6raIfZJECz7J1dgPsCls8zpm5SdBjK1EcvMrd5eevn5c5dBBOs74/88eDCE1BRSWSBr5kli5TUmyg==",
-        "tarball": "https://registry.npmjs.org/@endge/ui-vue/-/ui-vue-3.7.0-dev.108.tgz",
+        "checkedAt": "2026-12-22T13:03:06.057Z",
+        "version": "3.8.0-dev.109",
+        "registryUrl": "https://registry.npmjs.org/%40endge%2Fui-vue/3.8.0-dev.109",
+        "integrity": "sha512-9UeRzful6bTKgfOXTJFQnZ6Xn5h3xcDESumYNrAqDOQYcHftmyz4e7g+zFQeWGkVpEFunTFFTIm1e3A1nR7qMA==",
+        "tarball": "https://registry.npmjs.org/@endge/ui-vue/-/ui-vue-3.8.0-dev.109.tgz",
         "observedDistTags": {
           "latest": "1.0.0-dev.11",
-          "dev": "3.7.0-dev.108"
+          "dev": "3.8.0-dev.109"
         },
-        "gitHead": "a232c70734f8d4f64215e77504d62db300d7bbb4",
-        "sourceRevision": "a232c70734f8d4f64215e77504d62db300d7bbb4",
-        "sourceUrl": "https://github.com/endge-lab/ui-vue/tree/a232c70734f8d4f64215e77504d62db300d7bbb4"
+        "gitHead": "96846e0ceefadc7e87d4b40084f8510ba8a7d8b7",
+        "sourceRevision": "96846e0ceefadc7e87d4b40084f8510ba8a7d8b7",
+        "sourceUrl": "https://github.com/endge-lab/ui-vue/tree/96846e0ceefadc7e87d4b40084f8510ba8a7d8b7"
       },
-      "sourceSha256": "a42da3ac730f07e33c37ec00a82ec5937f11a6e7b56beed9281054790bd0f28f",
+      "sourceSha256": "bf72a26eebb76a80a3c1474affad08acd4b83e18e95ad51c11d18926a98b3017",
       "entrypoints": [
         {
           "import": "@endge/ui-vue",

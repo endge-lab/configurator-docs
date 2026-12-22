@@ -1,10 +1,10 @@
 ---
-description: "Все публичные экспорты @nova-lab/timeline@2.2.2-dev.65 по точкам входа. Указатель типов и методов для приложения и пресета Endge."
+description: "Все публичные экспорты @nova-lab/timeline@2.3.0-dev.66 по точкам входа. Указатель типов и методов для приложения и пресета Endge."
 ---
 
 # Timeline · Указатель API
 
-`@nova-lab/timeline@2.2.2-dev.65`
+`@nova-lab/timeline@2.3.0-dev.66`
 
 Для приложения начните с [примера на JS и Vue](/guides/timeline). Для документа Component SFC откройте [Timeline в Endge](/agents/timeline).
 
@@ -19,9 +19,9 @@ description: "Все публичные экспорты @nova-lab/timeline@2.2.
 - [options.md](./options) — Настройки, плагины и шкала времени
 - [helpers.md](./helpers) — Вспомогательные типы сигнатур
 
-Источник — [npm-архив](https://registry.npmjs.org/@nova-lab/timeline/-/timeline-2.2.2-dev.65.tgz) по lockfile Configurator, `sha512-55fSbLRRtMbOuFs7l4N72OxQ7vm/XB1bl/VUD1gNccH6CaFWY7qk81oizuLyzIyipt68i/QODNT0BizTFYy6JQ==`.
+Источник — [npm-архив](https://registry.npmjs.org/@nova-lab/timeline/-/timeline-2.3.0-dev.66.tgz) по lockfile Configurator, `sha512-R04lsklzTgYDHAQ0y624c7H0tvuojZ15YlTg80OwxcTICNgJk6QSdL7zx7dZUq+hJQNMF9AZyXSWPJwgMuyjGQ==`.
 
-## @nova-lab/timeline (279)
+## @nova-lab/timeline (281)
 
 | Экспорт | Страница |
 | --- | --- |
@@ -75,6 +75,7 @@ description: "Все публичные экспорты @nova-lab/timeline@2.2.
 | [`TimelineGpuTaskInstancesMode`](./data#timelinegputaskinstancesmode) | data.md |
 | [`TimelineGpuTaskInstancesOptions`](./data#timelinegputaskinstancesoptions) | data.md |
 | [`TimelineGroup`](./data#timelinegroup) | data.md |
+| [`TimelineGroupBounds`](./data#timelinegroupbounds) | data.md |
 | [`TimelineGroupCellContentContext`](./data#timelinegroupcellcontentcontext) | data.md |
 | [`TimelineGroupColumnAdornment`](./visuals#timelinegroupcolumnadornment) | visuals.md |
 | [`TimelineGroupColumnInput`](./data#timelinegroupcolumninput) | data.md |
@@ -197,6 +198,7 @@ description: "Все публичные экспорты @nova-lab/timeline@2.2.
 | [`TimelineProfileSelectionOptions`](./visuals#timelineprofileselectionoptions) | visuals.md |
 | [`TimelineProfilesOptions`](./visuals#timelineprofilesoptions) | visuals.md |
 | [`TimelineRecipeValue`](./visuals#timelinerecipevalue) | visuals.md |
+| [`TimelineRefreshOptions`](./options#timelinerefreshoptions) | options.md |
 | [`TimelineRenderingOptions`](./chart#timelinerenderingoptions) | chart.md |
 | [`TimelineRenderingState`](./chart#timelinerenderingstate) | chart.md |
 | [`TimelineResizeCommitMode`](./options#timelineresizecommitmode) | options.md |

@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. Рецепты, профили и графика."
+description: "@nova-lab/timeline 2.3.0-dev.66. Рецепты, профили и графика."
 ---
 
 # Timeline · Рецепты, профили и графика
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Импортируйте типы через `import type`. Внутренние имена раскрыты в [пояснениях](./helpers).
 
@@ -59,6 +59,7 @@ export interface TimelineClusterVisualContext<T extends TimelineTaskInput> exten
 ```ts
 export interface TimelineColumnVisualContext<G extends TimelineGroupInput> extends TimelineVisualContext {
     item: G | null;
+    hasSelectedTask: boolean;
     selected: boolean;
     hovered: boolean;
     column: {
@@ -549,6 +550,8 @@ export interface TimelineTaskVisualContext<G extends TimelineGroupInput, T exten
     group: G | null;
     children: ReadonlyArray<T>;
     rowIndex: number;
+    taskHeight: number;
+    groupHeight: number | null;
     selected: boolean;
 }
 ```

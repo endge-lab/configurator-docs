@@ -1,10 +1,10 @@
 ---
-description: "@nova-lab/timeline 2.2.2-dev.65. Данные, связи, группы и выделение."
+description: "@nova-lab/timeline 2.3.0-dev.66. Данные, связи, группы и выделение."
 ---
 
 # Timeline · Данные, связи, группы и выделение
 
-`@nova-lab/timeline@2.2.2-dev.65` · [Указатель API](./index)
+`@nova-lab/timeline@2.3.0-dev.66` · [Указатель API](./index)
 
 Импортируйте типы через `import type`. Внутренние имена раскрыты в [пояснениях](./helpers).
 
@@ -27,7 +27,7 @@ export interface SelectionConfig {
 Из `@nova-lab/timeline`.
 
 ```ts
-export type SelectionTarget = 'chart' | 'task' | 'point' | 'link';
+export type SelectionTarget = 'chart' | 'task' | 'point' | 'link' | 'group' | 'group-header';
 ```
 
 ## SelectOp
@@ -261,6 +261,20 @@ export interface TimelineGroup<G extends TimelineGroupInput, T extends TimelineT
     rowsHeight: number;
     isSelected: boolean;
     isHovered: boolean;
+}
+```
+
+## TimelineGroupBounds
+
+Из `@nova-lab/timeline`.
+
+```ts
+export interface TimelineGroupBounds {
+    readonly id: string;
+    /** Absolute offset in group content and Y relative to the canvas, in CSS pixels. */
+    readonly offsetY: number;
+    readonly y: number;
+    readonly height: number;
 }
 ```
 
@@ -1204,7 +1218,7 @@ export interface TimelineTaskContextMenuApi {
         clearPrevious?: boolean;
     }): void;
     clearSelection(): void;
-    refresh(): void;
+    refresh(options?: TimelineRefreshOptions): void;
     openOverlay(input: TimelineOverlayInput, payload?: Record<string, unknown>): string | null;
     closeOverlay(id?: string, event?: Event): void;
     closeOverlays(event?: Event): void;
@@ -1307,6 +1321,13 @@ export interface TimelineTaskDragAppearanceOptions<G extends TimelineGroupInput,
     resolve?: (context: {
         task: T;
         group: G | null;
+        hovered: boolean;
+        modifiers: Readonly<{
+            altKey: boolean;
+            metaKey: boolean;
+            ctrlKey: boolean;
+            shiftKey: boolean;
+        }>;
     }) => TimelineTaskDragAppearance | undefined;
 }
 ```
@@ -1319,11 +1340,13 @@ export interface TimelineTaskDragAppearanceOptions<G extends TimelineGroupInput,
 export type TimelineTaskDragHandleAppearance = {
     type: 'lines';
     color?: string;
+    visible?: boolean;
 } | {
     type: 'image';
     source: Extract<TimelineVisualPrimitive, {
         type: 'image';
     }>['source'];
+    visible?: boolean;
 };
 ```
 

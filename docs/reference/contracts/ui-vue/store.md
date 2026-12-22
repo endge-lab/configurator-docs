@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/ui-vue 3.7.0-dev.108, группа store; исходных модулей: 1."
+description: "TypeScript-декларации @endge/ui-vue 3.8.0-dev.109, группа store; исходных модулей: 1."
 ---
 
 # @endge/ui-vue: store
 
-Версия source: 3.7.0-dev.108. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [a232c70734f8d4f64215e77504d62db300d7bbb4](https://github.com/endge-lab/ui-vue/tree/a232c70734f8d4f64215e77504d62db300d7bbb4).
+Версия source: 3.8.0-dev.109. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/ui-vue); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [96846e0ceefadc7e87d4b40084f8510ba8a7d8b7](https://github.com/endge-lab/ui-vue/tree/96846e0ceefadc7e87d4b40084f8510ba8a7d8b7).
 
 ## src/store/domain.ts
 
-Исходный модуль: [src/store/domain.ts](https://github.com/endge-lab/ui-vue/blob/a232c70734f8d4f64215e77504d62db300d7bbb4/src/store/domain.ts)
+Исходный модуль: [src/store/domain.ts](https://github.com/endge-lab/ui-vue/blob/96846e0ceefadc7e87d4b40084f8510ba8a7d8b7/src/store/domain.ts)
 
 ```ts
 import { Endge } from '@endge/core';
