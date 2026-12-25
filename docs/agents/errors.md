@@ -1,12 +1,12 @@
 ---
-description: "Все 311 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
+description: "Все 312 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
 ---
 
 <!-- Сгенерировано scripts/build-error-reference.mjs из docs/error-codes.yaml Service Backend. Не редактируйте вручную: pnpm errors:build. -->
 
 # Коды ошибок Service Backend
 
-Справочник собран из каталога ошибок backend 0.34.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `82982c91f474`): 311 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
+Справочник собран из каталога ошибок backend 0.35.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `9d135f68bb54`): 312 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
 
 Controller/window diagnostics нового source candidate не являются HTTP-кодами backend: [отдельный справочник](/reference/controller-errors).
 
@@ -57,7 +57,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 - [Фасеты](#facets) — 15
 - [Коммиты, восстановление, импорт и экспорт](#history) — 27
 - [Релизы и сборки](#releases) — 12
-- [Глобальный каталог модулей](#module-catalog) — 30
+- [Глобальный каталог модулей](#module-catalog) — 31
 - [Рабочие настройки пользователей](#user-state) — 12
 - [Профили сборки](#build-profiles) — 7
 - [Документы, Source и папки](#documents) — 51
@@ -249,6 +249,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 | <a id="module_folder_cycle"></a>`module_folder_cycle` | 400 | Новый родитель папки создал бы цикл. | Выберите родителя вне поддерева переносимой папки. |
 | <a id="module_folder_invalid"></a>`module_folder_invalid` | 400 | Папка модуля без identity или названия либо identity содержит ':'. | Укажите identity и displayName до 160 символов. |
 | <a id="module_folder_parent_invalid"></a>`module_folder_parent_invalid` | 400 | Родительская или целевая папка не является активной папкой этого же модуля. | Возьмите identity папки из текущего состояния того же модуля или не передавайте поле, чтобы использовать корень модуля. |
+| <a id="module_identity_blocked"></a>`module_identity_blocked` | 409 | Новый идентификатор занят или с модулем связаны подключения, документы, история либо архивы. | Проверьте details.reason и использование модуля. Выберите свободный идентификатор или сохраните только название и описание без newIdentity. Историю и версии удалять не нужно. |
 | <a id="module_metadata_invalid"></a>`module_metadata_invalid` | 400 | Поля карточки модуля отсутствуют или не проходят проверку. | Укажите identity в нижнем регистре, название и необязательное описание в пределах лимита. |
 | <a id="module_not_found"></a>`module_not_found` | 404 | Модуль отсутствует в глобальном каталоге Backend или устаревший API не нашёл запрошенную версию ZIP. | Проверьте identity в каталоге. При обращении к /versions/{version} уточните номер опубликованной версии ZIP. |
 | <a id="module_platform_admin_required"></a>`module_platform_admin_required` | 403 | Изменять каталог, содержимое и историю модулей может администратор платформы. | Для MCP проверьте роль Platform Admin владельца и allWorkspaces токена. Для REST используйте сессию администратора платформы. |
