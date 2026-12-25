@@ -178,6 +178,10 @@ defineQuery({
 }
 ```
 
+#### REST с файлом
+
+См. [пример multipart Query](/reference/query#multipart). Для создания через MCP используйте `queries`, `sourceVersion: 2`, `field(File)`, `request.bodyType: 'multipart'` и явный `body(...)`. Передавайте файл при вызове из приложения или панели запуска. Не включайте байты, локальный путь или токен в документ. Сверьте коды BFF с `acceptStatuses` и разделяйте результат и статус через `response()` и `responseStatus()`. Проверьте успешную загрузку и отклонение на изолированном сервере. Перед обновлением рабочего пространства проверьте поддержку синтаксиса в Core приложения и Configurator.
+
 ### Query (GraphQL)
 
 ```ts
