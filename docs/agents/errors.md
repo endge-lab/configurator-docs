@@ -6,7 +6,7 @@ description: "Все 311 кодов ошибок Service Backend: формат �
 
 # Коды ошибок Service Backend
 
-Справочник собран из каталога ошибок backend 0.33.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `68216b1fc041`): 311 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
+Справочник собран из каталога ошибок backend 0.34.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `82982c91f474`): 311 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
 
 Controller/window diagnostics нового source candidate не являются HTTP-кодами backend: [отдельный справочник](/reference/controller-errors).
 
@@ -251,7 +251,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 | <a id="module_folder_parent_invalid"></a>`module_folder_parent_invalid` | 400 | Родительская или целевая папка не является активной папкой этого же модуля. | Возьмите identity папки из текущего состояния того же модуля или не передавайте поле, чтобы использовать корень модуля. |
 | <a id="module_metadata_invalid"></a>`module_metadata_invalid` | 400 | Поля карточки модуля отсутствуют или не проходят проверку. | Укажите identity в нижнем регистре, название и необязательное описание в пределах лимита. |
 | <a id="module_not_found"></a>`module_not_found` | 404 | Модуль отсутствует в глобальном каталоге Backend или устаревший API не нашёл запрошенную версию ZIP. | Проверьте identity в каталоге. При обращении к /versions/{version} уточните номер опубликованной версии ZIP. |
-| <a id="module_platform_admin_required"></a>`module_platform_admin_required` | 403 | Изменять каталог, содержимое и историю модулей может администратор платформы. | Используйте сессию администратора платформы. |
+| <a id="module_platform_admin_required"></a>`module_platform_admin_required` | 403 | Изменять каталог, содержимое и историю модулей может администратор платформы. | Для MCP проверьте роль Platform Admin владельца и allWorkspaces токена. Для REST используйте сессию администратора платформы. |
 | <a id="module_resource_artifact_invalid"></a>`module_resource_artifact_invalid` | 400 | Артефакт ресурса не принадлежит этому модулю. | Загрузите артефакт в этот модуль и используйте его id. |
 | <a id="module_resource_contract_invalid"></a>`module_resource_contract_invalid` | 400 | Контракт ресурса не соответствует виду. | Для renderer используйте sfc-renderer:&lt;Tag&gt;, например sfc-renderer:Table, для timeline-preset — timeline-preset. |
 | <a id="module_resource_contract_mismatch"></a>`module_resource_contract_mismatch` | 400 | Manifest артефакта не объявляет экспорт с тем же видом, контрактом и entrypoint. | Сверьте exports в manifest.json артефакта и поля ресурса. |
