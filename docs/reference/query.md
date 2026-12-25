@@ -189,8 +189,46 @@ body: body(({ prop }) => ({
 | `headers` | Статические HTTP headers |
 | `auth` | Auth-конфигурация запроса |
 | `timeoutMs` | Необязательный timeout запроса |
+| `bodyType` | `'json'` по умолчанию, `'formUrlencoded'` или `'multipart'`. Выберите один способ задания формата, через `bodyType` либо через прежнее поле `formUrlencoded` |
+| `acceptStatuses` | Непустой список допустимых HTTP-кодов 200–599. Заменяет стандартное условие 2xx |
 | `formUrlencoded` | Кодировать body как `application/x-www-form-urlencoded` |
 | `body` | Безопасное выражение, построенное через `body(...)` |
+
+### Загрузка файла через REST {#multipart}
+
+Для Query с `sourceVersion: 2` объявите обязательное поле `field(File)` и укажите в `body` имя части, которое ожидает сервер. Поддерживаются POST, PUT и PATCH.
+
+```ts
+defineQuery({
+  kind: 'rest',
+  props: defineProps({
+    file: field(File),
+    version: field(Number),
+  }),
+  request: {
+    endpoint: env('API_URL'),
+    path: '/imports',
+    method: 'POST',
+    auth: { mode: 'inherit' },
+    bodyType: 'multipart',
+    acceptStatuses: [201, 422],
+    body: body(({ prop }) => ({
+      file: prop('file'),
+      expectedVersion: prop('version'),
+    })),
+  },
+  outputs: {
+    status: output().from(responseStatus()),
+    report: output().from(response()),
+  },
+})
+```
+
+В общих настройках REST выберите формат тела и при необходимости перечислите коды через запятую. В Source опишите поля и outputs. Откройте панель запуска и выберите файл. Для следующего запуска выберите его снова.
+
+Из приложения передавайте `File` или `Blob` прямо при вызове `Endge.runtime.query.run(query, { file, version }, host)`. Тело должно быть плоским объектом. Строки, числа и логические значения передаются как текст, `null` и `undefined` пропускаются. Браузер выставляет Content-Type и границу частей. Файл живёт в пределах вызова. В Store передавайте только результат, а для подписи при необходимости сохраняйте имя файла. В панели запуска тело multipart скрыто.
+
+В примере 201 означает применение, а 422 позволяет показать отчёт об ошибках. В обоих случаях доступны `status` и `report`. Все другие статусы вызовут ошибку запроса. Для чтения статуса используйте отдельный REST output с `.from(responseStatus())`. Кэш композиции управляет кодами условного GET самостоятельно и несовместим с `acceptStatuses`.
 
 Для `auth` используются те же формы, что и в Stream: `mode: 'inherit'`,
 `mode: 'none'` или `mode: 'profile'` с полем `profile`. Значение `profile` —
