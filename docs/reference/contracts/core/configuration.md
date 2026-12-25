@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа configuration; исходных модулей: 6."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа configuration; исходных модулей: 6."
 ---
 
 # @endge/core: configuration
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/configuration/domain/configuration-value.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/configuration-value.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/domain/configuration-value.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/configuration-value.ts`
 
 ```ts
 import type { ProgramDiagnostic } from '@/features/core/modules/program/domain/types/program.types';
@@ -33,7 +33,7 @@ export {};
 
 ## src/features/core/modules/configuration/domain/endge-configuration.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/endge-configuration.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/domain/endge-configuration.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/endge-configuration.ts`
 
 ```ts
 import type { EndgeConfiguration, EndgeConfigurationContribution, EndgePublicConfigurationSnapshot } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -49,7 +49,7 @@ export declare function isValidTimezone(identity: string): boolean;
 
 ## src/features/core/modules/configuration/domain/tooltip.config.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/tooltip.config.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/domain/tooltip.config.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/tooltip.config.ts`
 
 ```ts
 import type { EndgeTooltipConfiguration } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -58,7 +58,7 @@ export declare const DEFAULT_ENDGE_TOOLTIP_CONFIGURATION: Readonly<EndgeTooltipC
 
 ## src/features/core/modules/configuration/domain/types/configuration.type.ts
 
-Исходный модуль: [src/features/core/modules/configuration/domain/types/configuration.type.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/domain/types/configuration.type.ts)
+Исходный модуль: `src/features/core/modules/configuration/domain/types/configuration.type.ts`
 
 ```ts
 import type { EndgeWorkspaceStateDriver } from '@/features/core/modules/context/domain/workspace-state.types';
@@ -246,7 +246,7 @@ export declare function isSharedResourceSelection(value: unknown): value is Shar
 
 ## src/features/core/modules/configuration/EndgeConfiguration_Module.ts
 
-Исходный модуль: [src/features/core/modules/configuration/EndgeConfiguration_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/EndgeConfiguration_Module.ts)
+Исходный модуль: `src/features/core/modules/configuration/EndgeConfiguration_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -278,7 +278,7 @@ export declare class EndgeConfiguration_Module extends EndgeModule<EndgeBootCont
 
 ## src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts
 
-Исходный модуль: [src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts)
+Исходный модуль: `src/features/core/modules/configuration/EndgeConfigurationSchema_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';

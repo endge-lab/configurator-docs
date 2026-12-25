@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа computations; исходных модулей: 4."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа computations; исходных модулей: 4."
 ---
 
 # @endge/core: computations
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/computations/EndgeComputations_Module.ts
 
-Исходный модуль: [src/features/core/modules/computations/EndgeComputations_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/computations/EndgeComputations_Module.ts)
+Исходный модуль: `src/features/core/modules/computations/EndgeComputations_Module.ts`
 
 ```ts
 import type { ImplementationBindingScope } from '@/features/core/modules/actions/domain/action.types';
@@ -55,7 +55,7 @@ export declare class EndgeComputations_Module extends EndgeModule {
 
 ## src/features/core/modules/computations/model/ComputationResource.ts
 
-Исходный модуль: [src/features/core/modules/computations/model/ComputationResource.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/computations/model/ComputationResource.ts)
+Исходный модуль: `src/features/core/modules/computations/model/ComputationResource.ts`
 
 ```ts
 import type { ComputationResource as ComputationResourceContract, ComputationRuntimeErrorShape } from '@/features/core/modules/domain/types/computation/computation-runtime.types';
@@ -85,7 +85,7 @@ export {};
 
 ## src/features/core/modules/computations/model/ComputationResourceRegistry.ts
 
-Исходный модуль: [src/features/core/modules/computations/model/ComputationResourceRegistry.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/computations/model/ComputationResourceRegistry.ts)
+Исходный модуль: `src/features/core/modules/computations/model/ComputationResourceRegistry.ts`
 
 ```ts
 import type { ComputationResourceState } from './ComputationResource';
@@ -107,7 +107,7 @@ export declare class ComputationResourceRegistry {
 
 ## src/features/core/modules/computations/services/ComputationGraphExecutor.ts
 
-Исходный модуль: [src/features/core/modules/computations/services/ComputationGraphExecutor.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/computations/services/ComputationGraphExecutor.ts)
+Исходный модуль: `src/features/core/modules/computations/services/ComputationGraphExecutor.ts`
 
 ```ts
 import type { ComputationProgramPayload } from '@/features/core/modules/domain/types/computation/computation-program.types';

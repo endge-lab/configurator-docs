@@ -38,7 +38,7 @@ const GROUPS = [
   {
     id: 'request',
     title: 'Запрос: тело, параметры и заголовки',
-    match: /^(?:validation_error|invalid_json|object_expected|read_only_field|string_array_invalid|path_parameter_invalid|query_boolean_invalid|query_owner_invalid|limit_invalid|offset_invalid|pagination\.\w+|active_invalid|if_match_invalid|precondition_required|snapshot_invalid|not_found|collection_unsupported)$/,
+    match: /^(?:validation_error|invalid_json|object_expected|read_only_field|string_array_invalid|path_parameter_invalid|query_boolean_invalid|query_owner_invalid|query_view_invalid|limit_invalid|offset_invalid|pagination\.\w+|active_invalid|if_match_invalid|precondition_required|snapshot_invalid|not_found|collection_unsupported)$/,
   },
   { id: 'facets', title: 'Фасеты', match: /^facet_/ },
   {

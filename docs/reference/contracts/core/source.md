@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа source; исходных модулей: 39."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа source; исходных модулей: 39."
 ---
 
 # @endge/core: source
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/source/domain/types/action-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/action-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/action-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/action-source.types.ts`
 
 ```ts
 import type { SourceExpressionIR, SourceFieldDefinition } from '@/features/core/modules/source/domain/types/source-expression.types';
@@ -55,7 +55,7 @@ export interface ActionSourceDocument extends ActionSourceBlock {
 
 ## src/features/core/modules/source/domain/types/composition-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/composition-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/composition-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/composition-source.types.ts`
 
 ```ts
 import type { ComponentSFCInteractionTrigger } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -361,6 +361,7 @@ export type CompositionPreviewPropValue = {
 export type CompositionPreviewProps = Record<string, CompositionPreviewPropValue>;
 export interface CompositionSourceDocument {
     dataMode?: EndgeDataMode | null;
+    includeMocks?: boolean;
     activation: CompositionActivationDescriptor | null;
     props: SourceFieldDefinition[];
     previewProps?: CompositionPreviewProps | null;
@@ -504,7 +505,7 @@ export {};
 
 ## src/features/core/modules/source/domain/types/configuration-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/configuration-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/configuration-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/configuration-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -557,7 +558,7 @@ export interface EndgeConfigurationSchemaEntry {
 
 ## src/features/core/modules/source/domain/types/data-view-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/data-view-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/data-view-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/data-view-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -694,7 +695,7 @@ export interface DataViewRunTools {
 
 ## src/features/core/modules/source/domain/types/filter-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/filter-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/filter-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/filter-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -795,7 +796,7 @@ export interface FilterRuntimeActionHandle {
 
 ## src/features/core/modules/source/domain/types/filter-view.type.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/filter-view.type.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/filter-view.type.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/filter-view.type.ts`
 
 ```ts
 import type { SourceFieldDefinition, SourceFieldOption } from '@/features/core/modules/source/domain/types/source-expression.types';
@@ -837,7 +838,7 @@ export interface FilterViewRenderModel {
 
 ## src/features/core/modules/source/domain/types/graphql-fragments.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/graphql-fragments.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/graphql-fragments.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/graphql-fragments.types.ts`
 
 ```ts
 import type { SourceContextPattern } from '@/features/core/modules/source/domain/types/source-context.types';
@@ -861,7 +862,7 @@ export interface GraphQLDocumentVariant {
 
 ## src/features/core/modules/source/domain/types/query-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/query-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/query-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/query-source.types.ts`
 
 ```ts
 import type { RQueryAuth } from '@/features/core/modules/domain/types/document/query.types';
@@ -881,6 +882,8 @@ export interface QuerySourceRestRequest {
     headers: QuerySourceRequestValue<Record<string, string>>;
     auth: QuerySourceRequestValue<RQueryAuth>;
     timeoutMs?: QuerySourceRequestValue<number>;
+    bodyType?: 'json' | 'multipart' | 'formUrlencoded';
+    acceptStatuses?: number[];
     formUrlencoded?: QuerySourceRequestValue<boolean>;
     body?: SourceExpressionIR | null;
 }
@@ -902,6 +905,7 @@ export interface QuerySourceMock {
 }
 export type QueryOutputSource = {
     type: 'response';
+    httpStatus?: true;
     path: string | null;
     expression?: SourceExpressionIR;
 } | {
@@ -949,7 +953,7 @@ export {};
 
 ## src/features/core/modules/source/domain/types/response-output.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/response-output.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/response-output.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/response-output.types.ts`
 
 ```ts
 import type { DataViewRef } from '@/features/core/modules/source/domain/types/data-view-source.types';
@@ -965,7 +969,7 @@ export type ResponseOutputTransform = {
 
 ## src/features/core/modules/source/domain/types/simulation-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/simulation-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/simulation-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/simulation-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -1047,7 +1051,7 @@ export interface SimulationSourceCatalog {
 
 ## src/features/core/modules/source/domain/types/source-context.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/source-context.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/source-context.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/source-context.types.ts`
 
 ```ts
 export type SourceContextPattern = Readonly<Record<string, string>>;
@@ -1061,7 +1065,7 @@ export interface SourceContextValues {
 
 ## src/features/core/modules/source/domain/types/source-engine.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/source-engine.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/source-engine.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/source-engine.types.ts`
 
 ```ts
 import type { I18nCatalogProvenance, I18nRuntimeCatalog } from '@/features/core/modules/i18n/domain/i18n.types';
@@ -1247,7 +1251,7 @@ export interface SourceLanguageStrategy {
 
 ## src/features/core/modules/source/domain/types/source-expression.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/source-expression.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/source-expression.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/source-expression.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -1319,6 +1323,7 @@ export type SourceFieldDefaultSource = {
     output: string;
 };
 export interface QueryProgramProp extends SourceFieldDefinition {
+    file?: true;
     defaultSource?: SourceFieldDefaultSource;
 }
 export interface SourceExpressionContext {
@@ -1350,7 +1355,7 @@ export interface SourceExpressionWarning {
 
 ## src/features/core/modules/source/domain/types/store-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/store-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/store-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/store-source.types.ts`
 
 ```ts
 import type { EndgeMockReference } from '@/features/core/modules/mock/domain/types/mock-data.type';
@@ -1401,7 +1406,7 @@ export interface StoreSourceCompileResult {
 
 ## src/features/core/modules/source/domain/types/stream-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/stream-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/stream-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/stream-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -1484,7 +1489,7 @@ export interface StreamEventEnvelope {
 
 ## src/features/core/modules/source/domain/types/type-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/type-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/type-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/type-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -1569,7 +1574,7 @@ export interface TypeSourceCompileResult {
 
 ## src/features/core/modules/source/domain/types/update-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/update-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/update-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/update-source.types.ts`
 
 ```ts
 import type { ProgramMetadataMap } from '@/features/core/modules/program/domain/types/program-metadata.types';
@@ -1617,7 +1622,7 @@ export interface StoreMutationPlan {
 
 ## src/features/core/modules/source/domain/types/vocab-source.types.ts
 
-Исходный модуль: [src/features/core/modules/source/domain/types/vocab-source.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/domain/types/vocab-source.types.ts)
+Исходный модуль: `src/features/core/modules/source/domain/types/vocab-source.types.ts`
 
 ```ts
 import type { RQueryAuth } from '@/features/core/modules/domain/types/document/query.types';
@@ -1719,7 +1724,7 @@ export type VocabItemsOutputForm = {
 
 ## src/features/core/modules/source/EndgeSource_Module.ts
 
-Исходный модуль: [src/features/core/modules/source/EndgeSource_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/EndgeSource_Module.ts)
+Исходный модуль: `src/features/core/modules/source/EndgeSource_Module.ts`
 
 ```ts
 import type { SourceContextValues } from '@/features/core/modules/source/domain/types/source-context.types';
@@ -1754,7 +1759,7 @@ export declare class EndgeSource_Module extends EndgeModule {
 
 ## src/features/core/modules/source/services/compilers/configuration-source-compile.ts
 
-Исходный модуль: [src/features/core/modules/source/services/compilers/configuration-source-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/compilers/configuration-source-compile.ts)
+Исходный модуль: `src/features/core/modules/source/services/compilers/configuration-source-compile.ts`
 
 ```ts
 import type { ConfigurationSourceCompileResult } from '@/features/core/modules/source/domain/types/configuration-source.types';
@@ -1764,7 +1769,7 @@ export declare function compileConfigurationSource(source: string, catalog?: rea
 
 ## src/features/core/modules/source/services/compilers/vocab-source-compile.ts
 
-Исходный модуль: [src/features/core/modules/source/services/compilers/vocab-source-compile.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/compilers/vocab-source-compile.ts)
+Исходный модуль: `src/features/core/modules/source/services/compilers/vocab-source-compile.ts`
 
 ```ts
 import type { VocabItemsOutputForm, VocabSourceCompileResult, VocabSourceDocument } from '@/features/core/modules/source/domain/types/vocab-source.types';
@@ -1774,7 +1779,7 @@ export declare function readVocabItemsOutputForm(document: Pick<VocabSourceDocum
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-metadata-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-metadata-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-metadata-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-metadata-source-patch.ts`
 
 ```ts
 import type { ComponentSFCMetadataSourcePatchResult, ComponentSFCMetadataVisualProjection } from '@/features/core/modules/domain/types/component/sfc/metadata-visual.types';
@@ -1785,7 +1790,7 @@ export declare function patchComponentSFCMetadataSource(source: string, metadata
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-ports-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-ports-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-ports-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-ports-source-patch.ts`
 
 ```ts
 import type { ComponentSFCCompileOptions } from '@/features/core/modules/compiler/services/component-sfc/component-sfc-compile';
@@ -1796,7 +1801,7 @@ export declare function patchComponentSFCPortsSource(source: string, patch: Comp
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-props-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-props-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-props-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-props-source-patch.ts`
 
 ```ts
 import type { RComponentSFC_IR_Prop } from '@/features/core/modules/domain/types/component/sfc/ir.types';
@@ -1807,7 +1812,7 @@ export declare function patchComponentSFCPropsSource(source: string, props: read
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-table-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-table-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-table-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-table-source-patch.ts`
 
 ```ts
 import type { RComponentSFC_AST_ElementNode } from '@/features/core/modules/domain/types/component/sfc/ast.types';
@@ -1821,7 +1826,7 @@ export { setNodeAttributeValue as setComponentSFCNodeAttributeValue };
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-timeline-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-timeline-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-timeline-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-timeline-source-patch.ts`
 
 ```ts
 import type { TimelineAppearanceSelection } from '@/features/core/modules/domain/component/timeline-appearance';
@@ -1857,7 +1862,7 @@ export declare function patchComponentSFCTimelineRecipe(source: string, chartSta
 
 ## src/features/core/modules/source/services/component-sfc/component-sfc-visual-projection.ts
 
-Исходный модуль: [src/features/core/modules/source/services/component-sfc/component-sfc-visual-projection.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/component-sfc/component-sfc-visual-projection.ts)
+Исходный модуль: `src/features/core/modules/source/services/component-sfc/component-sfc-visual-projection.ts`
 
 ```ts
 import type { ComponentSFCVisualInspection, ComponentSFCVisualInspectionOptions } from '@/features/core/modules/domain/types/component/sfc/visual-projection.types';
@@ -1866,7 +1871,7 @@ export declare function inspectComponentSFCVisual(source: string, options?: Comp
 
 ## src/features/core/modules/source/services/configuration-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/configuration-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/configuration-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/configuration-source-patch.ts`
 
 ```ts
 import type { ConfigurationSourceValueDefinition } from '@/features/core/modules/source/domain/types/configuration-source.types';
@@ -1887,7 +1892,7 @@ export declare function serializeConfigurationValue(value: ConfigurationSourceVa
 
 ## src/features/core/modules/source/services/document-metadata.ts
 
-Исходный модуль: [src/features/core/modules/source/services/document-metadata.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/document-metadata.ts)
+Исходный модуль: `src/features/core/modules/source/services/document-metadata.ts`
 
 ```ts
 import type { DocumentMetadataInput, DocumentMetadataPatchResult, DocumentMetadataProjection } from '@/features/core/modules/domain/types/document/document-metadata.types';
@@ -1899,7 +1904,7 @@ export declare function patchDocumentMetadata(type: DomainDocumentType, input: D
 
 ## src/features/core/modules/source/services/filter-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/filter-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/filter-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/filter-source-patch.ts`
 
 ```ts
 import type { FilterSourceEditorDocument, FilterSourcePatch } from '@/features/core/modules/source/domain/types/filter-source.types';
@@ -1916,7 +1921,7 @@ export declare function patchFilterSource(source: string, patch: FilterSourcePat
 
 ## src/features/core/modules/source/services/graphql-fragments.ts
 
-Исходный модуль: [src/features/core/modules/source/services/graphql-fragments.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/graphql-fragments.ts)
+Исходный модуль: `src/features/core/modules/source/services/graphql-fragments.ts`
 
 ```ts
 import type { DocumentNode } from 'graphql';
@@ -1938,7 +1943,7 @@ export declare function readGraphQLFragmentDefinitions(document: DocumentNode): 
 
 ## src/features/core/modules/source/services/graphql-schema.ts
 
-Исходный модуль: [src/features/core/modules/source/services/graphql-schema.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/graphql-schema.ts)
+Исходный модуль: `src/features/core/modules/source/services/graphql-schema.ts`
 
 ```ts
 import type { IntrospectionOptions, IntrospectionQuery } from 'graphql';
@@ -1971,7 +1976,7 @@ export declare function validateGraphQLDocument(schema: GraphQLSchemaInput, sour
 
 ## src/features/core/modules/source/services/program-completion-types.ts
 
-Исходный модуль: [src/features/core/modules/source/services/program-completion-types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/program-completion-types.ts)
+Исходный модуль: `src/features/core/modules/source/services/program-completion-types.ts`
 
 ```ts
 import type { CompositionBindingValue, CompositionProgramPayload } from '@/features/core/modules/source/domain/types/composition-source.types';
@@ -1993,7 +1998,7 @@ export declare function compositionCompletionTypes(composition: CompositionProgr
 
 ## src/features/core/modules/source/services/source-completion-types.ts
 
-Исходный модуль: [src/features/core/modules/source/services/source-completion-types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/source-completion-types.ts)
+Исходный модуль: `src/features/core/modules/source/services/source-completion-types.ts`
 
 ```ts
 import type { SourceExpressionIR, SourceFieldDefinition } from '@/features/core/modules/source/domain/types/source-expression.types';
@@ -2023,7 +2028,7 @@ export {};
 
 ## src/features/core/modules/source/services/source-expression-evaluate.ts
 
-Исходный модуль: [src/features/core/modules/source/services/source-expression-evaluate.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/source-expression-evaluate.ts)
+Исходный модуль: `src/features/core/modules/source/services/source-expression-evaluate.ts`
 
 ```ts
 import type { SourceExpressionContext, SourceExpressionIR } from '@/features/core/modules/source/domain/types/source-expression.types';
@@ -2033,7 +2038,7 @@ export declare const evaluateValueExpression: typeof evaluateSourceExpression;
 
 ## src/features/core/modules/source/services/source-reference-rules.ts
 
-Исходный модуль: [src/features/core/modules/source/services/source-reference-rules.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/source-reference-rules.ts)
+Исходный модуль: `src/features/core/modules/source/services/source-reference-rules.ts`
 
 ```ts
 import type { SourceDocumentReferenceTarget } from '@/features/core/modules/source/domain/types/source-engine.types';
@@ -2060,7 +2065,7 @@ export declare function rewriteSourceReferences(collection: string, source: stri
 
 ## src/features/core/modules/source/services/type-source-serialize.ts
 
-Исходный модуль: [src/features/core/modules/source/services/type-source-serialize.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/type-source-serialize.ts)
+Исходный модуль: `src/features/core/modules/source/services/type-source-serialize.ts`
 
 ```ts
 import type { TypeSourceDocument, TypeSourceExpression } from '@/features/core/modules/source/domain/types/type-source.types';
@@ -2071,7 +2076,7 @@ export declare function serializeTypeSourceReference(identity: string): string;
 
 ## src/features/core/modules/source/services/typescript-type-source.ts
 
-Исходный модуль: [src/features/core/modules/source/services/typescript-type-source.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/typescript-type-source.ts)
+Исходный модуль: `src/features/core/modules/source/services/typescript-type-source.ts`
 
 ```ts
 import type { TypeSourceDocument } from '@/features/core/modules/source/domain/types/type-source.types';
@@ -2094,7 +2099,7 @@ export declare function analyzeTypeScriptTypeDeclarations(source: string): TypeS
 
 ## src/features/core/modules/source/services/vocab-source-patch.ts
 
-Исходный модуль: [src/features/core/modules/source/services/vocab-source-patch.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/source/services/vocab-source-patch.ts)
+Исходный модуль: `src/features/core/modules/source/services/vocab-source-patch.ts`
 
 ```ts
 import type { SourcePatchResult } from '@/features/core/modules/source/domain/types/source-engine.types';

@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа context; исходных модулей: 12."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа context; исходных модулей: 12."
 ---
 
 # @endge/core: context
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/context/domain/context-events.types.ts
 
-Исходный модуль: [src/features/core/modules/context/domain/context-events.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/domain/context-events.types.ts)
+Исходный модуль: `src/features/core/modules/context/domain/context-events.types.ts`
 
 ```ts
 import type { EndgeCoreEventMap } from '@/features/core/modules/events/domain/events.types';
@@ -22,7 +22,7 @@ export type ContextEvent = {
 
 ## src/features/core/modules/context/domain/context-options.ts
 
-Исходный модуль: [src/features/core/modules/context/domain/context-options.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/domain/context-options.ts)
+Исходный модуль: `src/features/core/modules/context/domain/context-options.ts`
 
 ```ts
 export declare function resolveContextOptions<T extends {
@@ -32,7 +32,7 @@ export declare function resolveContextOptions<T extends {
 
 ## src/features/core/modules/context/domain/context-persistence.types.ts
 
-Исходный модуль: [src/features/core/modules/context/domain/context-persistence.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/domain/context-persistence.types.ts)
+Исходный модуль: `src/features/core/modules/context/domain/context-persistence.types.ts`
 
 ```ts
 import type { EndgePublicConfigurationSnapshot } from '@/features/core/modules/configuration/domain/types/configuration.type';
@@ -119,7 +119,7 @@ export interface RuntimeStateControllerLike {
 
 ## src/features/core/modules/context/domain/context-state.types.ts
 
-Исходный модуль: [src/features/core/modules/context/domain/context-state.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/domain/context-state.types.ts)
+Исходный модуль: `src/features/core/modules/context/domain/context-state.types.ts`
 
 ```ts
 import type { ClassConstructor } from 'class-transformer';
@@ -133,7 +133,7 @@ export type EndgeContextStateListener = () => void;
 
 ## src/features/core/modules/context/domain/workspace-state.types.ts
 
-Исходный модуль: [src/features/core/modules/context/domain/workspace-state.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/domain/workspace-state.types.ts)
+Исходный модуль: `src/features/core/modules/context/domain/workspace-state.types.ts`
 
 ```ts
 import type { EndgeJSONValue } from '@/features/core/modules/source/domain/types/configuration-source.types';
@@ -198,7 +198,7 @@ export interface EndgeWorkspaceStateSyncStatus {
 
 ## src/features/core/modules/context/endge-vars.ts
 
-Исходный модуль: [src/features/core/modules/context/endge-vars.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/endge-vars.ts)
+Исходный модуль: `src/features/core/modules/context/endge-vars.ts`
 
 ```ts
 import type { EndgeResolvedWorkspaceVariable, EndgeWorkspaceVar } from '@/features/core/modules/workspace/domain/workspace.types';
@@ -228,7 +228,7 @@ export {};
 
 ## src/features/core/modules/context/EndgeContext_Module.ts
 
-Исходный модуль: [src/features/core/modules/context/EndgeContext_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/EndgeContext_Module.ts)
+Исходный модуль: `src/features/core/modules/context/EndgeContext_Module.ts`
 
 ```ts
 import type { EndgeBootContext, EndgeBootMode } from '@/features/core/kernel/types/bootstrap.types';
@@ -323,7 +323,7 @@ export declare class EndgeContext_Module extends EndgeModule<EndgeBootContext> {
 
 ## src/features/core/modules/context/persistence/adapters/DisabledContextAdapter.ts
 
-Исходный модуль: [src/features/core/modules/context/persistence/adapters/DisabledContextAdapter.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/persistence/adapters/DisabledContextAdapter.ts)
+Исходный модуль: `src/features/core/modules/context/persistence/adapters/DisabledContextAdapter.ts`
 
 ```ts
 import type { EndgeStorageAdapter } from '@/features/core/modules/context/domain/context-persistence.types';
@@ -338,7 +338,7 @@ export declare class DisabledContextAdapter implements EndgeStorageAdapter {
 
 ## src/features/core/modules/context/persistence/adapters/LocalStorageContextAdapter.ts
 
-Исходный модуль: [src/features/core/modules/context/persistence/adapters/LocalStorageContextAdapter.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/persistence/adapters/LocalStorageContextAdapter.ts)
+Исходный модуль: `src/features/core/modules/context/persistence/adapters/LocalStorageContextAdapter.ts`
 
 ```ts
 import type { EndgeStorageAdapter } from '@/features/core/modules/context/domain/context-persistence.types';
@@ -354,7 +354,7 @@ export declare class LocalStorageContextAdapter implements EndgeStorageAdapter {
 
 ## src/features/core/modules/context/persistence/BackendWorkspaceStateTransport.ts
 
-Исходный модуль: [src/features/core/modules/context/persistence/BackendWorkspaceStateTransport.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/persistence/BackendWorkspaceStateTransport.ts)
+Исходный модуль: `src/features/core/modules/context/persistence/BackendWorkspaceStateTransport.ts`
 
 ```ts
 import type { EndgeWorkspaceStateTransport } from '@/features/core/modules/context/domain/workspace-state.types';
@@ -371,7 +371,7 @@ export declare function createEndgeBackendWorkspaceStateTransport(options: {
 
 ## src/features/core/modules/context/persistence/EndgeStorageAdapterRegistry.ts
 
-Исходный модуль: [src/features/core/modules/context/persistence/EndgeStorageAdapterRegistry.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/persistence/EndgeStorageAdapterRegistry.ts)
+Исходный модуль: `src/features/core/modules/context/persistence/EndgeStorageAdapterRegistry.ts`
 
 ```ts
 import type { EndgePersistenceDriver, EndgePersistenceOptions, EndgeStorageAdapter } from '@/features/core/modules/context/domain/context-persistence.types';
@@ -386,7 +386,7 @@ export declare class EndgeStorageAdapterRegistry {
 
 ## src/features/core/modules/context/persistence/RuntimeStateController.ts
 
-Исходный модуль: [src/features/core/modules/context/persistence/RuntimeStateController.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/context/persistence/RuntimeStateController.ts)
+Исходный модуль: `src/features/core/modules/context/persistence/RuntimeStateController.ts`
 
 ```ts
 import type { EndgePersistenceScope, EndgePersistenceScopeResolver, EndgeStorageAdapter, RuntimeStateControllerLike } from '@/features/core/modules/context/domain/context-persistence.types';
