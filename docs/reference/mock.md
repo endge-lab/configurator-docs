@@ -32,6 +32,14 @@ Composition-level mode не создаёт новые mock-данные и не 
 
 Borrowed contextual/injected Store сохраняет state provider-а и не переинициализируется режимом consumer-а. Для независимого mock-state используйте `store(identity).isolated()`. Полный контракт наследования: [Composition: режим данных](/reference/composition#режим-данных).
 
+## Когда загружаются данные
+
+Приложение получает Mock-документ без содержимого, с признаком `contentDeferred`. Перед запуском дерева Composition ядро догружает содержимое, если дерево работает в `mock` или задаёт [`includeMocks: true`](/reference/composition#поставка-mock-данных). В режиме `live` содержимое не загружается. Configurator всегда получает документы целиком.
+
+Отложенную загрузку поддерживает service-backend версии 0.36.0 и новее. Более ранняя версия отдаёт документы целиком, и приложение работает как прежде.
+
+Если читать Mock из кода приложения напрямую, сначала дождитесь `Endge.mock.ensureContents(['identity'])`.
+
 ## Основные поля
 
 | Поле | Назначение |

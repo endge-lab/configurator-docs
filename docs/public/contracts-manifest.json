@@ -3,33 +3,19 @@
   "packages": [
     {
       "name": "@endge/core",
-      "version": "2.10.0-dev.89",
+      "version": "2.13.0-dev.92",
       "repository": "https://github.com/endge-lab/core",
-      "revision": "659e15e7a827288d988e0b3eb874096674e2cd06",
+      "revision": "e7da05a85226a285ed66f148ff957934dfdb6fbe",
       "revisionScope": "source-checkout",
       "sourceDirty": false,
-      "publication": {
-        "checkedAt": "2026-12-19T14:53:12.174Z",
-        "version": "2.10.0-dev.89",
-        "registryUrl": "https://registry.npmjs.org/%40endge%2Fcore/2.10.0-dev.89",
-        "integrity": "sha512-MIWDVvDhHXE0KlUDRaBuA/Nyk8TcEbY67Z/I7s8bknZ03iVfv6/vkcrEJ8e30/EO6D/cTRi6ZJh33U4Wqah6fw==",
-        "tarball": "https://registry.npmjs.org/@endge/core/-/core-2.10.0-dev.89.tgz",
-        "observedDistTags": {
-          "latest": "1.0.0-dev.12",
-          "dev": "2.10.0-dev.89"
-        },
-        "gitHead": "659e15e7a827288d988e0b3eb874096674e2cd06",
-        "sourceRevision": "659e15e7a827288d988e0b3eb874096674e2cd06",
-        "sourceUrl": "https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06"
-      },
-      "sourceSha256": "75590c42e3351a7ec4ef08d59180b9b2ede8738f5c493ca14df9f403f80113f6",
+      "sourceSha256": "62cc79afc65a153309a8f817e522c1b4aeec1da3d46658627dffcb08b929abe0",
       "entrypoints": [
         {
           "import": "@endge/core",
           "source": "src/main.ts"
         }
       ],
-      "exportCount": 1918,
+      "exportCount": 1919,
       "declarationModuleCount": 346,
       "exportPatterns": {},
       "peerDependencies": {
@@ -154,7 +140,7 @@
       "name": "@endge/computation-sandbox",
       "version": "1.0.4-dev.12",
       "repository": "https://github.com/endge-lab/computation-sandbox",
-      "revision": "cede5946635ffdfd458cd651f2a02ea44cd400c7",
+      "revision": "4253515d37497eeaea2a155e4fbd8672f16fa4ad",
       "revisionScope": "source-checkout",
       "sourceDirty": false,
       "publication": {
@@ -232,23 +218,12 @@
     },
     {
       "name": "@raphy-js/raph",
-      "version": "1.0.1-dev.55",
+      "version": "1.0.1-dev.58",
       "repository": "https://gitlab.com/raphyjs/raphy-js-raph",
-      "revision": "1fe6c56910a9d39b0758763a6e633ff43a5c2f97",
+      "revision": "d62a23f17693bed5e8efc160c499d88beb543b27",
       "revisionScope": "source-checkout",
       "sourceDirty": false,
-      "publication": {
-        "checkedAt": "2026-11-17T15:22:25.873Z",
-        "version": "1.0.1-dev.55",
-        "registryUrl": "https://registry.npmjs.org/%40raphy-js%2Fraph/1.0.1-dev.55",
-        "integrity": "sha512-KacYDodSKNd5YT8TaKouCWuBDnp409NTIUBxeHb5hZ/IIlLXYb9DKuqZSZDF6tM7mxcrYpXtQGDF48Pmu0PwcA==",
-        "tarball": "https://registry.npmjs.org/@raphy-js/raph/-/raph-1.0.1-dev.55.tgz",
-        "observedDistTags": {
-          "latest": "1.0.1-dev.26",
-          "dev": "1.0.1-dev.55"
-        }
-      },
-      "sourceSha256": "337138eed79818a11594c42d2a44ffc64681a705e8378f657e56b48dfb646e55",
+      "sourceSha256": "64e9114f8abe7a52d436b5de15214c6527c5a7e2f486eba4e3ebcb443921b875",
       "entrypoints": [
         {
           "import": "@raphy-js/raph",

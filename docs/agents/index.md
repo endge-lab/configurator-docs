@@ -243,6 +243,11 @@ curl -s "$ENDGE_URL/api/v1/domain" \
   -H "Authorization: Bearer $TOKEN" -H "X-Endge-Workspace: $WS"
 ```
 
+Приложения запрашивают облегчённый ответ с `?view=application` (Backend `0.36.0` и
+новее): без архивных документов, а у Mock вместо содержимого стоит признак
+`contentDeferred: true`. Для чтения и правки документов используйте полный ответ
+без параметра. Другое значение `view` вернёт `400 query_view_invalid`.
+
 Список одной коллекции с пагинацией (`limit` до 500, `offset`) и фильтрами
 `folderIdentity`, `active`, `includeDeleted`:
 

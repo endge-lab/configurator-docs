@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа bootstrap; исходных модулей: 10."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа bootstrap; исходных модулей: 10."
 ---
 
 # @endge/core: bootstrap
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/kernel/config/kernel.config.ts
 
-Исходный модуль: [src/features/core/kernel/config/kernel.config.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/config/kernel.config.ts)
+Исходный модуль: `src/features/core/kernel/config/kernel.config.ts`
 
 ```ts
 import type { EndgeMockProvider } from '@/features/core/modules/mock/domain/types/mock-data.type';
@@ -44,7 +44,7 @@ export default _default;
 
 ## src/features/core/kernel/constants/kernel.constants.ts
 
-Исходный модуль: [src/features/core/kernel/constants/kernel.constants.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/constants/kernel.constants.ts)
+Исходный модуль: `src/features/core/kernel/constants/kernel.constants.ts`
 
 ```ts
 export declare const DEFAULT_LOCALE = "en";
@@ -60,7 +60,7 @@ export declare const DEFAULT_SCOPE: {
 
 ## src/features/core/kernel/endge.ts
 
-Исходный модуль: [src/features/core/kernel/endge.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/endge.ts)
+Исходный модуль: `src/features/core/kernel/endge.ts`
 
 ```ts
 import type { EndgeBootContext, EndgeBootMode } from '@/features/core/kernel/types/bootstrap.types';
@@ -351,7 +351,7 @@ export {};
 
 ## src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts
 
-Исходный модуль: [src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts)
+Исходный модуль: `src/features/core/kernel/errors/EndgeDebuggerReadOnlyError.ts`
 
 ```ts
 export declare class EndgeDebuggerReadOnlyError extends Error {
@@ -362,7 +362,7 @@ export declare class EndgeDebuggerReadOnlyError extends Error {
 
 ## src/features/core/kernel/services/EndgeBundleCodec_Service.ts
 
-Исходный модуль: [src/features/core/kernel/services/EndgeBundleCodec_Service.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/services/EndgeBundleCodec_Service.ts)
+Исходный модуль: `src/features/core/kernel/services/EndgeBundleCodec_Service.ts`
 
 ```ts
 import type { EndgeBundle, EndgeBundleFileFormat } from '../types/endge-bundle.types';
@@ -379,7 +379,7 @@ export declare class EndgeBundleCodec_Service {
 
 ## src/features/core/kernel/tools/bundle-delivery.ts
 
-Исходный модуль: [src/features/core/kernel/tools/bundle-delivery.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/tools/bundle-delivery.ts)
+Исходный модуль: `src/features/core/kernel/tools/bundle-delivery.ts`
 
 ```ts
 import type { BundleDelivery } from '../types/endge-bundle.types';
@@ -409,7 +409,7 @@ export declare function assembleSharedDelivery(variants: readonly ExecutionBundl
 
 ## src/features/core/kernel/tools/read-only-document.ts
 
-Исходный модуль: [src/features/core/kernel/tools/read-only-document.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/tools/read-only-document.ts)
+Исходный модуль: `src/features/core/kernel/tools/read-only-document.ts`
 
 ```ts
 export declare function readOnlyDocument<T extends object>(value: T, mutableRootKeys?: readonly string[]): T;
@@ -417,7 +417,7 @@ export declare function readOnlyDocument<T extends object>(value: T, mutableRoot
 
 ## src/features/core/kernel/types/bootstrap.types.ts
 
-Исходный модуль: [src/features/core/kernel/types/bootstrap.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/types/bootstrap.types.ts)
+Исходный модуль: `src/features/core/kernel/types/bootstrap.types.ts`
 
 ```ts
 import type { EndgeAuthBootOptions } from '@/features/core/modules/auth/domain/types/auth-profile.types';
@@ -425,7 +425,7 @@ import type { EndgeBridgeBootOptions } from '@/features/core/modules/bridge/doma
 import type { EndgeCommandsBootOptions } from '@/features/core/modules/commands/types/command-executor.type';
 import type { EndgeWorkspaceStateOptions } from '@/features/core/modules/context/domain/workspace-state.types';
 import type { EndgeDomainBundle } from '@/features/core/modules/domain/types/document/domain-export.type';
-import type { EndgeDomainProvider } from '@/features/core/modules/domain/types/document/domain-provider.type';
+import type { EndgeDomainProvider, EndgeMockContentLoader } from '@/features/core/modules/domain/types/document/domain-provider.type';
 import type { ExecutionBundle } from '@/features/core/modules/program/domain/types/execution-bundle.types';
 import type { EndgeExecutionContext } from '@/features/core/modules/runtime/domain/execution-context.types';
 import type { ModuleArtifactLoader } from '@/features/core/modules/runtime/module/module-artifact';
@@ -457,6 +457,7 @@ export interface EndgeBootContext extends EndgeFederationContext {
     commands?: EndgeCommandsBootOptions;
     plainSource?: unknown;
     domainProvider?: EndgeDomainProvider;
+    mockContentLoader?: EndgeMockContentLoader;
     bundleSource?: EndgeDomainBundle;
     signal?: AbortSignal;
 }
@@ -464,7 +465,7 @@ export interface EndgeBootContext extends EndgeFederationContext {
 
 ## src/features/core/kernel/types/endge-bundle.types.ts
 
-Исходный модуль: [src/features/core/kernel/types/endge-bundle.types.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/kernel/types/endge-bundle.types.ts)
+Исходный модуль: `src/features/core/kernel/types/endge-bundle.types.ts`
 
 ```ts
 import type { InspectionRecording } from '@/features/core/modules/inspection/types/inspection.types';
@@ -524,7 +525,7 @@ export type BundleJsonValue = null | boolean | number | string | BundleJsonValue
 
 ## src/main.ts
 
-Исходный модуль: [src/main.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/main.ts)
+Исходный модуль: `src/main.ts`
 
 ```ts
 export * from '@/features/federation/EndgeFederation';

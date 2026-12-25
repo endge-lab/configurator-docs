@@ -1,14 +1,14 @@
 ---
-description: "TypeScript-декларации @endge/core 2.10.0-dev.89, группа domain-repository; исходных модулей: 2."
+description: "TypeScript-декларации @endge/core 2.13.0-dev.92, группа domain-repository; исходных модулей: 2."
 ---
 
 # @endge/core: domain-repository
 
-Версия source: 2.10.0-dev.89. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Проверенный опубликованный source snapshot: [659e15e7a827288d988e0b3eb874096674e2cd06](https://github.com/endge-lab/core/tree/659e15e7a827288d988e0b3eb874096674e2cd06).
+Версия source: 2.13.0-dev.92. [Каталог package](./). [Repository — навигация](https://github.com/endge-lab/core); сама ссылка не подтверждает snapshot этого контракта. Source snapshot не является проверкой текущих npm tags или развёрнутого приложения. Публичный snapshot данного source-контракта не подтверждён; относительные пути ниже относятся к source-кандидату, а не к repository main.
 
 ## src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts
 
-Исходный модуль: [src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts)
+Исходный модуль: `src/features/core/modules/domain-repository/EndgeDomainRepository_Module.ts`
 
 ```ts
 import type { EndgeBootContext } from '@/features/core/kernel/types/bootstrap.types';
@@ -34,6 +34,7 @@ export declare class EndgeDomainRepository_Module extends EndgeModule<EndgeBootC
     setup(ctx: EndgeBootContext): Promise<void>;
     loadSnapshot(ctx: EndgeBootContext): Promise<EndgeLiveDomainSnapshot>;
     refreshSnapshot(signal?: AbortSignal): Promise<EndgeLiveDomainSnapshot | null>;
+    loadMockContents(identities: readonly string[]): Promise<void>;
     getLoadedSnapshot(): EndgeLiveDomainSnapshot | null;
     getDocumentServerState(documentType: string, identity: string): EndgeDocumentServerState | null;
     getFacetDocumentServerState(facetIdentity: string, documentIdentity: string): EndgeDocumentServerState | null;
@@ -70,11 +71,11 @@ export declare class EndgeDomainRepository_Module extends EndgeModule<EndgeBootC
 
 ## src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts
 
-Исходный модуль: [src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts](https://github.com/endge-lab/core/blob/659e15e7a827288d988e0b3eb874096674e2cd06/src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts)
+Исходный модуль: `src/features/core/modules/domain-repository/services/resolve-endge-domain-load-options.ts`
 
 ```ts
 import type { EndgeDomainBundle } from '../../domain/types/document/domain-export.type';
-import type { EndgeDomainProvider } from '../../domain/types/document/domain-provider.type';
+import type { EndgeDomainProvider, EndgeMockContentLoader } from '../../domain/types/document/domain-provider.type';
 export type EndgeDomainSource = {
     kind: 'live';
     workspaceIdentity: string;
@@ -92,9 +93,11 @@ export type EndgeDomainSource = {
 export type EndgeDomainLoadOptions = {
     dataProvider: 'default';
     domainProvider: EndgeDomainProvider;
+    mockContentLoader?: EndgeMockContentLoader;
 } | {
     dataProvider: 'bundle';
     bundleSource: EndgeDomainBundle;
+    mockContentLoader?: EndgeMockContentLoader;
 };
 export interface EndgeDomainLoadRequestOptions {
     resolveBootstrapToken?: () => Promise<string | null>;

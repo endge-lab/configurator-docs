@@ -1,12 +1,12 @@
 ---
-description: "Все 312 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
+description: "Все 313 кодов ошибок Service Backend: формат ответа, HTTP-статус, смысл и что делать агенту — исправить, повторить или спросить пользователя."
 ---
 
 <!-- Сгенерировано scripts/build-error-reference.mjs из docs/error-codes.yaml Service Backend. Не редактируйте вручную: pnpm errors:build. -->
 
 # Коды ошибок Service Backend
 
-Справочник собран из каталога ошибок backend 0.35.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `9d135f68bb54`): 312 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
+Справочник собран из каталога ошибок backend 0.36.0 ([error-codes.yaml](https://github.com/endge-lab/service-backend/blob/main/docs/error-codes.yaml), sha256 `4abef8cc4ed9`): 313 кодов. Каталог генерируется из исходников backend, поэтому в нём есть каждый `code`, который сервер может вернуть. Если код пришёл, а здесь его нет, сверьтесь с исходниками развёрнутой версии ([правила](/agents/#sources-and-versions)).
 
 Controller/window diagnostics нового source candidate не являются HTTP-кодами backend: [отдельный справочник](/reference/controller-errors).
 
@@ -53,7 +53,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 - [Вход и сессия](#auth) — 12
 - [Персональные токены](#tokens) — 22
 - [Роли и права доступа](#access) — 26
-- [Запрос: тело, параметры и заголовки](#request) — 17
+- [Запрос: тело, параметры и заголовки](#request) — 18
 - [Фасеты](#facets) — 15
 - [Коммиты, восстановление, импорт и экспорт](#history) — 27
 - [Релизы и сборки](#releases) — 12
@@ -159,6 +159,7 @@ REST API отвечает на ошибку HTTP-статусом и JSON:
 | <a id="precondition_required"></a>`precondition_required` | 428 | Для изменения документа нужен заголовок If-Match с текущей revision. | Прочитайте документ (GET), возьмите revision (или ETag) и повторите запрос с If-Match. |
 | <a id="query_boolean_invalid"></a>`query_boolean_invalid` | 400 | Параметр запроса (details.field) должен быть true или false. | Исправьте параметр запроса, названный в message, по описанию параметра в OpenAPI и повторите запрос. |
 | <a id="query_owner_invalid"></a>`query_owner_invalid` | 400 | owner должен быть me или all. | Исправьте параметр запроса, названный в message, по описанию параметра в OpenAPI и повторите запрос. |
+| <a id="query_view_invalid"></a>`query_view_invalid` | 400 | Параметр view должен быть application или отсутствовать. | Исправьте параметр запроса, названный в message, по описанию параметра в OpenAPI и повторите запрос. |
 | <a id="read_only_field"></a>`read_only_field` | 400 | Поля автора и аудита (createdBy, updatedBy, createdAt, updatedAt и т. п.) заполняет сервер. | Уберите эти поля из тела запроса и повторите. |
 | <a id="snapshot_invalid"></a>`snapshot_invalid` | 400 | Параметр snapshot должен быть boolean. | Исправьте параметр запроса, названный в message, по описанию параметра в OpenAPI и повторите запрос. |
 | <a id="string_array_invalid"></a>`string_array_invalid` | 400 | Поле из details.field должно быть массивом строк. | Не повторяйте запрос без изменений. Исправьте поле, названное в message (и в details.field, если оно есть), по схеме операции в OpenAPI и отправьте запрос снова. |
